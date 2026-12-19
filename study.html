@@ -38,17 +38,25 @@
     <li><a href="#question">The question</a></li>
     <li><a href="#possibilities">Two possibilities and what each predicts</a></li>
     <li><a href="#scale">How tightly each mode follows your movement</a></li>
-    <li><a href="#tasks">The five tasks</a></li>
+    <li><a href="#tasks">The six tasks</a></li>
+    <li><a href="#checks">Before a session: listening checks</a></li>
     <li><a href="#fair">Running a fair comparison</a></li>
+    <li><a href="#order">Trial order, practice and breaks</a></li>
+    <li><a href="#counterbalance">Counterbalancing and yoked replays</a></li>
+    <li><a href="#threshold">The threshold task: an adaptive staircase</a></li>
     <li><a href="#factors">The newer factors: motion layer, foveated centre, edges, all at once</a></li>
     <li><a href="#run">How a block runs</a></li>
     <li><a href="#progress">Reading the progress view</a></li>
     <li><a href="#change">Change detection and d′</a></li>
+    <li><a href="#throughput">Effective throughput</a></li>
     <li><a href="#gentle">Gentle sound and the single-stream fallback</a></li>
     <li><a href="#journal">The experience journal</a></li>
     <li><a href="#differences">Individual differences and dated answers</a></li>
     <li><a href="#write-questions">Write your own questions</a></li>
-    <li><a href="#limits">What this cannot tell you</a></li>
+    <li><a href="#plan-ahead">Decide the comparison before you collect</a></li>
+    <li><a href="#audit">A psychophysics audit of the design</a></li>
+    <li><a href="#timing">What the timing columns mean</a></li>
+    <li><a href="#limits">What this can and cannot tell you</a></li>
   </ul>
 </nav>
 
@@ -76,8 +84,8 @@
 <p>The manual mode follows an old idea: The vOICe for Windows has a Manual Scan option, explained on the <a href="how-it-works.html#manual">How it works</a> page.</p>
 <p>A fifth mode, <strong>all at once</strong>, has no sweep and no coupling through time at all: the whole picture sounds together and changes as soon as the picture does. It sits at the non-scanning end of a separate scale, how much of the picture is heard at the same moment, explained on the <a href="how-it-works.html#scale">How it works</a> page. A block can use it as its mode, and blind draws can include it.</p>
 
-<h2 id="tasks">The five tasks</h2>
-<p>Each trial starts facing a random direction, so knowing the layout of the room does not give the answer away. The pictures, the heading and "Face the pole" are withheld while a block runs. Nothing is timed unless you set a limit.</p>
+<h2 id="tasks">The six tasks</h2>
+<p>Each trial starts facing a direction drawn from the block's seed, so knowing the layout of the room does not give the answer away. The pictures, the heading and "Face the pole" are withheld while a block runs. Nothing is timed unless you set a limit.</p>
 <dl class="defs">
   <dt>Locate</dt>
   <dd>The sound runs and the lab names an object. Turn to face it and press Enter, or type its bearing: how many degrees to the right of straight ahead it is (a minus number is to the left). The score is how many degrees you were off.</dd>
@@ -89,20 +97,54 @@
   <dd>A ball crosses in front of you. Say whether it moved left or right, with key 1 or 2. This is the world-motion condition: something moves that you did not move.</dd>
   <dt>Change detection</dt>
   <dd>Listen for two sweeps. As the third begins, a bright block in front of you may appear, vanish or move, or nothing may change. After two more sweeps, say whether anything changed: key 1 for nothing, 2 for a change you cannot name, or 3, 4 or 5 for appeared, vanished or moved. Naming the change is optional. See <a href="#change">Change detection and d′</a>.</dd>
+  <dt>Threshold (adaptive)</dt>
+  <dd>The view is still and a named object sits a little to the left or right of straight ahead. Say which, with key 1 or 2. The offset gets smaller after two right answers in a row and bigger after a wrong one, so it settles at the smallest offset you can hear reliably. See <a href="#threshold">The threshold task</a>.</dd>
+</dl>
+
+<h2 id="checks">Before a session: listening checks</h2>
+<p>The Study section starts with three short checks. Each result is kept with its date in your profile and copied onto every study trial (<code>hp_check</code>, <code>stereo_check</code>, <code>comfort_volume_pct</code> and <code>volume_pct</code>), so a session run on loudspeakers or with the ears swapped can be found and left out later.</p>
+<dl class="defs">
+  <dt>Headphone check</dt>
+  <dd>Six questions, each three low tones (200 hertz, one second each, half a second apart). Choose the quietest. One tone really is quieter, by 6 decibels; of the two louder ones, one is played with the right ear's wave turned upside down. Through headphones that tone sounds as loud as the other, but through loudspeakers the two sides partly cancel in the air, so it can sound the quietest and the answer goes wrong. Five or six right is a pass; guessing passes about 2 times in 100. This follows the test of Woods, Siegel, Traer and McDermott (2017), "Headphone screening to facilitate web-based auditory experiments", <em>Attention, Perception, &amp; Psychophysics</em> 79(7), 2064–2072, <a href="https://doi.org/10.3758/s13414-017-1361-2">doi.org/10.3758/s13414-017-1361-2</a>. As in that test, nothing is marked until the end.</dd>
+  <dt>Stereo check</dt>
+  <dd>Four short tones, two in each ear in a shuffled order. Say which ear. All four right is a pass. A miss usually means headphones on the wrong way round, or mono audio switched on in the device's accessibility settings, which would turn every left-right judgement in the lab into a guess.</dd>
+  <dt>Comfortable level</dt>
+  <dd>Play the level sample, set the device's volume so it is comfortable and clear, never loud, and save it. The lab cannot measure loudness in decibels at your ear, because that needs calibrated equipment; what it can do is keep the setting steady between sessions and record it, so a change of level is visible in the log.</dd>
 </dl>
 
 <h2 id="fair">Running a fair comparison</h2>
 <ul>
   <li><strong>Record your own turns first.</strong> In the lab's study panel, under "Recordings of your turns", press C, turn the way you would in a real trial, and press C again. Name the recording. Use it for the passive condition.</li>
   <li><strong>Keep everything else the same.</strong> Use the same task, the same number of trials, the same sweep settings and the same headphones in the conditions you compare.</li>
-  <li><strong>Counterbalance the order.</strong> Practice and tiredness both build up within a session. Alternate which comes first: active then passive one day, passive then active the next. Do the same for the scan modes.</li>
+  <li><strong>Counterbalance the order.</strong> Practice and tiredness both build up within a session. Use the <a href="#counterbalance">counterbalanced plan</a>, which fixes the order before you start: A B B A one session, B A A B the next.</li>
+  <li><strong>Use yoked replays for the passive condition.</strong> A yoked replay is an earlier active block played back trial by trial, so the passive trials have the same targets, starting directions and turning as the active ones.</li>
   <li><strong>Use blind draws where you can.</strong> "Blind: a random mode each trial" hides the mode until you have answered, so what you expect of a mode cannot colour your answer.</li>
   <li><strong>Train across several days.</strong> Learning a new sense takes time and sleep. One long session tells you little; short sessions over a week or two tell you more.</li>
   <li><strong>Keep your data.</strong> The log lives in this browser only, in your profile. Download the CSV now and then, or export your whole profile as JSON under "Data and profiles", and import it back if you change browser or clear its storage. If several people use one browser, give each a profile, so their logs stay apart.</li>
   <li><strong>Split-ear streams as a factor.</strong> A block can run with split-ear streams off, on, or drawn at random each trial. Each row of the log says whether split was on, and the progress view can show all trials, only those with split off, or only those with split on. Compare one thing at a time: keep split fixed while you compare modes, or keep the mode fixed while you compare split on and off.</li>
 </ul>
 
-<h2 id="factors">The newer factors: motion layer, foveated centre, edges, all at once</h2>
+<h2 id="order">Trial order, practice and breaks</h2>
+<ul>
+  <li><strong>A seeded order.</strong> Each block draws its whole trial list from one number, the seed, before the first trial. The same seed with the same settings gives the same targets, starting directions, change positions and random draws, in the same order. The seed is new each block unless you type one, and every trial logs it (<code>seed</code>, with <code>trial_index</code>), so any block can be rebuilt exactly.</li>
+  <li><strong>Balanced targets.</strong> The seven objects come in shuffled rounds of seven, so each comes equally often (within one, when the number of trials is not a multiple of seven), and never twice in a row. The ball's direction, the threshold task's side, blind mode draws and every "random each trial" factor are balanced the same way, in shuffled pairs or rounds, never more than three alike in a row. Change detection uses rounds of six: three catch trials, one appear, one vanish and one move, never more than four catch or four change trials in a row.</li>
+  <li><strong>Practice trials.</strong> "Practice trials first" adds up to ten trials at the start of the block, drawn from their own part of the seed so the scored list is the same with or without them. They always say the right answer, are logged with <code>practice</code> = true, and are left out of every score, chart, interval and throughput figure. The setting starts at 0 so that existing blocks keep their length; 2 or 3 is a good choice for a new task, a new mode or the first block of a day.</li>
+  <li><strong>Breaks.</strong> "Offer a break every this many trials" pauses the block with the sound off until you press N. Separately, once a session has run for 30 minutes, the next prompt says so once (and again every 30 minutes). Every trial logs <code>session_min</code>, the minutes since the session's first block, so tiredness can be looked for in the data. Sessions of 20 to 30 minutes of trials, on separate days, are a sensible pattern.</li>
+</ul>
+
+<h2 id="counterbalance">Counterbalancing and yoked replays</h2>
+<p>Whatever comes first in a session has the advantage of a fresher listener, and whatever comes second has the advantage of more warm-up. The <strong>Counterbalanced plan</strong> in the Study section fixes the order before you collect. Choose whether to compare motion conditions or scan modes, tick the conditions and the number of sessions, and press Make the plan:</p>
+<ul>
+  <li><strong>Two conditions:</strong> A B B A in one session and B A A B in the next, so each condition has the same average position, in each session and over two.</li>
+  <li><strong>Three or more:</strong> a balanced Latin square (a Williams design), one row per session: each condition comes in each position equally often, and follows each other condition equally often (once per square with an even number of conditions; with an odd number, the square and its mirror image together).</li>
+</ul>
+<p>"Set up the next planned block" sets the block's mode or motion to the next step and says which step it is; trials started that way log <code>plan_id</code> and <code>plan_step</code>, and finishing the block moves the plan on. The plan is a schedule, not a lock: nothing stops you running something else in between, and the log shows what was run.</p>
+<p><strong>Yoked replays.</strong> When an active block ends, the turning of each of its trials is kept, with its seed. The block's "Recording to replay" menu then lists it under "Earlier active blocks, trial by trial (yoked)". A passive block that replays it takes the same task, number of trials, practice trials and seed, so it has the same targets and starting directions in the same order, and in each trial the view follows the path you turned in that trial, then holds still. The rows log <code>yoked_from</code>. This makes active and passive differ in who did the turning, and as little else as the lab can manage. When a plan with active and passive replay comes to a replay step, it picks the newest active block of the same task that has not been replayed yet. A plan with both always starts with active, since a replay needs something to replay.</p>
+<p>What yoking cannot remove: you know which condition you are in; in a replay you cannot turn to answer Locate, so you answer by typing a bearing or pressing Enter as the object passes straight ahead; and a replay always comes after the block it copies, so across sessions the plan's alternation is what balances that. The older single-recording replay is still there; it plays the same path in every trial, so it is not yoked.</p>
+
+<h2 id="threshold">The threshold task: an adaptive staircase</h2>
+<p>For a question like "how small an offset from straight ahead can I hear?", a fixed set of offsets wastes most trials on ones that are far too easy or far too hard. The threshold task uses a <strong>1-up/2-down staircase</strong> (Levitt's transformed up-down rule): the offset starts at 12°, gets smaller after two right answers in a row and bigger after one wrong answer, by a factor of 1.5 until the second reversal and 1.2 after it, between 0.25° and 16°. It settles where two right in a row are as likely as not, about 71% right. Each trial logs <code>level_deg</code> and <code>stair_reversals</code>.</p>
+<p>Two estimates are shown. The <strong>staircase threshold</strong> (the score in the chart and table) is the geometric mean of the offsets at the reversals after the first two, at most the last eight, an even number; it needs at least six reversals. Once there are 30 or more trials, the notes column also gives a <strong>psychometric function fit</strong>: a two-choice Weibull function, P(right) = 0.5 + (0.5 − λ)(1 − exp(−(offset ÷ α)^β)), with the lapse rate λ fixed at 0.02, fitted by maximum likelihood. It reports the offset answered right 75% of the time and the slope β (higher is steeper: a sharper change from guessing to sure). The task keeps the view still, and practice trials stay at 12° without moving the staircase. Below about 1° the column steps of the picture (about 1° each at 64 columns) limit what can be heard, whoever is listening.</p>: motion layer, foveated centre, edges, all at once</h2>
 <p>Each of these can be part of a block. Like split-ear streams, the motion layer, the foveated centre and edge emphasis each have their own menu in the block settings: <strong>off</strong>, <strong>on</strong> (with the settings in their own sections), or <strong>random each trial</strong>, told after you answer when feedback is on. The all-at-once mode is chosen as the block's scan mode, or included in blind draws by ticking "Blind trials may also play all at once".</p>
 <dl class="defs">
   <dt>Motion layer</dt>
@@ -127,16 +169,21 @@
 
 <h2 id="progress">Reading the progress view</h2>
 <p>The "Study progress" section on the lab page shows, for one task and one kind of motion at a time, one line per scan mode: the mean error (for Locate and Imagery, lower is better) or the percent correct (for Identify and Motion direction, higher is better) in each session. A session is one visit to the page in which you ran at least one block.</p>
-<p>Each line has its own marker shape and dash pattern as well as its own colour, and its name is written at its end. Below the chart, a table gives every number for every mode and motion, and sentences sum each line up, for example "Locate, live column, active self-turn: error fell from 34° to 18° over 5 sessions". The "Read the summary aloud" button speaks them all.</p>
-<p>What to look for, with the predictions above in mind: does the gap between live column and frame snapshot narrow over sessions under active turning, and does it narrow less under the passive replay of the same turns?</p>
+<p>Each line has its own marker shape and dash pattern as well as its own colour, and its name is written at its end. Below the chart, a table gives every number for every mode and motion, with a <strong>bootstrap 95% interval</strong> for each score (the trials drawn again at random a thousand times; the middle 95% of the results; shown only with 5 or more trials, or 5 of each kind for d′), the <strong>chance level</strong> (90° mean error for pointing at random, 14% for Identify, 50% for Motion direction, d′ 0), the <strong>criterion c</strong> for change detection, and a note when a score is near the ceiling or near chance, where a change is hard to see. Sentences sum each line up, for example "Locate, live column, active self-turn: error fell from 34° to 18° over 5 sessions". The "Read the summary aloud" button speaks them all.</p>
+<p>What to look for, with the predictions above in mind: does the gap between live column and frame snapshot narrow over sessions under active turning, and does it narrow less under the passive replay of the same turns? Read the intervals, not just the lines: when two intervals overlap a lot, the sessions you have cannot tell the two apart. The lab shows no p-values, because a significance test on one person's handful of sessions would invite reading noise as a finding.</p>
+<p><strong>Learning curves.</strong> Once a mode and motion has at least 4 sessions with 5 or more scored trials each, the "Learning curves" list gives an exponential fit across sessions, score = asymptote + (start − asymptote) × exp(−(session − first session) ÷ τ): where it started, the level it approaches, the time constant τ (the sessions it takes to close about two thirds of the gap) and R², the share of the session-to-session variation it accounts for. With fewer points a three-number curve fits almost anything, so none is shown. It describes your sessions; it is not a forecast.</p>
 
 <p>The progress view can also limit the trials to one answer about you, as it was on each trial's date, or group the summary by those answers. Any question about you with choices, yes or no, or a scale can be chosen, including questions you added yourself and questions no longer asked. Below the table, "Journal ratings beside the scores" puts the mean answer to each journal scale question written in a study session next to that session's score, with a sentence when one has moved over the sessions, for example overwhelm falling over sessions with split on.</p>
 
 <h2 id="change">Change detection and d′</h2>
-<p>Half the trials are <strong>catch trials</strong>, where nothing changes; the other half split evenly between an object appearing, vanishing and moving. The order is random. Saying "changed" on a change trial is a <strong>hit</strong> and saying "nothing changed" is a <strong>miss</strong>; saying "changed" on a catch trial is a <strong>false alarm</strong>, and "nothing changed" is a <strong>correct rejection</strong>. Trials that time out are left out.</p>
+<p>Half the trials are <strong>catch trials</strong>, where nothing changes; the other half split evenly between an object appearing, vanishing and moving. The order is shuffled from the block's seed in rounds of six, never more than four catch or four change trials in a row. Saying "changed" on a change trial is a <strong>hit</strong> and saying "nothing changed" is a <strong>miss</strong>; saying "changed" on a catch trial is a <strong>false alarm</strong>, and "nothing changed" is a <strong>correct rejection</strong>. Trials that time out are left out.</p>
 <p>Someone who always says "changed" gets every hit and every false alarm, so the hit rate alone says little. The score is <strong>d′</strong> (d-prime), the distance between the hit rate and the false-alarm rate on the scale of the normal distribution:</p>
 <p><strong>H = (hits + 0.5) ÷ (change trials + 1)</strong>, <strong>F = (false alarms + 0.5) ÷ (catch trials + 1)</strong>, and <strong>d′ = z(H) − z(F)</strong>,</p>
 <p>where z is the inverse of the standard normal distribution function. The added 0.5 and 1 (the log-linear correction) keep H and F away from 0 and 1, where z would be infinite. For example, 8 hits in 10 change trials and 2 false alarms in 10 catch trials give H = 8.5 ÷ 11 = 0.773, F = 2.5 ÷ 11 = 0.227 and d′ = 0.748 − (−0.748) = 1.50. A d′ of 0 means change trials and catch trials could not be told apart; higher is better. d′ needs at least one trial of each kind. The progress view shows it per session, with the hit and false-alarm rates beside it. Whether you named the change correctly is kept in the log (change_answer) but does not enter d′.</p>
+<p><strong>Response bias.</strong> Beside d′ the table gives the criterion <strong>c = −(z(H) + z(F)) ÷ 2</strong>: 0 is no lean, above 0 a lean toward "nothing changed", below 0 a lean toward "changed". A change in c with no change in d′ means you answered differently, not that you heard better. The log-linear correction also sets a ceiling: with 10 change and 10 catch trials, a perfect block gives H = 10.5 ÷ 11 and F = 0.5 ÷ 11, d′ 3.38, and no more. The notes column says when a block is at that ceiling.</p>
+
+<h2 id="throughput">Effective throughput</h2>
+<p>The progress view also shows how much your answers carried, in bits per trial and bits per second, beside the raw rates of the sound (picture points per second and the pitch-separation limit). The formulas, the minimum trial counts below which no figure is shown, and why the two kinds of figure differ so much are on the <a href="how-it-works.html#throughput">How it works</a> page. The figures are in the table, in sentences above it, in Read the summary aloud, and in their own CSV file (Download throughput), one row per task, mode, motion and session, and one for all sessions together, with the reason in words when a figure is withheld.</p>
 
 <h2 id="gentle">Gentle sound and the single-stream fallback</h2>
 <p>Two streams at once, or a fast scan, can be a lot to take in. <strong>Gentle sound</strong> (key Y, in the strip at the top) holds the volume at 40% at most, adds a soft limiter that rounds off loud peaks, slows a scan faster than 1.5 seconds to 1.5 seconds, and leaves out the click at the start of each sweep. Turning it off puts the scan time back, unless you changed it meanwhile. Each study row and journal note records whether it was on.</p>
@@ -200,8 +247,64 @@
 </dl>
 <p><strong>Versions.</strong> Answers are kept by question id, with the questionnaire id and version they were given in and their date. To change your questions, keep the id, raise the version and load the new file: every earlier answer stays. A question you leave out is no longer asked, but its answers stay in the history and in every download, marked as not in the current questions. Reuse an id only for the same question; a new question needs a new id. A file that breaks a rule is not loaded, the questions in use stay as they were, and the page says in words what to fix.</p>
 
-<h2 id="limits">What this cannot tell you</h2>
+<h2 id="plan-ahead">Decide the comparison before you collect</h2>
+<p>With one person and a few sessions, it is easy to look at the progress view, notice the comparison that happens to look interesting, and believe it. Writing the plan down first, the way a preregistered study does, guards against that:</p>
+<ol>
+  <li><strong>Name the one comparison</strong> you care about, for example "live column, Locate, active against yoked replay: does the gap shrink over sessions?", and what result would count against your expectation.</li>
+  <li><strong>Fix the design:</strong> the task, the settings, the number of trials per block (at least 35 for Identify throughput, 20 or more for d′), practice trials, the number of sessions, and the counterbalanced plan.</li>
+  <li><strong>Fix the exclusions:</strong> for example, sessions without a passed headphone check, blocks with the single-stream fallback, or trials answered before the sound began.</li>
+  <li><strong>Date it and keep it</strong>, for example as a journal note, before the first block.</li>
+  <li>Report anything else you notice afterwards as exploratory: something to test in a new plan, not a finding.</li>
+</ol>
+
+<h2 id="audit">A psychophysics audit of the design</h2>
+<p>The study design was checked against standard practice in psychophysics. Each point says what was found and whether it is fixed in the lab, documented here, or not fixable in a web page.</p>
+<dl class="defs">
+  <dt>Randomisation (fixed)</dt>
+  <dd>Trials used the browser's unseeded random numbers, with nothing logged to rebuild the order, and targets only avoided an immediate repeat, so some objects could come far more often than others. Now every block has a logged seed and balanced, shuffled rounds; see <a href="#order">Trial order</a>.</dd>
+  <dt>Counterbalancing (fixed, with a limit)</dt>
+  <dd>The order of conditions was left to advice. Now the lab proposes A B B A or a balanced Latin square and steps through it. It cannot make you follow it; the log records what was run.</dd>
+  <dt>Practice and familiarisation (fixed)</dt>
+  <dd>There were no practice trials, so the first trials of every block mixed learning the task with doing it. Practice trials are now available and are never scored. The default stays at none, so existing blocks are unchanged; turn it on.</dd>
+  <dt>Catch trials and chance levels (fixed for change detection; documented for the rest)</dt>
+  <dd>Change detection had catch trials at a random 50%, so a block could have few of them. They are now exactly half (with an even number of trials) and spread out. Chance levels are now shown beside every score. Locate and Imagery have no "it is not there" trials: every trial has a target, so a guessing strategy cannot be caught that way. The chance level (90° mean error) covers that case instead.</dd>
+  <dt>Response bias (fixed for change detection; documented for motion direction)</dt>
+  <dd>d′ already used the log-linear correction; the criterion c is now shown beside it. A lean to "left" or "right" in Motion direction is not computed on screen; the CSV has what is needed (target and answer for each trial).</dd>
+  <dt>Ceiling and floor (fixed)</dt>
+  <dd>Scores near 100%, near chance, near the 1° answer resolution or at the d′ ceiling are now marked in words, since a score there cannot show improvement. Make a task harder (a faster scan, a narrower field) or easier rather than reading a flat line at the edge as "no learning".</dd>
+  <dt>Adaptive procedure (fixed, for one question)</dt>
+  <dd>Thresholds had no adaptive measure. The threshold task adds a 1-up/2-down staircase with a psychometric function fit, for the smallest offset from straight ahead. Change size and timing thresholds still use fixed values; a staircase for those is not built.</dd>
+  <dt>Timing precision (fixed where the browser allows; documented)</dt>
+  <dd>Response times were measured on the page clock from when the answer window opened, which for Locate and Identify is before the sound has reached your ears. Now the sound's onset is taken from the audio clock and the browser's reported output delay is added; see <a href="#timing">the timing columns</a>. Not fixable here: browsers do not report the delay of Bluetooth headphones fully, round the page clock slightly, and deliver key presses a few milliseconds late. Response times are good for comparing conditions on the same device, not as absolute figures.</dd>
+  <dt>Stimulus calibration (fixed in part)</dt>
+  <dd>There was a tone in each ear but no check that headphones were used or that the ears were the right way round. The headphone check, the stereo check and a saved comfortable level are now in the Study section and on every trial. Not fixable here: the level in decibels at the ear and the headphones' frequency response, which need calibrated equipment.</dd>
+  <dt>Fatigue, breaks and session length (fixed)</dt>
+  <dd>Blocks ran without pauses and the log had no time-in-session. Breaks can now be offered, long sessions are pointed out, and <code>session_min</code> is logged.</dd>
+  <dt>Blinding (documented)</dt>
+  <dd>Blind blocks hide the mode, the figures that would give it away, the pictures and the heading, and random factors are told only after the answer. Two limits remain: with feedback on, the mode is named after each blind trial, which helps learning but lets expectations form (turn feedback off for a purer comparison); and motion conditions cannot be blinded, since you know whether you are turning. You are also your own analyst, which is what <a href="#plan-ahead">deciding the comparison first</a> is for.</dd>
+  <dt>Reanalysis from the log (fixed)</dt>
+  <dd>The log lacked the seed, the starting direction, the target's direction, the stimulus parameters and any timing beyond the response time. Each row now also has the seed and trial position, the start heading and target or probe directions, the ball's direction or the staircase offset, the pitch range, column time, sweep time and raw rates, the audio onset and its method, the output delays and sample rate, listening and whole-trial times, the volume and the listening checks, the session minutes, and the yoked block and plan step. The turning during a trial is kept only for active blocks (for yoked replays), not in the CSV.</dd>
+  <dt>Small-sample statistics (fixed)</dt>
+  <dd>Scores were bare means. Every score now has a bootstrap 95% interval, and nothing is shown with fewer than 5 trials. With so few trials a bootstrap interval is still a little too narrow, so treat it as a lower bound on the uncertainty. No p-values are shown.</dd>
+  <dt>Learning curves (fixed)</dt>
+  <dd>Sessions were joined by straight lines and a first-to-last sentence. An exponential fit with its parameters is now given once there are enough sessions.</dd>
+  <dt>Active against replayed (fixed, with limits)</dt>
+  <dd>The passive condition replayed one recording, looping, in every trial, with different targets and starting directions from the active block it was compared with. Yoked replays now give the same trials and the same per-trial turning. The limits that remain are listed under <a href="#counterbalance">yoked replays</a>.</dd>
+  <dt>Other points (documented)</dt>
+  <dd>Timed-out trials count as wrong in percent correct but are left out of d′ and of mean errors; compare blocks with the same time limit. In Imagery the number of sweeps is fixed, but a world-anchored sweep can end early, so the listening time differs between modes; it is now logged as <code>listen_ms</code>. A session is one page visit with at least one block, so reloading the page starts a new session.</dd>
+</dl>
+
+<h2 id="timing">What the timing columns mean</h2>
+<ul>
+  <li><code>rt_ms</code>: as before, from when the answer window opened to the answer, on the page clock. For Locate, Identify and Threshold the window opens as the trial starts; for Motion direction, half a second later; for Imagery, when the sound stops; for Change detection, when the question is asked.</li>
+  <li><code>onset_audio_s</code>: the audio clock time of the trial's first sound block (its first sweep, or first block of all at once). <code>onset_method</code> says how it was turned into page time: "audio clock, output timestamp", where the browser says when that audio clock time reaches the speakers, which already counts the output delay; or "audio clock plus reported latency", where the reported delay is added; or, for the manual mode, whose sound never stops, the page clock at the trial start plus the reported delay.</li>
+  <li><code>rt_onset_ms</code>: from that onset at the ears to the answer. <code>listen_ms</code>: how long the trial's sound was heard before the answer (for Imagery, until the sound stopped). <code>trial_ms</code>: from the start of the trial to the answer. A trial answered before its sound began logs "answered before the sound began", a listening time of 0 and no <code>rt_onset_ms</code>.</li>
+  <li><code>out_latency_ms</code>, <code>base_latency_ms</code>, <code>sample_rate</code>: what the browser reported for this audio output.</li>
+</ul>
+
+<h2 id="limits">What this can and cannot tell you</h2>
 <p>This is a personal test bench, not a controlled experiment. Your results describe you, with your headphones and your browser, over the sessions you ran. A few sessions with ten trials each are noisy, and a trend can come from tiredness, a change of headphones or simply getting used to the page. Nothing the lab shows proves either possibility right or wrong. It can only suggest whether one is worth testing properly.</p>
+<p>What it can show: for one person, whether one condition scored differently from another under a design fixed in advance, with intervals that say how sure that is; whether scores changed over sessions; and how much of the raw signal got through. What it cannot show: anything about people in general, or about a group that shares a trait. One person's data cannot be pooled into a group claim, and the lab makes none. A study of many people would need the same plan run by each of them, a sample chosen in advance, and an analysis decided before the data come in.</p>
 </main>
 
 <footer class="site-footer">

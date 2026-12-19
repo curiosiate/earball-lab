@@ -60,11 +60,27 @@ It shows lag, coverage, refresh and resolution figures, speaks them on request, 
 runs blind A/B trials whose results can be exported as CSV.
 
 A **study mode** runs blocks of scored trials (locate, identify, point from memory,
-motion direction, change detection scored as d′) under a chosen mode and motion: still, active self-turn, a passive
+motion direction, change detection scored as d′, and an adaptive threshold) under a chosen mode and motion: still, active self-turn, a passive
 replay of one of your own recorded turns, or constant auto-turn. Trials are logged in
 the browser, exported and imported as CSV, and shown per session as a progress chart
 with a table and plain-language summaries. `study.html` explains the question it
 serves and how to run a fair comparison.
+
+The study follows standard psychophysics practice where a web page can: each block's
+trial order comes from a logged **seed**, with targets and draws in balanced, shuffled
+rounds; optional **practice trials** are never scored; a **counterbalanced plan** (ABBA,
+or a balanced Latin square) steps through the conditions; a passive block can be a
+**yoked replay** of an earlier active block (same seed, same per-trial turning); a sixth
+task, **Threshold**, runs a 1-up/2-down staircase with a Weibull psychometric fit;
+**listening checks** (an antiphase headphone check after Woods et al., 2017, a stereo
+check and a saved comfortable level) are copied onto every trial; and the sound's onset
+is taken from the audio clock, with the output delay logged. The progress view gives
+bootstrap 95% intervals, chance levels, the criterion c, ceiling and floor notes,
+learning-curve fits once there are enough sessions, and an **effective throughput** panel:
+bits per trial (mutual information with the Miller–Madow correction for Identify,
+log₂(range ÷ effective error) for pointing, a d′-based channel capacity for change
+detection) and bits per second, beside the raw rates of the sound, withheld in words
+below a minimum number of trials. `study.html` has an audit of the design and its limits.
 
 **Gentle sound** (key `Y`) holds the volume at 40% at most, adds a soft limiter, slows
 a scan faster than 1.5 s and leaves out the click. **Single stream now** (key `X`) turns
@@ -99,8 +115,8 @@ system, and has no affiliation with it. It is a test bench, not a mobility aid.
 | --- | --- |
 | `index.html` | The lab itself: a compact strip of main controls, then collapsible sections (Source, Scan, Split-ear streams, Turning and gyro, Sound and image, Study, Experience journal, About you, Data and profiles), with rarely used controls behind "Show advanced settings" |
 | `about.html` | What the project tests and why, in plain language |
-| `how-it-works.html` | The image-to-sound mapping, the five modes, split-ear streams and the alternating pattern, all at once, the foveated centre, the motion layer, edge emphasis, the timing scale, field behaviour, turn sensing and restarts, recordings and replays, what each figure means, the pitch-separation limit |
-| `study.html` | The study mode: the question, the two possibilities and their predictions, the five tasks, fair comparisons, reading the progress view, change detection and the d′ formula, gentle sound and the fallback, the journal, individual differences and dated answers, writing your own questions, and the newer factors (motion layer, foveated centre, edges, all at once) |
+| `how-it-works.html` | The image-to-sound mapping, the five modes, split-ear streams and the alternating pattern, all at once, the foveated centre, the motion layer, edge emphasis, the timing scale, field behaviour, turn sensing and restarts, recordings and replays, what each figure means, the pitch-separation limit, raw rates against effective throughput |
+| `study.html` | The study mode: the question, the two possibilities and their predictions, the six tasks, listening checks, fair comparisons, trial order, practice and breaks, counterbalancing and yoked replays, the threshold staircase, reading the progress view, change detection, the d′ formula and the criterion c, effective throughput, deciding the comparison first, a psychophysics audit, the timing columns, gentle sound and the fallback, the journal, individual differences and dated answers, writing your own questions, and the newer factors (motion layer, foveated centre, edges, all at once) |
 | `assets/questionnaires/default.json` | The default questionnaire: the questions about you and the journal questions |
 | `accessibility.html` | Using the lab with VoiceOver, TalkBack and NVDA; keyboard shortcuts; gentle sound, the single-stream fallback, the journal and the questions about you; profiles and switching them by keyboard; setting up the gyro; the https note for camera and gyro |
 | `links.html` | The vOICe, background reading, related systems and reading, and accessibility resources |
@@ -142,13 +158,14 @@ Storage is the browser's local storage, namespaced per profile:
 | Key | Holds |
 | --- | --- |
 | `earball:profiles` | `{ schemaVersion: 1, active, list: [{ id, name, created }] }` |
-| `earball:p:<id>:settings` | `{ <control id>: string or boolean, theme, gyroBias, openGroups, introSeen, gentleScanFrom, activeQuestionnaire }` |
+| `earball:p:<id>:settings` | `{ <control id>: string or boolean, theme, gyroBias, openGroups, introSeen, gentleScanFrom, activeQuestionnaire, listenChecks, studyPlan }` |
 | `earball:p:<id>:trials` | blind-trial history |
 | `earball:p:<id>:study` | study log rows |
 | `earball:p:<id>:recs` | turn recordings |
 | `earball:p:<id>:answers` | dated answers about the person: `[{ time, q, value, pns, qid, qver }]` |
 | `earball:p:<id>:journal` | journal notes, each with `answers: { <question id>: { value, pns, qid, qver, time } }` |
 | `earball:p:<id>:questionnaires` | every questionnaire the profile has used, in the file format |
+| `earball:p:<id>:yokes` | the last 30 active blocks kept for yoked replays: `[{ id, created, session, block, task, seed, n, practice, k, mode_choice, trials: [{ trial, practice, samples: [[ms, hundredths of a degree]] }] }]` |
 
 `activeQuestionnaire` is `"<id>@<version>"` of one in that list; without it the default
 is in use. In an answer, `q` is the question id, `value` the answer (a code, a list of
@@ -199,7 +216,9 @@ storage access is wrapped in `try`/`catch`.
 `settings` holds every control's value by element id (booleans for tick boxes and mode
 buttons, strings otherwise), plus `theme` (`auto`, `light` or `dark`), `gyroBias` (degrees
 per second), `openGroups`, `introSeen` and `gentleScanFrom` (the scan time gentle sound
-will put back), and `activeQuestionnaire`. Study rows use the CSV column names.
+will put back), and `activeQuestionnaire`, `listenChecks` (`{ hp, stereo: { time, correct,
+of, passed }, level: { time, vol, gentle } }`) and `studyPlan` (`{ id, created, factor, design,
+rows, step }`). A profile also exports `yokes`, merged by id. Study rows use the CSV column names.
 `questionnaire` is the one in use and `questionnaires` every one the profile has used; on
 import each is validated exactly as a file loaded by hand, and one that fails is left out
 and counted. Answers and journal answers are checked for their plain shape (codes, a
@@ -224,7 +243,18 @@ was in force), `gentle`, and for change detection `change_kind` (none, appear, v
 move), `change_answer` (none, unsure, appear, vanish, move) and `sdt` (hit, miss, fa,
 cr), and `motion_layer`, `edges` (true or false), `fovea` (uniform, mild, strong), the
 block's choices `motion_layer_choice`, `fovea_choice`, `edges_choice` (off, on, random) and
-`split_pattern`; rows from before these columns existed leave them empty. The blind-trial
+`split_pattern`; rows from before these columns existed leave them empty. Further columns
+for reanalysis: `practice`, `seed`, `trial_index`, `start_heading_deg`, `target_az_deg`,
+`probe_az_deg`, `probe_moved_to_deg`, `probe_present`, `ball_dir`, `level_deg`,
+`stair_reversals`, `freq_lo_hz`, `freq_hi_hz`, `col_time_ms`, `sweep_s`, `raw_px_s`,
+`pitch_limit_rows`, `onset_audio_s`, `onset_method`, `out_latency_ms`, `base_latency_ms`,
+`sample_rate`, `rt_onset_ms`, `listen_ms`, `trial_ms`, `volume_pct`, `hp_check`,
+`hp_check_correct`, `hp_check_time`, `stereo_check`, `stereo_check_time`,
+`comfort_volume_pct`, `session_min`, `yoked_from`, `plan_id` and `plan_step` (explained on
+`study.html`). "Download throughput (CSV)" saves one row per task, mode, motion and session
+(and `all` sessions): the status and the reason in words when withheld, bits per trial with
+its 95% interval, the uncorrected estimate, the maximum, bits per listening and per total
+second, the mean times, the raw rates, and d′, c or the circular SD where they apply. The blind-trial
 CSV adds `all_at_once_in_pool`, `motion_layer`, `fovea`, `edges` and `split_pattern`. A
 download adds one column per question about you, `q_<id>`: the questions in use, then any
 other question with an answer on record (so a question no longer asked keeps its column).

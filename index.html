@@ -482,6 +482,26 @@
     </div>
   </section>
   <p class="small">Run blocks of scored trials to see whether practice changes how each scan mode works for you, while still, while turning yourself, or while your own recorded turn is replayed to you. <a href="study.html">What the study is for and how to run a fair comparison</a>.</p>
+  <section class="study-part" id="checksBox" aria-labelledby="checksH">
+    <h3 class="h6" id="checksH" tabindex="-1">Listening checks</h3>
+    <p class="small mb-2">Three short checks before a study session. Each result is dated, kept in this profile and written on every study trial, so a session run without headphones or with the ears swapped can be found later.</p>
+    <div class="d-flex flex-wrap gap-2 mb-2">
+      <button id="hpStart" type="button" class="btn btn-outline-secondary">Headphone check: 6 questions</button>
+      <button id="stereoStart" type="button" class="btn btn-outline-secondary">Stereo check: 4 questions</button>
+      <button id="levelPlay" type="button" class="btn btn-outline-secondary">Play the level sample</button>
+      <button id="levelSave" type="button" class="btn btn-outline-secondary">Save this volume as my comfortable level</button>
+    </div>
+    <fieldset id="ckAnswer" class="mb-2" hidden>
+      <legend id="ckLegend" class="h6">Which tone was the quietest? Keys 1 to 3.</legend>
+      <div class="d-flex flex-wrap gap-2">
+        <button id="ck1" type="button" class="btn btn-outline-secondary" data-ck="1">1: The first</button>
+        <button id="ck2" type="button" class="btn btn-outline-secondary" data-ck="2">2: The second</button>
+        <button id="ck3" type="button" class="btn btn-outline-secondary" data-ck="3">3: The third</button>
+      </div>
+    </fieldset>
+    <p id="ckMsg" class="small mb-1" aria-live="off">No check run yet in this profile.</p>
+    <p class="small text-body-secondary mb-0">The headphone check plays three low tones each time and asks which was quietest. One of the two louder tones is played with the right ear's wave turned upside down; through headphones it sounds as loud as the other, but through loudspeakers the two sides partly cancel in the air and it sounds quieter, so loudspeaker listening fails the check. The level sample plays at the volume set under Sound and image; set your device so it is comfortable, never loud, then save it.</p>
+  </section>
   <section class="study-part" aria-labelledby="blockH">
     <h3 class="h6" id="blockH">Block settings</h3>
     <form id="blockForm" class="row g-2" novalidate>
@@ -508,7 +528,8 @@
       </div>
       <div class="col-12 col-md-6">
         <label class="form-label mb-1" for="stRec">Recording to replay</label>
-        <select id="stRec" class="form-select"><option value="">No recordings yet</option></select>
+        <select id="stRec" class="form-select" aria-describedby="stRecHint"><option value="">No recordings yet</option></select>
+        <div id="stRecHint" class="form-text">A recorded turn, or an earlier active block replayed trial by trial (yoked): the same seed, targets and starting directions, each trial moving the view along the path you turned in it.</div>
       </div>
       <div class="col-12 col-md-6">
         <label class="form-label mb-1" for="stSpeed">Auto-turn speed (degrees per second, minus is leftward)</label>
@@ -522,6 +543,7 @@
           <option value="imagery">Imagery: point from memory after the sound stops</option>
           <option value="motion">Motion direction: did the ball go left or right?</option>
           <option value="change">Change detection: did anything change between sweeps?</option>
+          <option value="threshold">Threshold: the smallest offset you can hear (adaptive staircase)</option>
         </select>
         <div id="stTaskHint" class="form-text">Every task works with the keyboard and a screen reader. There is no time pressure unless you set a limit.</div>
       </div>
@@ -570,6 +592,19 @@
         <label class="form-label mb-1" for="stLimit">Time limit to answer, in seconds (0 for none)</label>
         <input id="stLimit" type="number" inputmode="numeric" class="form-control" min="0" max="120" step="1" value="0" data-save>
       </div>
+      <div class="col-6 col-md-3">
+        <label class="form-label mb-1" for="stPractice">Practice trials first (not scored)</label>
+        <input id="stPractice" type="number" inputmode="numeric" class="form-control" min="0" max="10" step="1" value="0" data-save>
+      </div>
+      <div class="col-6 col-md-3">
+        <label class="form-label mb-1" for="stBreak">Offer a break every this many trials (0 for none)</label>
+        <input id="stBreak" type="number" inputmode="numeric" class="form-control" min="0" max="100" step="1" value="0" data-save>
+      </div>
+      <div class="col-12 col-md-6">
+        <label class="form-label mb-1" for="stSeed">Seed for the trial order (optional)</label>
+        <input id="stSeed" type="text" inputmode="numeric" autocomplete="off" class="form-control" maxlength="10" aria-describedby="stSeedHint">
+        <div id="stSeedHint" class="form-text">Leave it empty for a new random order. The same seed with the same settings gives the same targets, starting directions and draws. Every trial logs its seed.</div>
+      </div>
       <div class="col-12 col-md-6">
         <div class="form-check">
           <input class="form-check-input" type="checkbox" id="stFeedback" checked data-save>
@@ -587,6 +622,56 @@
       </div>
     </form>
     <p id="stMsg" class="small text-body-secondary mt-2 mb-0">No block running. A block starts the sound if it is off.</p>
+  </section>
+
+  <section class="study-part" aria-labelledby="planH">
+    <h3 class="h6" id="planH" tabindex="-1">Counterbalanced plan</h3>
+    <p class="small mb-2">Practice and tiredness build up within a session, so the condition that always comes first has an advantage. A plan fixes the order before you collect: two conditions as A B B A in one session and B A A B in the next; three or more as a balanced Latin square, where each condition comes in each position equally often and follows each other condition equally often.</p>
+    <div class="row g-2">
+      <div class="col-12 col-md-6">
+        <label class="form-label mb-1" for="planFactor">Compare</label>
+        <select id="planFactor" class="form-select">
+          <option value="motion" selected>Motion conditions</option>
+          <option value="mode">Scan modes</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-3">
+        <label class="form-label mb-1" for="planSessions">Sessions</label>
+        <input id="planSessions" type="number" inputmode="numeric" class="form-control" min="1" max="20" step="1" value="4">
+      </div>
+    </div>
+    <fieldset id="planMotionSet" class="mt-2">
+      <legend class="h6 small">Motion conditions in the plan (two to four)</legend>
+      <div class="d-flex flex-wrap gap-3">
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="planM-active" value="active" checked><label class="form-check-label" for="planM-active">Active</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="planM-replay" value="replay" checked><label class="form-check-label" for="planM-replay">Passive replay</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="planM-still" value="still"><label class="form-check-label" for="planM-still">Still</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="planM-const" value="const"><label class="form-check-label" for="planM-const">Constant auto-turn</label></div>
+      </div>
+    </fieldset>
+    <fieldset id="planModeSet" class="mt-2" hidden>
+      <legend class="h6 small">Scan modes in the plan (two to five)</legend>
+      <div class="d-flex flex-wrap gap-3">
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="planD-frame" value="frame" checked><label class="form-check-label" for="planD-frame">Frame snapshot</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="planD-live" value="live" checked><label class="form-check-label" for="planD-live">Live column</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="planD-anchor" value="anchor"><label class="form-check-label" for="planD-anchor">World-anchored</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="planD-manual" value="manual"><label class="form-check-label" for="planD-manual">Manual</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="planD-chord" value="chord"><label class="form-check-label" for="planD-chord">All at once</label></div>
+      </div>
+    </fieldset>
+    <div class="d-flex flex-wrap gap-2 mt-2">
+      <button id="planMake" type="button" class="btn btn-outline-secondary">Make the plan</button>
+      <button id="planNext" type="button" class="btn btn-outline-secondary" disabled>Set up the next planned block</button>
+      <button id="planClear" type="button" class="btn btn-outline-secondary" disabled>Remove the plan</button>
+    </div>
+    <p id="planMsg" class="small mt-2 mb-1">No plan yet.</p>
+    <div class="table-responsive" tabindex="0" role="region" aria-labelledby="planCap" id="planTableBox" hidden>
+      <table class="table table-sm small mb-0">
+        <caption id="planCap">The plan: one row per session, the conditions in the order to run them.</caption>
+        <thead id="planHead"></thead>
+        <tbody id="planRows"></tbody>
+      </table>
+    </div>
   </section>
 
   <section id="trialBox" class="study-part trial" aria-labelledby="trialH" hidden>
@@ -611,7 +696,7 @@
       <div id="stIdentList" class="d-flex flex-wrap gap-2"></div>
     </fieldset>
     <fieldset id="stDirBox" hidden>
-      <legend class="h6">Which way did the ball move? Key 1 for left, 2 for right.</legend>
+      <legend id="stDirLegend" class="h6">Which way did the ball move? Key 1 for left, 2 for right.</legend>
       <div class="d-flex flex-wrap gap-2">
         <button id="stLeft" type="button" class="btn btn-outline-secondary">1: It moved left</button>
         <button id="stRight" type="button" class="btn btn-outline-secondary">2: It moved right</button>
@@ -680,6 +765,7 @@
         <option value="imagery">Imagery (angle error, lower is better)</option>
         <option value="motion">Motion direction (percent correct)</option>
         <option value="change">Change detection (d′, higher is better)</option>
+        <option value="threshold">Threshold (smallest offset heard, lower is better)</option>
       </select>
     </div>
     <div class="col-12 col-md-6">
@@ -737,6 +823,23 @@
       <tbody id="progRows"></tbody>
     </table>
   </div>
+  <h3 class="h6 mt-3" id="progCurveH">Learning curves</h3>
+  <ul id="progCurves" class="small" aria-labelledby="progCurveH"></ul>
+
+  <h3 class="h6 mt-3" id="tpH">Effective throughput</h3>
+  <p class="small mb-2" id="tpIntro">The raw rates describe the signal: how many picture points the sound carries each second, and how many pitch rows could in principle be told apart. Effective throughput describes what you took in: how much your answers tell about what was there, in bits. One bit is one fair yes-or-no question settled. Practice trials are left out, and a figure is shown only when there are enough trials for it to mean something.</p>
+  <ul id="tpSummary" class="small" aria-labelledby="tpH"></ul>
+  <div class="table-responsive" tabindex="0" role="region" aria-labelledby="tpCap">
+    <table class="table table-sm small mb-0">
+      <caption id="tpCap">Effective throughput for the chosen task.</caption>
+      <thead id="tpHead"></thead>
+      <tbody id="tpRows"></tbody>
+    </table>
+  </div>
+  <div class="d-flex flex-wrap gap-2 mt-2">
+    <button id="tpDownload" type="button" class="btn btn-outline-secondary btn-sm">Download throughput (CSV)</button>
+  </div>
+
   <h3 class="h6 mt-3" id="progRateH">Journal ratings beside the scores</h3>
   <p id="progRateSum" class="small"></p>
   <div class="table-responsive" tabindex="0" role="region" aria-labelledby="progRateCap">
@@ -917,7 +1020,7 @@
     <dt><kbd>P</kbd></dt><dd>Replay the chosen recording as a passive turn, or stop the replay</dd>
     <dt><kbd>N</kbd></dt><dd>Study: next trial, once you have answered</dd>
     <dt><kbd>Q</kbd></dt><dd>Study: repeat the prompt</dd>
-    <dt><kbd>1</kbd> to <kbd>7</kbd></dt><dd>Study: choose an object (Identify), 1 for left and 2 for right (Motion direction), or 1 to 5 (Change detection: 1 nothing changed, 2 changed but not sure what, 3 appeared, 4 vanished, 5 moved)</dd>
+    <dt><kbd>1</kbd> to <kbd>7</kbd></dt><dd>Study: choose an object (Identify), 1 for left and 2 for right (Motion direction and Threshold), or 1 to 5 (Change detection: 1 nothing changed, 2 changed but not sure what, 3 appeared, 4 vanished, 5 moved). In the listening checks: 1 to 3 for the quietest tone, or 1 for the left ear and 2 for the right</dd>
     <dt><kbd>Enter</kbd></dt><dd>Study: on the view or the "Turn to answer" control, confirm that you face the object</dd>
     <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Turn while held (90° per second)</dd>
     <dt><kbd>↑</kbd> / <kbd>↓</kbd></dt><dd>Turn 15° right or left, when the view has focus</dd>
@@ -1676,13 +1779,21 @@ const StoreNote = {
    activeQuestionnaire is "<id>@<version>" of one in that list; without it the default is in use.
    There is one schema, version 1: this shape. The first run makes a profile named Default. */
 const PROFILE_SCHEMA = 1;
-const BIG_PARTS = ['trials', 'study', 'recs', 'answers', 'journal', 'questionnaires'];
+const BIG_PARTS = ['trials', 'study', 'recs', 'answers', 'journal', 'questionnaires', 'yokes'];
 // Settings kept with a profile that are not form controls.
-const EXTRA_KEYS = ['theme', 'gyroBias', 'openGroups', 'introSeen', 'gentleScanFrom', 'activeQuestionnaire'];
+const EXTRA_KEYS = ['theme', 'gyroBias', 'openGroups', 'introSeen', 'gentleScanFrom', 'activeQuestionnaire', 'listenChecks', 'studyPlan'];
 // Downloaded file names start with this, and profile files carry this format name.
 const FILE_PREFIX = 'earball-lab';
 const PROFILE_FORMAT = 'earball-lab-profiles';
 const GROUP_IDS = ['grpSource', 'grpScan', 'grpSplit', 'grpMotion', 'grpTurn', 'grpSound', 'studyBox', 'grpJournal', 'grpTraits', 'grpData'];
+/* Saved listening checks, from a profile file: each part dated, with plain numbers. */
+function cleanChecks(v) {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+  const out = {}, date = t => typeof t === 'string' && !isNaN(Date.parse(t));
+  for (const k of ['hp', 'stereo']) { const c = v[k]; if (c && date(c.time) && Number.isInteger(c.correct) && Number.isInteger(c.of) && c.of >= 1 && c.of <= 10 && c.correct >= 0 && c.correct <= c.of && typeof c.passed === 'boolean') out[k] = { time: c.time, correct: c.correct, of: c.of, passed: c.passed }; }
+  const l = v.level; if (l && date(l.time) && Number.isFinite(l.vol) && l.vol >= 0 && l.vol <= 100) out.level = { time: l.time, vol: l.vol, gentle: !!l.gentle };
+  return out;
+}
 const Profiles = {
   INDEX: 'earball:profiles', idx: null, cur: {},
   key: (id, part) => `earball:p:${id}:${part}`,
@@ -1758,7 +1869,7 @@ const Profiles = {
         return { id: p.id, name: p.name, created: p.created, settings: this.fullSettings(id),
           trials: this.getBig('trials', id), studyLog: this.getBig('study', id), recordings: this.getBig('recs', id),
           questionnaire: this.questionnaireOf(id), questionnaires: this.getBig('questionnaires', id),
-          answers: this.getBig('answers', id), journal: this.getBig('journal', id) };
+          answers: this.getBig('answers', id), journal: this.getBig('journal', id), yokes: this.getBig('yokes', id) };
       }) };
   },
   // The questionnaire a profile has in use, in the file format, or null when none can be read.
@@ -1786,6 +1897,8 @@ const Profiles = {
       else if (k === 'openGroups') { if (Array.isArray(v)) { out.openGroups = v.filter(g => GROUP_IDS.includes(g)); ok = true; } }
       else if (k === 'introSeen') { if (typeof v === 'boolean') { out.introSeen = v; ok = true; } }
       else if (k === 'gentleScanFrom') { const n = Number(v); if (v !== null && Number.isFinite(n) && n >= 0.25 && n <= 2) { out.gentleScanFrom = n; ok = true; } }
+      else if (k === 'listenChecks') { const c = cleanChecks(v); if (c) { out.listenChecks = c; ok = true; } }
+      else if (k === 'studyPlan') { if (Plan.valid(v)) { out.studyPlan = { id: v.id.slice(0, 40), created: String(v.created || ''), factor: v.factor, design: v.design === 'ABBA' ? 'ABBA' : 'balanced Latin square', rows: v.rows.map(r => r.slice()), step: v.step }; ok = true; } }
       if (!ok) rep.badSettings++;
     }
     return out;
@@ -1805,7 +1918,7 @@ const Profiles = {
     return { id: typeof p.id === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(p.id) ? p.id : null, name: p.name.trim().slice(0, 40),
       settings: this.cleanSettings(p.settings, rep),
       trials: keep(p.trials, History.clean), study: keep(p.studyLog, r => StudyLog.clean(r)), recs: keep(p.recordings, r => Recs.normalise(r)),
-      answers: keep(p.answers, Answers.clean), journal: keep(p.journal, Journal.clean), questionnaires };
+      answers: keep(p.answers, Answers.clean), journal: keep(p.journal, Journal.clean), questionnaires, yokes: keep(p.yokes, y => Yokes.clean(y)) };
   },
   /* Reads a profiles file. how: 'merge' adds new profiles and adds new records to a profile
      already here (same id), keeping its settings; 'replace' removes every profile first.
@@ -1834,7 +1947,7 @@ const Profiles = {
       for (const p of clean) {
         const here = p.id && this.idx.list.find(x => x.id === p.id);
         if (!here) { added.push(this.add(p.name, p.settings, p, p.id && !this.idx.list.some(x => x.id === p.id) ? p.id : null).name); continue; }
-        const n = { trials: 0, study: 0, recs: 0, answers: 0, journal: 0, questionnaires: 0, dup: 0 };
+        const n = { trials: 0, study: 0, recs: 0, answers: 0, journal: 0, questionnaires: 0, yokes: 0, dup: 0 };
         const mergeInto = (part, rows, keyOf) => {
           const a = this.getBig(part, here.id), seen = new Set(a.map(keyOf));
           for (const r of rows) { const k = keyOf(r); if (seen.has(k)) { n.dup++; continue; } seen.add(k); a.push(r); n[part]++; }
@@ -1846,6 +1959,7 @@ const Profiles = {
         mergeInto('answers', p.answers, Answers.key);
         mergeInto('journal', p.journal, r => r.id);
         mergeInto('questionnaires', p.questionnaires, x => isObj(x) ? qKey(x) : '');
+        mergeInto('yokes', p.yokes || [], y => y.id);
         if (n.answers) this.setBig('answers', this.getBig('answers', here.id).sort((x, y) => Date.parse(x.time) - Date.parse(y.time)), here.id);
         merged.push({ name: here.name, ...n });
         if (here.id === this.idx.active) mergedActive = true;
@@ -1861,7 +1975,8 @@ const Profiles = {
       if (r.added.length) parts.push(`Added ${plural(r.added.length, 'profile')}: ${r.added.join(', ')}.`);
       for (const m of r.merged) {
         const got = [m.trials && plural(m.trials, 'blind trial'), m.study && plural(m.study, 'study trial'), m.recs && plural(m.recs, 'recording'),
-          m.answers && plural(m.answers, 'dated answer'), m.journal && plural(m.journal, 'journal note'), m.questionnaires && plural(m.questionnaires, 'questionnaire')].filter(Boolean);
+          m.answers && plural(m.answers, 'dated answer'), m.journal && plural(m.journal, 'journal note'), m.questionnaires && plural(m.questionnaires, 'questionnaire'),
+          m.yokes && plural(m.yokes, 'yoked block')].filter(Boolean);
         parts.push(`Merged into ${m.name}: ${got.length ? got.join(', ') + ' added' : 'nothing new'}${m.dup ? `, ${plural(m.dup, 'record')} already there` : ''}; its settings were kept.`);
       }
     }
@@ -2422,6 +2537,8 @@ const Engine = {
     else this.node.port.postMessage({ type, dir });
   },
   onEvent(ev) {
+    // A study trial waiting for its sound's onset takes it from this event's audio clock time.
+    if (Study.awaitOnset) Study.markOnset(ev);
     // All at once: one event per block, with the pooled picture now and then.
     if (ev.type === 'chord') {
       if (ev.img) Heard.chord(ev);
@@ -3271,7 +3388,6 @@ function csvCell(v) {
 // The unwrapped heading nearest to the current one that faces az, so a jump never spins
 // the world-anchored sweep round a whole turn.
 const unwrapTo = az => Motion.uyaw + relAz(az, Motion.yaw);
-const pick = a => a[Math.floor(Math.random() * a.length)];
 const cap1 = t => t[0].toUpperCase() + t.slice(1);
 function saveFile(name, text, type) {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -3353,9 +3469,20 @@ const Recs = {
     const a = this.load(), keep = chooseId || $('recSel').value, keepSt = chooseId || $('stRec').value;
     for (const [id, sel] of [['recSel', keep], ['stRec', keepSt]]) {
       const el = $(id); el.textContent = '';
-      if (!a.length) { const o = document.createElement('option'); o.value = ''; o.textContent = 'No recordings yet'; el.append(o); continue; }
-      for (const r of a) { const o = document.createElement('option'); o.value = r.id; o.textContent = `${r.name} (${(r.dur / 1000).toFixed(1)} s)`; el.append(o); }
-      el.value = a.some(r => r.id === sel) ? sel : a[a.length - 1].id;
+      // The block's menu also lists earlier active blocks, for a yoked replay.
+      const ys = id === 'stRec' ? Yokes.load() : [];
+      if (!a.length && !ys.length) { const o = document.createElement('option'); o.value = ''; o.textContent = 'No recordings yet'; el.append(o); continue; }
+      const add = (parent, v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; parent.append(o); };
+      const g1 = ys.length ? Object.assign(document.createElement('optgroup'), { label: 'Your recorded turns' }) : el;
+      for (const r of a) add(g1, r.id, `${r.name} (${(r.dur / 1000).toFixed(1)} s)`);
+      if (ys.length) {
+        if (a.length) el.append(g1);
+        const g2 = Object.assign(document.createElement('optgroup'), { label: 'Earlier active blocks, trial by trial (yoked)' });
+        for (const y of ys.slice().reverse()) add(g2, 'y:' + y.id, cap1(Yokes.label(y)));
+        el.append(g2);
+      }
+      const vals = [...el.querySelectorAll('option')].map(o => o.value);
+      el.value = vals.includes(sel) ? sel : a.length ? a[a.length - 1].id : vals[0];
     }
     const r = this.selected(); $('recName').value = r ? r.name : '';
     for (const id of ['recPlay', 'recRename', 'recExport', 'recDelete', 'recExportAll']) $(id).disabled = !a.length;
@@ -3472,7 +3599,7 @@ const Drive = {
 /* ============ Study log ============ */
 /* One row per trial, kept in this browser, exported and imported as CSV. The column
    names are the CSV header; a session is one page load that ran at least one block. */
-const TASK_NAMES = { locate: 'locate', identify: 'identify', imagery: 'imagery', motion: 'motion direction', change: 'change detection' };
+const TASK_NAMES = { locate: 'locate', identify: 'identify', imagery: 'imagery', motion: 'motion direction', change: 'change detection', threshold: 'threshold' };
 const CHANGE_NAMES = { none: 'nothing changed', appear: 'something appeared', vanish: 'something vanished', move: 'something moved', unsure: 'something changed' };
 // Change detection: sweeps heard before the change point, and after it before the question.
 const CHANGE_PRE = 2, CHANGE_POST = 2;
@@ -3480,16 +3607,25 @@ const MOTION_NAMES = { still: 'still', active: 'active self-turn', replay: 'pass
 const ERROR_TASKS = { locate: true, imagery: true };
 // The block's other factors: each off, on or drawn at random per trial.
 const FACTORS = [{ key: 'mlayer', name: 'motion layer' }, { key: 'fovea', name: 'foveated centre' }, { key: 'edges', name: 'edge emphasis' }];
-const STUDY_FIELDS = ['stMode', 'stMotion', 'stTask', 'stRec', 'stSpeed', 'stN', 'stK', 'stLimit', 'stSplit', 'stMLayer', 'stFovea', 'stEdges'];
+const STUDY_FIELDS = ['stMode', 'stMotion', 'stTask', 'stRec', 'stSpeed', 'stN', 'stK', 'stLimit', 'stSplit', 'stMLayer', 'stFovea', 'stEdges', 'stPractice', 'stBreak', 'stSeed'];
 const StudyLog = {
   MAX: 20000,
   COLS: ['time', 'session', 'block', 'trial', 'task', 'mode', 'mode_choice', 'motion', 'recording', 'auto_speed_deg_s',
     'sweeps', 'time_limit_s', 'target', 'answer', 'error_deg', 'signed_error_deg', 'correct', 'rt_ms', 'timed_out',
     'scan_time_s', 'resolution', 'field_width_pct', 'source', 'engine', 'split', 'split_choice',
     'fallback', 'gentle', 'change_kind', 'change_answer', 'sdt',
-    'motion_layer', 'motion_layer_choice', 'fovea', 'fovea_choice', 'edges', 'edges_choice', 'split_pattern'],
-  NUM: ['session', 'block', 'trial', 'auto_speed_deg_s', 'sweeps', 'time_limit_s', 'error_deg', 'signed_error_deg', 'rt_ms', 'scan_time_s', 'field_width_pct'],
-  BOOL: ['correct', 'timed_out', 'split', 'fallback', 'gentle', 'motion_layer', 'edges'],
+    'motion_layer', 'motion_layer_choice', 'fovea', 'fovea_choice', 'edges', 'edges_choice', 'split_pattern',
+    // Added for reanalysis: the order and its seed, the stimulus, the timing and the listening checks.
+    'practice', 'seed', 'trial_index', 'start_heading_deg', 'target_az_deg', 'probe_az_deg', 'probe_moved_to_deg', 'probe_present',
+    'ball_dir', 'level_deg', 'stair_reversals', 'freq_lo_hz', 'freq_hi_hz', 'col_time_ms', 'sweep_s', 'raw_px_s', 'pitch_limit_rows',
+    'onset_audio_s', 'onset_method', 'out_latency_ms', 'base_latency_ms', 'sample_rate', 'rt_onset_ms', 'listen_ms', 'trial_ms',
+    'volume_pct', 'hp_check', 'hp_check_correct', 'hp_check_time', 'stereo_check', 'stereo_check_time', 'comfort_volume_pct',
+    'session_min', 'yoked_from', 'plan_id', 'plan_step'],
+  NUM: ['session', 'block', 'trial', 'auto_speed_deg_s', 'sweeps', 'time_limit_s', 'error_deg', 'signed_error_deg', 'rt_ms', 'scan_time_s', 'field_width_pct',
+    'seed', 'trial_index', 'start_heading_deg', 'target_az_deg', 'probe_az_deg', 'probe_moved_to_deg', 'ball_dir', 'level_deg', 'stair_reversals',
+    'freq_lo_hz', 'freq_hi_hz', 'col_time_ms', 'sweep_s', 'raw_px_s', 'pitch_limit_rows', 'onset_audio_s', 'out_latency_ms', 'base_latency_ms',
+    'sample_rate', 'rt_onset_ms', 'listen_ms', 'trial_ms', 'volume_pct', 'hp_check_correct', 'comfort_volume_pct', 'session_min', 'plan_step'],
+  BOOL: ['correct', 'timed_out', 'split', 'fallback', 'gentle', 'motion_layer', 'edges', 'practice', 'probe_present'],
   load() { return Profiles.getBig('study'); },
   store(a) { return Profiles.setBig('study', a.slice(-this.MAX)); },
   ok(r) {
@@ -3588,46 +3724,97 @@ const Study = {
   // probe: azimuth of the change-detection object while it is in the room (null when absent).
   // fallback: the single-stream fallback was used in this block, so split stays off.
   // f: this trial's other factors, { mlayer, fovea, edges }, each true or false ({} with no block).
+  // plan: the block's trial list, drawn from its seed before the first trial ({ practice, scored }).
+  // stair: the threshold task's staircase. paths: an active block's turning, trial by trial.
+  // awaitOnset: the trial whose sound onset is not yet known.
   running: false, mode: null, split: null, blind: false, muted: false, ball: null, ballOn: null, probe: null, fallback: false, offer: null, f: {},
   cfg: null, session: 0, block: 0, i: 0, phase: 'idle', trial: null, timer: 0, prompt: '', lastTarget: '',
-  turnText: '', turnTextAt: 0,
+  turnText: '', turnTextAt: 0, plan: null, stair: null, paths: [], awaitOnset: null, sessionT0: 0, fatigueAt: 30, breakAt: 0,
   hidesHeading() { return this.running; },
   readCfg() {
     const int = (id, lo, hi, d) => { const v = Math.round(Number($(id).value)); return Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; };
-    return { mode: $('stMode').value, motion: $('stMotion').value, task: $('stTask').value, rec: Recs.get($('stRec').value),
+    const recVal = $('stRec').value, yoke = recVal.startsWith('y:') ? Yokes.get(recVal.slice(2)) : null;
+    return { mode: $('stMode').value, motion: $('stMotion').value, task: $('stTask').value, rec: yoke ? null : Recs.get(recVal), yoke,
       speed: int('stSpeed', -240, 240, 40), n: int('stN', 1, 100, 10), k: int('stK', 1, 20, 4), limit: int('stLimit', 0, 120, 0),
-      feedback: $('stFeedback').checked, split: $('stSplit').value, mlayer: $('stMLayer').value, fovea: $('stFovea').value, edges: $('stEdges').value };
+      feedback: $('stFeedback').checked, split: $('stSplit').value, mlayer: $('stMLayer').value, fovea: $('stFovea').value, edges: $('stEdges').value,
+      practice: int('stPractice', 0, 10, 0), brk: int('stBreak', 0, 100, 0), seedText: $('stSeed').value };
+  },
+  /* The block's trial list, all drawn from its seed: targets in permuted blocks of the seven
+     objects (each equally often, never the same twice running), blind modes, random factors,
+     change kinds (half catch trials, never more than four of one kind running), ball
+     directions and threshold sides each balanced the same way, and the starting directions
+     and change positions from the same seeded numbers. Practice trials draw from a stream of
+     their own, so the scored list is the same with or without them. */
+  buildPlan(c, seed) {
+    const objs = Scene.objs.map(o => o.name), pool = c.mode === 'blind' ? Blind.pool() : [c.mode];
+    const make = (n, rnd) => {
+      const targets = Design.balanced(objs, n, rnd, 1), modes = Design.balanced(pool, n, rnd, 3);
+      const coin = () => Design.balanced([true, false], n, rnd, 3);
+      const split = c.split === 'random' ? coin() : null, f = {};
+      for (const F of FACTORS) f[F.key] = c[F.key] === 'random' ? coin() : null;
+      const kinds = Design.balanced(['none', 'none', 'none', 'appear', 'vanish', 'move'], n, rnd, 4, k => k === 'none');
+      const present = coin(), dirs = Design.balanced([-1, 1], n, rnd, 3), sides = Design.balanced([-1, 1], n, rnd, 3);
+      const out = [];
+      for (let i = 0; i < n; i++) {
+        const t = { target: targets[i], mode: modes[i], split: split ? split[i] : c.split === 'on', f: {}, face: rnd() * 360,
+          kind: kinds[i], present: kinds[i] === 'none' ? present[i] : kinds[i] !== 'appear', off: (rnd() * 2 - 1) * 20,
+          shift: (rnd() < 0.5 ? -1 : 1) * (14 + rnd() * 8), dir: dirs[i], side: sides[i] };
+        for (const F of FACTORS) t.f[F.key] = f[F.key] ? f[F.key][i] : c[F.key] === 'on';
+        if (Math.abs(t.off + t.shift) > 28) t.shift = -t.shift;
+        out.push(t);
+      }
+      return out;
+    };
+    return { practice: make(c.practice, seededRng(seed ^ 0x5bd1e995)), scored: make(c.n, seededRng(seed)) };
   },
   async start() {
     if (this.running) return;
     const cfg = this.readCfg();
-    if (cfg.motion === 'replay' && !cfg.rec) {
-      note('stMsg', 'A passive replay needs a recording of your own turn. Record one under "Recordings of your turns" first, then choose it.', 'study');
+    if (Checks.busy) { note('stMsg', 'Finish the listening check first.', 'study'); return; }
+    if (cfg.motion === 'replay' && !cfg.rec && !cfg.yoke) {
+      note('stMsg', 'A passive replay needs a recording of your own turn, or an earlier active block. Record one under "Recordings of your turns" first, then choose it.', 'study');
       $('recBtn').focus(); return;
     }
+    const seed = cfg.seedText.trim() ? Design.parseSeed(cfg.seedText) : null;
+    if (cfg.seedText.trim() && seed == null) { note('stMsg', 'The seed must be a whole number from 1 to 2147483647, or left empty.', 'study'); $('stSeed').focus(); return; }
+    const notes = [];
+    // A yoked replay takes the trial list from the active block it replays.
+    if (cfg.motion === 'replay' && cfg.yoke) {
+      const y = cfg.yoke;
+      if (cfg.task !== y.task) notes.push(`The task is ${TASK_NAMES[y.task]}, as in the block it replays.`);
+      Object.assign(cfg, { task: y.task, n: y.n, practice: y.practice, k: y.k, seed: y.seed });
+    } else cfg.yoke = null;
+    if (cfg.motion !== 'replay') cfg.yoke = null;
+    if (cfg.seed == null) cfg.seed = seed || Design.newSeed();
+    if (cfg.task === 'threshold' && cfg.motion !== 'still') { cfg.motion = 'still'; notes.push('The threshold task always runs with the view still.'); }
+    cfg.planStep = Plan.pending; Plan.pending = null;
     if (Scanner.blind) { Scanner.blind = false; Scanner.blindSplit = null; Blind.show(false); }
     if (Drive.kind) { Drive.stop(); $('recPlay').textContent = 'Replay'; }
     $('studyBox').open = true;
     if (!Engine.running) await toggleSound();
     if (!Engine.running) { note('stMsg', 'The block needs sound, and audio could not start in this browser.', 'study'); return; }
     this.cfg = cfg;
-    if (!this.session) this.session = StudyLog.nextSession();
+    if (!this.session) { this.session = StudyLog.nextSession(); this.sessionT0 = performance.now(); this.fatigueAt = 30; }
     this.block = StudyLog.nextBlock(this.session);
-    this.running = true; this.i = 0; this.phase = 'ready'; this.lastTarget = ''; this.fallback = false;
+    this.plan = this.buildPlan(cfg, cfg.seed);
+    this.stair = cfg.task === 'threshold' ? Stair.create() : null;
+    this.running = true; this.i = 0; this.phase = 'ready'; this.lastTarget = ''; this.fallback = false; this.paths = []; this.breakAt = 0;
     this.offer = null; $('stJournalBtn').hidden = true;
     Motion.autoOff = true; lockModeRadios();
     $('viewsHidden').hidden = false; $('viewsH').closest('section').classList.add('views-hidden');
     $('stStart').disabled = true; $('stStop').disabled = false; $('trialBox').hidden = false;
     for (const id of STUDY_FIELDS) $(id).disabled = true;
-    setMsg('stMsg', `Block ${this.block} of session ${this.session} running: ${this.cfgWords()}.`);
+    if (!Checks.saved().hp) notes.push('No headphone check is on record in this profile; one is under Listening checks.');
+    setMsg('stMsg', `Block ${this.block} of session ${this.session} running: ${this.cfgWords()}. Seed ${cfg.seed}.${notes.length ? ' ' + notes.join(' ') : ''}`);
     this.next();
   },
   cfgWords() {
     const c = this.cfg;
     return `${TASK_NAMES[c.task]}, ${c.mode === 'blind' ? 'blind mode draw' : MODE_NAMES[c.mode]}, ${MOTION_NAMES[c.motion]}` +
-      (c.motion === 'replay' ? ` of "${c.rec.name}"` : c.motion === 'const' ? ` at ${c.speed} degrees per second` : '') +
+      (c.motion === 'replay' ? (c.yoke ? `, yoked to ${Yokes.label(c.yoke)}` : ` of "${c.rec.name}"`) : c.motion === 'const' ? ` at ${c.speed} degrees per second` : '') +
       `, split-ear streams ${{ off: 'off', on: 'on', random: 'drawn at random each trial' }[c.split]}` +
       FACTORS.filter(F => c[F.key] !== 'off').map(F => `, ${F.name} ${c[F.key] === 'on' ? 'on' : 'drawn at random each trial'}`).join('') +
+      (c.practice ? `, ${c.practice} practice trial${c.practice === 1 ? '' : 's'} first` : '') +
       `, ${c.n} trial${c.n === 1 ? '' : 's'}`;
   },
   motionWords() {
@@ -3635,50 +3822,69 @@ const Study = {
     return { still: 'The view stays still.', active: 'Turn as you like.', replay: 'The view turns along your recording; your own turning is ignored.',
       const: `The view turns by itself at ${Math.abs(c.speed)} degrees per second ${c.speed < 0 ? 'leftward' : 'rightward'}.` }[c.motion];
   },
-  // N: the next trial, once the last one has been answered.
+  total() { return this.cfg.practice + this.cfg.n; },
+  // N: the next trial, once the last one has been answered (or a break, when one is due).
   next() {
     if (!this.running) { Announce.say('No study block is running. Start one in the study panel.', 'study', true); return; }
     if (this.phase === 'listen' || this.phase === 'answer') { Announce.say('Answer this trial first, or stop the block.', 'study', true); return; }
-    if (this.i >= this.cfg.n) { this.finish(false); return; }
+    if (this.i >= this.total()) { this.finish(false); return; }
+    const c = this.cfg, scoredNext = this.i + 1 - c.practice;
+    if (c.brk && scoredNext > 1 && (scoredNext - 1) % c.brk === 0 && this.breakAt !== scoredNext) {
+      this.breakAt = scoredNext; this.phase = 'break'; this.trial = null;
+      Drive.stop(); this.muted = true; setVol(); this.ball = null; this.ballOn = false; this.probe = null;
+      this.showControls('none');
+      this.prompt = `Break: ${scoredNext - 1} of ${c.n} trials done. The sound is off. Rest as long as you like, then press N or Next trial.`;
+      $('stPrompt').textContent = this.prompt; $('stResult').hidden = true; $('stNext').textContent = 'Next trial'; $('stNext').hidden = false; $('stNext').focus();
+      Announce.say(this.prompt, 'study', true);
+      return;
+    }
     this.i++;
-    const c = this.cfg, task = c.task, now = performance.now();
-    const tr = this.trial = { n: this.i, task, t0: now, scans: 0, answerFrom: now, turnFrom: Motion.uyaw };
-    tr.mode = c.mode === 'blind' ? pick(Blind.pool()) : c.mode;
-    tr.target = pick(Scene.objs.filter(o => o.name !== this.lastTarget)); this.lastTarget = tr.target.name;
-    tr.face = task === 'identify' ? tr.target.az : Math.random() * 360;
+    const task = c.task, now = performance.now(), practice = this.i <= c.practice, n = practice ? this.i : this.i - c.practice;
+    const spec = (practice ? this.plan.practice : this.plan.scored)[n - 1];
+    const tr = this.trial = { n, practice, spec, task, t0: now, scans: 0, answerFrom: now, turnFrom: Motion.uyaw, index: this.i };
+    tr.mode = spec.mode;
+    tr.target = Scene.objs.find(o => o.name === spec.target); this.lastTarget = tr.target.name;
+    tr.face = task === 'identify' ? tr.target.az : spec.face;
+    if (task === 'threshold') {
+      // Practice trials use the starting offset and leave the staircase alone.
+      tr.level = practice ? Stair.START : this.stair.level; tr.side = spec.side;
+      tr.face = wrap360(tr.target.az - tr.side * tr.level);
+    }
     this.mode = tr.mode; this.blind = c.mode === 'blind';
     // A block whose single-stream fallback was used stays a single stream; the plan is still logged.
-    tr.split = c.split === 'random' ? Math.random() < 0.5 : c.split === 'on'; this.split = this.fallback ? false : tr.split;
+    tr.split = spec.split; this.split = this.fallback ? false : tr.split;
     tr.fallback = this.fallback;
-    // The other factors: off, on, or drawn for this trial.
-    tr.f = {}; for (const F of FACTORS) tr.f[F.key] = c[F.key] === 'random' ? Math.random() < 0.5 : c[F.key] === 'on';
-    this.f = tr.f;
+    tr.f = { ...spec.f }; this.f = tr.f;
     this.muted = false; setVol();
     this.ballOn = task === 'motion'; this.ball = null; this.probe = null;
     if (task === 'change') {
       // Half the trials are catch trials where nothing changes; the rest split evenly between
       // appear, vanish and move. The object sits within 20 degrees of the starting direction;
       // a move shifts it 14 to 22 degrees, staying inside the 66 degree view.
-      tr.kind = Math.random() < 0.5 ? 'none' : pick(['appear', 'vanish', 'move']);
-      const off = (Math.random() * 2 - 1) * 20;
-      let shift = (Math.random() < 0.5 ? -1 : 1) * (14 + Math.random() * 8);
-      if (Math.abs(off + shift) > 28) shift = -shift;
-      tr.probeAz = wrap360(tr.face + off); tr.probeAz2 = wrap360(tr.face + off + shift);
-      tr.present = tr.kind === 'appear' ? false : tr.kind === 'none' ? Math.random() < 0.5 : true;
+      tr.kind = spec.kind;
+      tr.probeAz = wrap360(tr.face + spec.off); tr.probeAz2 = wrap360(tr.face + spec.off + spec.shift);
+      tr.present = spec.present;
       this.probe = tr.present ? tr.probeAz : null;
       tr.target = { name: tr.kind };
     }
     this.setMotion(unwrapTo(tr.face));
-    tr.turnFrom = Motion.uyaw;
+    tr.turnFrom = Motion.uyaw; tr.base = Motion.uyaw;
+    if (c.motion === 'active') tr.path = [[0, 0]];
     // The new mode, if any, and a fresh sweep from the trial's first moment.
     Scanner.push(); Engine.restart(0);
+    // The sound's onset comes from the audio clock with the first sweep (or block of all at
+    // once); the manual mode's sound never stops, so its onset is now plus the output delay.
+    tr.ctxAt = Engine.ctx ? Engine.ctx.currentTime : null;
+    if (tr.mode === 'manual') { tr.onset = now + Engine.outLatency(); tr.onsetMethod = 'continuous sound: page clock plus reported latency'; this.awaitOnset = null; }
+    else this.awaitOnset = tr;
     if (task === 'motion') {
-      tr.dir = Math.random() < 0.5 ? -1 : 1;
+      tr.dir = spec.dir;
       const t0 = now / 1000 + 0.5, dur = 90 / 40, from = tr.face;
       this.ball = t => { const s = t - t0; return s < 0 || s > dur ? null : wrap360(from + tr.dir * (-45 + 40 * s)); };
     }
     this.showControls(task === 'locate' || task === 'imagery' ? 'face' : task === 'identify' ? 'ident' : task === 'change' ? 'change' : 'dir');
-    const head = `Trial ${this.i} of ${c.n}.`, lim = c.limit ? ` You have ${c.limit} seconds to answer.` : '';
+    const head = practice ? `Practice trial ${n} of ${c.practice}, not scored.` : `Trial ${n} of ${c.n}.`;
+    const lim = c.limit ? ` You have ${c.limit} seconds to answer.` : '';
     let focus;
     if (task === 'locate') {
       const active = c.motion === 'active';
@@ -3702,26 +3908,61 @@ const Study = {
       this.prompt = `${head} Change detection. Listen. After ${CHANGE_PRE} ${unit}s, something in front of you may appear, vanish or move, or nothing may change. ${this.motionWords()} After ${CHANGE_POST} more ${unit}s you will be asked.`;
       this.phase = 'listen'; tr.scans = 0; focus = $('trialH');
       for (const b of document.querySelectorAll('#stChangeBox button')) b.disabled = true;
+    } else if (task === 'threshold') {
+      this.prompt = `${head} Is the ${tr.target.name} to the left or to the right of straight ahead? ${this.motionWords()} Press 1 for left, 2 for right.${lim}`;
+      focus = $('stLeft');
+      this.beginAnswer(now);
     } else {
       this.prompt = `${head} A ball will cross in front of you in half a second. ${this.motionWords()} Did it move left or right? Press 1 for left, 2 for right.${lim}`;
       focus = $('stLeft');
       this.beginAnswer(now + 500);
     }
+    // A long session: say so once every 30 minutes, without stopping anything.
+    const mins = (now - this.sessionT0) / 60000;
+    if (mins >= this.fatigueAt) {
+      this.fatigueAt = (Math.floor(mins / 30) + 1) * 30;
+      this.prompt += ` You have been running study blocks for ${Math.floor(mins)} minutes; a short break helps keep sessions comparable.`;
+    }
     $('stPrompt').textContent = this.prompt; $('stResult').hidden = true; $('stNext').hidden = true;
     if (focus) focus.focus();
     Announce.say(this.prompt, 'study', true);
   },
+  /* The first audio event of the trial gives its onset: the audio clock time of that block,
+     mapped to the page clock by the output timestamp (which already counts the output delay)
+     or, without one, by the audio clock now plus the reported output delay. Events made
+     before the trial began are skipped. */
+  markOnset(ev) {
+    const tr = this.awaitOnset;
+    if (!tr || tr !== this.trial) { this.awaitOnset = null; return; }
+    if (!ev || !(ev.type === 'scan' || ev.type === 'chord') || !Number.isFinite(ev.t)) return;
+    if (tr.ctxAt != null && ev.t < tr.ctxAt - 0.003) return;
+    const ctx = Engine.ctx, now = performance.now();
+    let ts = null; try { ts = ctx.getOutputTimestamp ? ctx.getOutputTimestamp() : null; } catch (e) {}
+    tr.onsetAudio = ev.t;
+    if (ts && ts.performanceTime > 0 && Number.isFinite(ts.contextTime) && ts.contextTime > 0) {
+      tr.onset = ts.performanceTime + (ev.t - ts.contextTime) * 1000; tr.onsetMethod = 'audio clock, output timestamp';
+    } else { tr.onset = now - (ctx.currentTime - ev.t) * 1000 + Engine.outLatency(); tr.onsetMethod = 'audio clock plus reported latency'; }
+    this.awaitOnset = null;
+  },
   setMotion(base) {
-    const c = this.cfg;
+    const c = this.cfg, tr = this.trial;
     Drive.stop();
     if (c.motion === 'still') Drive.still(base);
     else if (c.motion === 'const') Drive.constant(base, c.speed);
-    else if (c.motion === 'replay') Drive.replay(c.rec, base, true);
+    else if (c.motion === 'replay' && c.yoke) {
+      // Yoked: this trial's own path from the active block; when it ends the view holds still.
+      const path = tr && Yokes.path(c.yoke, tr.practice, tr.n);
+      if (path) Drive.replay(path, base, false, () => Drive.still(Motion.uyaw)); else Drive.still(base);
+    } else if (c.motion === 'replay') Drive.replay(c.rec, base, true);
     else { Motion.uyaw = base; Motion.yaw = wrap360(base); Motion.pending = 0; Motion.drag = 0; }
   },
   showControls(which) {
     $('stFaceBox').hidden = which !== 'face'; $('stIdentBox').hidden = which !== 'ident'; $('stDirBox').hidden = which !== 'dir';
     $('stChangeBox').hidden = which !== 'change';
+    const th = this.cfg && this.cfg.task === 'threshold';
+    $('stDirLegend').textContent = th ? 'Is the object left or right of straight ahead? Key 1 for left, 2 for right.' : 'Which way did the ball move? Key 1 for left, 2 for right.';
+    $('stLeft').textContent = th ? '1: Left of straight ahead' : '1: It moved left';
+    $('stRight').textContent = th ? '2: Right of straight ahead' : '2: It moved right';
     $('stBearing').value = '';
     for (const b of document.querySelectorAll('#stIdentBox button, #stDirBox button, #stChangeBox button')) b.disabled = false;
   },
@@ -3745,6 +3986,11 @@ const Study = {
   },
   tick(now) {
     const tr = this.trial;
+    // An active trial's turning, for a yoked replay later: every 50 ms at most.
+    if (this.running && tr && tr.path && (this.phase === 'listen' || this.phase === 'answer')) {
+      const ms = Math.round(now - tr.t0), last = tr.path[tr.path.length - 1];
+      if (ms - last[0] >= Yokes.GAP_MS && tr.path.length < Yokes.MAX_SAMPLES) tr.path.push([ms, Math.round((Motion.uyaw - tr.base) * 100)]);
+    }
     // The manual and all-at-once modes have no sweeps to count, so they listen for scan times instead.
     if (!this.running || this.phase !== 'listen' || !tr || !noSweep(tr.mode)) return;
     const T = Settings.num('scanT') * 1000;
@@ -3781,6 +4027,8 @@ const Study = {
   recall() {
     const tr = this.trial, lim = this.cfg.limit ? ` You have ${this.cfg.limit} seconds.` : '';
     this.muted = true; setVol(); Drive.stop();
+    // The sound stops at the ears one output delay after the mute.
+    tr.listenEnd = performance.now() + Engine.outLatency();
     tr.turnFrom = Motion.uyaw; this.turnText = '';
     this.prompt = `Sound off. From memory, turn to face the ${tr.target.name}, then press Enter. Or type its bearing from straight ahead.${lim}`;
     $('stPrompt').textContent = this.prompt;
@@ -3810,12 +4058,27 @@ const Study = {
   numberKey(n) {
     if (!this.running || this.phase !== 'answer') return false;
     if (this.cfg.task === 'identify' && n <= Scene.objs.length) { this.choose(Scene.objs[n - 1].name); return true; }
-    if (this.cfg.task === 'motion' && n <= 2) { this.chooseDir(n === 1 ? -1 : 1); return true; }
+    if ((this.cfg.task === 'motion' || this.cfg.task === 'threshold') && n <= 2) { this.chooseDir(n === 1 ? -1 : 1); return true; }
     if (this.cfg.task === 'change' && n <= 5) { this.chooseChange(['none', 'unsure', 'appear', 'vanish', 'move'][n - 1]); return true; }
     return false;
   },
   choose(name) { if (this.running && this.phase === 'answer' && this.cfg.task === 'identify') this.score({ answer: name, correct: name === this.trial.target.name }); },
-  chooseDir(d) { if (this.running && this.phase === 'answer' && this.cfg.task === 'motion') this.score({ answer: d < 0 ? 'left' : 'right', correct: d === this.trial.dir }); },
+  chooseDir(d) {
+    if (!this.running || this.phase !== 'answer') return;
+    if (this.cfg.task === 'motion') this.score({ answer: d < 0 ? 'left' : 'right', correct: d === this.trial.dir });
+    else if (this.cfg.task === 'threshold') this.score({ answer: d < 0 ? 'left' : 'right', correct: d === this.trial.side });
+  },
+  // The raw rates of the sound on this trial: picture points per second and the pitch-separation limit.
+  rawRates(p) {
+    if (!p || !p.cols || !p.T) return {};
+    if (p.mode === 'chord') return { tau: null, sweep: null, px: null, lim: null };
+    if (p.split) {
+      const f = splitFigures(p), streams = f.alt ? 1 : 2;
+      return { tau: f.tau, sweep: f.sweep, px: streams * p.rows / f.tau, lim: Math.min(f.bounds[0], f.bounds[1]) };
+    }
+    const tau = p.T / p.cols;
+    return { tau, sweep: p.mode === 'manual' ? null : tau * (p.w1 - p.w0 + 1), px: p.rows / tau, lim: 1 + (p.fh - p.fl) * tau / 2 };
+  },
   score(res) {
     if (!this.running || this.phase !== 'answer') return;
     clearTimeout(this.timer);
@@ -3823,10 +4086,19 @@ const Study = {
     const rt = res.timedOut ? null : Math.max(0, Math.round(now - tr.answerFrom));
     this.phase = 'feedback';
     Drive.stop(); this.ball = null; this.ballOn = false; this.probe = null; this.muted = false; setVol();
-    const truth = c.task === 'motion' ? (tr.dir < 0 ? 'left' : 'right') : tr.target.name;
-    const round1 = v => v == null ? null : Math.round(v * 10) / 10;
+    const truth = c.task === 'motion' ? (tr.dir < 0 ? 'left' : 'right') : c.task === 'threshold' ? (tr.side < 0 ? 'left' : 'right') : tr.target.name;
+    const round1 = v => v == null || !Number.isFinite(v) ? null : Math.round(v * 10) / 10;
+    const round3 = v => v == null || !Number.isFinite(v) ? null : Math.round(v * 1000) / 1000;
+    const rr = this.rawRates(p), ctx = Engine.ctx, ck = Checks.saved();
+    // Answered before the trial's sound reached the ears: nothing was heard, so no listening time.
+    const early = this.awaitOnset === tr;
+    if (early) this.awaitOnset = null;
+    const onsetOk = tr.onset != null && Number.isFinite(tr.onset);
+    const listenEnd = c.task === 'imagery' ? tr.listenEnd : now;
+    // The staircase moves on scored trials only.
+    if (c.task === 'threshold' && !tr.practice && !res.timedOut) Stair.update(this.stair, !!res.correct);
     StudyLog.add({ time: new Date().toISOString(), session: this.session, block: this.block, trial: tr.n, task: c.task, mode: tr.mode,
-      mode_choice: c.mode, motion: c.motion, recording: c.motion === 'replay' ? c.rec.name : '', auto_speed_deg_s: c.motion === 'const' ? c.speed : null,
+      mode_choice: c.mode, motion: c.motion, recording: c.motion === 'replay' ? (c.yoke ? Yokes.label(c.yoke) : c.rec.name) : '', auto_speed_deg_s: c.motion === 'const' ? c.speed : null,
       sweeps: c.task === 'imagery' ? c.k : null, time_limit_s: c.limit || null, target: truth,
       answer: res.timedOut ? '' : res.answer, error_deg: res.timedOut || res.err == null ? null : round1(res.err),
       signed_error_deg: res.timedOut || res.signed == null ? null : round1(res.signed),
@@ -3837,26 +4109,47 @@ const Study = {
       change_kind: c.task === 'change' ? tr.kind : null, change_answer: c.task === 'change' && !res.timedOut ? res.said : null,
       sdt: c.task === 'change' && !res.timedOut ? res.sdt : null,
       motion_layer: tr.f.mlayer, motion_layer_choice: c.mlayer, fovea: tr.f.fovea ? Scanner.foveaName() : 'uniform', fovea_choice: c.fovea,
-      edges: tr.f.edges, edges_choice: c.edges, split_pattern: tr.split && !this.fallback ? $('splitPat').value : '' });
+      edges: tr.f.edges, edges_choice: c.edges, split_pattern: tr.split && !this.fallback ? $('splitPat').value : '',
+      practice: tr.practice, seed: c.seed, trial_index: tr.index, start_heading_deg: round1(wrap360(tr.face)),
+      target_az_deg: ['locate', 'identify', 'imagery', 'threshold'].includes(c.task) ? tr.target.az : null, probe_az_deg: c.task === 'change' ? round1(tr.probeAz) : null,
+      probe_moved_to_deg: c.task === 'change' && tr.kind === 'move' ? round1(tr.probeAz2) : null, probe_present: c.task === 'change' ? tr.present : null,
+      ball_dir: c.task === 'motion' ? tr.dir : null, level_deg: c.task === 'threshold' ? round3(tr.level) : null,
+      stair_reversals: c.task === 'threshold' ? this.stair.reversals.length : null,
+      freq_lo_hz: p.fl, freq_hi_hz: p.fh, col_time_ms: rr.tau == null ? null : round3(rr.tau * 1000), sweep_s: round3(rr.sweep),
+      raw_px_s: rr.px == null ? null : Math.round(rr.px), pitch_limit_rows: round1(rr.lim),
+      onset_audio_s: onsetOk && tr.onsetAudio != null ? Math.round(tr.onsetAudio * 1e6) / 1e6 : null, onset_method: onsetOk ? tr.onsetMethod : early ? 'answered before the sound began' : 'not known',
+      out_latency_ms: ctx ? round1(Engine.outLatency()) : null, base_latency_ms: ctx && ctx.baseLatency != null ? round1(ctx.baseLatency * 1000) : null,
+      sample_rate: ctx ? ctx.sampleRate : null,
+      rt_onset_ms: onsetOk && !res.timedOut ? Math.round(now - tr.onset) : null,
+      listen_ms: onsetOk && listenEnd != null ? Math.max(0, Math.round(listenEnd - tr.onset)) : early ? 0 : null, trial_ms: Math.round(now - tr.t0),
+      volume_pct: volUsed(), hp_check: ck.hp ? (ck.hp.passed ? 'passed' : 'failed') : '', hp_check_correct: ck.hp ? ck.hp.correct : null, hp_check_time: ck.hp ? ck.hp.time : '',
+      stereo_check: ck.stereo ? (ck.stereo.passed ? 'passed' : 'failed') : '', stereo_check_time: ck.stereo ? ck.stereo.time : '',
+      comfort_volume_pct: ck.level ? ck.level.vol : null, session_min: round1((now - this.sessionT0) / 60000),
+      yoked_from: c.yoke ? c.yoke.id : '', plan_id: c.planStep ? c.planStep.id : '', plan_step: c.planStep ? c.planStep.step + 1 : null });
+    if (tr.path) this.paths.push({ trial: tr.n, practice: tr.practice, samples: tr.path.slice() });
     let msg;
-    if (res.timedOut) msg = `Time is up. ${c.feedback ? (c.task === 'motion' ? `The ball moved ${truth}.` : c.task === 'identify' ? `It was the ${truth}.` : c.task === 'change' ? `${cap1(CHANGE_NAMES[tr.kind])}.` : '') : ''}`;
+    if (res.timedOut) msg = `Time is up. ${c.feedback || tr.practice ? (c.task === 'motion' ? `The ball moved ${truth}.` : c.task === 'threshold' ? `It was to the ${truth}.` : c.task === 'identify' ? `It was the ${truth}.` : c.task === 'change' ? `${cap1(CHANGE_NAMES[tr.kind])}.` : '') : ''}`;
     else if (ERROR_TASKS[c.task]) {
       const e = Math.round(res.err), side = Math.round(res.signed) > 0 ? 'to the right of it' : 'to the left of it';
-      msg = c.feedback ? (e === 0 ? `Spot on: you faced the ${truth}.` : `${e} degrees off: you pointed ${side}.`) : 'Answer recorded.';
-    } else if (c.task === 'identify') msg = c.feedback ? (res.correct ? `Right: it was the ${truth}.` : `Not this time: it was the ${truth}, not the ${res.answer}.`) : 'Answer recorded.';
+      msg = c.feedback || tr.practice ? (e === 0 ? `Spot on: you faced the ${truth}.` : `${e} degrees off: you pointed ${side}.`) : 'Answer recorded.';
+    } else if (c.task === 'identify') msg = c.feedback || tr.practice ? (res.correct ? `Right: it was the ${truth}.` : `Not this time: it was the ${truth}, not the ${res.answer}.`) : 'Answer recorded.';
     else if (c.task === 'change') {
       const what = tr.kind === 'none' ? 'nothing changed' : CHANGE_NAMES[tr.kind];
       const kindNote = res.correct && tr.kind !== 'none' && ['appear', 'vanish', 'move'].includes(res.said) ? (res.said === tr.kind ? ' You named it, too.' : ` It was not ${CHANGE_NAMES[res.said]}, though.`) : '';
-      msg = c.feedback ? (res.correct ? `Right: ${what}.${kindNote}` : `Not this time: ${what}.`) : 'Answer recorded.';
+      msg = c.feedback || tr.practice ? (res.correct ? `Right: ${what}.${kindNote}` : `Not this time: ${what}.`) : 'Answer recorded.';
+    } else if (c.task === 'threshold') {
+      const deg = tr.level >= 1 ? tr.level.toFixed(1) : tr.level.toFixed(2);
+      msg = c.feedback || tr.practice ? `${res.correct ? 'Right' : 'Not this time'}: the ${tr.target.name} was ${deg} degrees to the ${truth}.` : 'Answer recorded.';
     }
-    else msg = c.feedback ? (res.correct ? `Right: it moved ${truth}.` : `Not this time: it moved ${truth}.`) : 'Answer recorded.';
+    else msg = c.feedback || tr.practice ? (res.correct ? `Right: it moved ${truth}.` : `Not this time: it moved ${truth}.`) : 'Answer recorded.';
+    if (tr.practice) msg += ' Practice, not scored.';
     if (rt != null) msg += ` ${secondsWords(rt / 1000)}.`;
     if (this.blind && c.feedback) msg += ` The mode was ${MODE_NAMES[tr.mode]}.`;
     if (c.split === 'random' && c.feedback) msg += ` Split-ear streams were ${tr.split ? 'on' : 'off'}.`;
     for (const F of FACTORS) if (c[F.key] === 'random' && c.feedback) msg += ` ${cap1(F.name)} was ${tr.f[F.key] ? 'on' : 'off'}.`;
     for (const b of document.querySelectorAll('#stIdentBox button, #stDirBox button, #stChangeBox button')) b.disabled = true;
-    const last = this.i >= c.n;
-    msg += last ? ' That was the last trial. Press N or Finish block for the block summary.' : ' Press N or Next trial when you are ready.';
+    const last = this.i >= this.total();
+    msg += last ? ' That was the last trial. Press N or Finish block for the block summary.' : tr.practice && this.i === c.practice ? ' Practice is over; the scored trials start next. Press N or Next trial when you are ready.' : ' Press N or Next trial when you are ready.';
     $('stResult').textContent = msg; $('stResult').hidden = false;
     $('stNext').textContent = last ? 'Finish block' : 'Next trial'; $('stNext').hidden = false; $('stNext').focus();
     this.prompt = msg;
@@ -3866,15 +4159,21 @@ const Study = {
   stop() { if (this.running) this.finish(true); },
   finish(stopped) {
     clearTimeout(this.timer); Drive.stop();
-    const c = this.cfg, rows = StudyLog.load().filter(r => r.session === this.session && r.block === this.block);
+    const c = this.cfg, all = StudyLog.load().filter(r => r.session === this.session && r.block === this.block), rows = all.filter(r => !r.practice);
     const usedFallback = this.fallback;
-    Object.assign(this, { f: {}, running: false, mode: null, split: null, blind: false, muted: false, ball: null, ballOn: null, probe: null, fallback: false, phase: 'idle', trial: null, prompt: '' });
+    // An active block's paths are kept for a yoked replay later.
+    if (c.motion === 'active' && this.paths.length && rows.length)
+      Yokes.add({ id: 'y' + Date.now().toString(36), created: new Date().toISOString(), session: this.session, block: this.block, task: c.task,
+        seed: c.seed, n: c.n, practice: c.practice, k: c.k, mode_choice: c.mode, trials: this.paths });
+    if (c.planStep && rows.length) Plan.done(c.planStep);
+    Object.assign(this, { f: {}, running: false, mode: null, split: null, blind: false, muted: false, ball: null, ballOn: null, probe: null, fallback: false, phase: 'idle', trial: null, prompt: '', awaitOnset: null, paths: [] });
     setVol(); Motion.autoOff = false; lockModeRadios();
     $('viewsHidden').hidden = true; $('viewsH').closest('section').classList.remove('views-hidden');
     $('stStart').disabled = false; $('stStop').disabled = true; $('trialBox').hidden = true;
     for (const id of STUDY_FIELDS) $(id).disabled = false;
     Scanner.push();
-    let msg = `${stopped ? 'Block stopped' : 'Block finished'}. ${rows.length ? Progress.blockWords(c.task, rows) : 'No trials were answered.'}`;
+    let msg = `${stopped ? 'Block stopped' : 'Block finished'}. ${rows.length ? Progress.blockWords(c.task, rows) : all.length ? 'Only practice trials were answered.' : 'No trials were answered.'}`;
+    if (all.length > rows.length) msg += ` ${all.length - rows.length} practice trial${all.length - rows.length === 1 ? ' was' : 's were'} left out of the score.`;
     if (usedFallback) msg += ' The single-stream fallback was used in this block; that is recorded, not counted against you.';
     // An offer only: a journal note is never required, and nothing opens by itself.
     if ($('stJournal').checked && rows.length) {
@@ -3884,7 +4183,7 @@ const Study = {
     }
     note('stMsg', msg, 'study');
     $('stStart').focus();
-    Progress.render();
+    Recs.render(); Progress.render();
   },
   // Relative turn since the trial (or, for imagery, the recall) began: never the heading itself.
   updateTurnText(now) {
@@ -3905,8 +4204,9 @@ const Study = {
   describeParts() {
     if (!this.running) return [];
     const listen = this.cfg.task === 'change' ? 'listening; any change comes between sweeps, and then the question' : 'listening; the question comes when the sound stops';
-    const phase = { listen, answer: 'waiting for your answer', feedback: 'answered; press N for the next trial', ready: 'starting' }[this.phase];
-    const p = [`Study block ${this.block} of session ${this.session}: ${this.cfgWords()}. Trial ${this.i}, ${phase}.`];
+    const phase = { listen, answer: 'waiting for your answer', feedback: 'answered; press N for the next trial', ready: 'starting', break: 'on a break; press N to go on' }[this.phase];
+    const tr = this.trial, which = tr && tr.practice ? `Practice trial ${tr.n}` : `Trial ${tr ? tr.n : Math.max(0, this.i - this.cfg.practice)}`;
+    const p = [`Study block ${this.block} of session ${this.session}: ${this.cfgWords()}. ${which}, ${phase}.`];
     if (this.fallback) p.push('The single-stream fallback is on for the rest of this block: split-ear streams are off.');
     if (this.phase === 'answer' && this.prompt) p.push(this.prompt);
     return p;
@@ -3946,15 +4246,64 @@ function sdtScores(rows) {
   return { d: zOf(H) - zOf(F), H, F, hits, fas, nS: S.length, nN: N.length, hitRate: hits / S.length, faRate: fas / N.length };
 }
 const PROG_FACTOR_WORDS = { 'ml-on': ', motion layer on', 'ml-off': ', motion layer off', 'fov-on': ', foveated', 'fov-off': ', uniform columns', 'edge-on': ', edge emphasis on', 'edge-off': ', edge emphasis off' };
+/* The threshold task's score for some trials: the staircase estimate, from the reversals of
+   each block's own staircase (replayed from the log in order), pooled as a geometric mean;
+   null with fewer than 4 usable reversals (6 in a single block). */
+function stairScore(rows) {
+  const blocks = new Map();
+  for (const r of rows) { if (r.level_deg == null || r.correct == null || r.timed_out) continue; const k = r.session + '|' + r.block; if (!blocks.has(k)) blocks.set(k, []); blocks.get(k).push(r); }
+  let rev = [];
+  // As Stair.estimate, block by block: the reversals after the first two, an even number, the last 8 at most.
+  for (const b of blocks.values()) {
+    const r = Stair.replay(b.sort((x, y) => x.trial - y.trial).map(x => [x.level_deg, !!x.correct])).reversals.slice(2), k = Math.min(8, r.length - (r.length % 2));
+    if (k) rev = rev.concat(r.slice(-k));
+  }
+  if (rev.length < 4) return null;
+  return Math.exp(rev.reduce((a, v) => a + Math.log(v), 0) / rev.length);
+}
+// The chance level of each task's score, in its own units, and words for it.
+const CHANCE = { locate: 90, imagery: 90, identify: 100 / 7, motion: 50, change: 0 };
+const lowerBetter = task => !!ERROR_TASKS[task] || task === 'threshold';
 const Progress = {
   metric(task, rows) {
     if (task === 'change') { const s = sdtScores(rows); return s ? s.d : null; }
+    if (task === 'threshold') return stairScore(rows);
     if (ERROR_TASKS[task]) { const v = rows.filter(r => r.error_deg != null).map(r => r.error_deg); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }
     const v = rows.filter(r => r.correct != null); return v.length ? 100 * v.filter(r => r.correct).length / v.length : null;
   },
-  fmt(task, v) { return v == null ? '–' : task === 'change' ? `d′ ${noNegZero(v.toFixed(2))}` : ERROR_TASKS[task] ? `${Math.round(v)}°` : `${Math.round(v)}%`; },
+  fmt(task, v) { return v == null ? '–' : task === 'change' ? `d′ ${noNegZero(v.toFixed(2))}` : task === 'threshold' ? `${v.toFixed(1)}°` : ERROR_TASKS[task] ? `${Math.round(v)}°` : `${Math.round(v)}%`; },
   // Words for the metric: what it is called and which way is better.
-  metricName(task) { return task === 'change' ? 'd′ (sensitivity)' : ERROR_TASKS[task] ? 'error' : 'accuracy'; },
+  metricName(task) { return task === 'change' ? 'd′ (sensitivity)' : task === 'threshold' ? 'threshold' : ERROR_TASKS[task] ? 'error' : 'accuracy'; },
+  /* A bootstrap 95% interval for one group's score, or null with fewer than 5 trials (the
+     interval would mostly show which few trials were drawn). Change and catch trials are
+     resampled separately; the threshold has no interval here (its fit is in the notes). */
+  ci(task, rows) {
+    if (task === 'threshold') return null;
+    if (task === 'change') {
+      const S = rows.filter(r => r.sdt === 'hit' || r.sdt === 'miss'), N = rows.filter(r => r.sdt === 'fa' || r.sdt === 'cr');
+      if (S.length < 5 || N.length < 5) return null;
+      return Throughput.bootPair(S, N, (a, b) => { const s = sdtScores(a.concat(b)); return s ? s.d : null; });
+    }
+    const use = ERROR_TASKS[task] ? rows.filter(r => r.error_deg != null) : rows.filter(r => r.correct != null);
+    return use.length < 5 ? null : bootstrap(use, s => this.metric(task, s));
+  },
+  ciWords(task, ci, n) { return ci ? `${this.fmt(task, ci.lo)} to ${this.fmt(task, ci.hi)}` : n < 5 || task !== 'threshold' ? 'too few trials (under 5 of each kind)' : 'see the fit in the notes'; },
+  // Near the top or the bottom of the scale, where a change is hard to see; in words, or ''.
+  edgeNote(task, rows, v) {
+    if (v == null) return '';
+    if (task === 'identify' || task === 'motion') return v >= 95 ? 'near ceiling: little room to improve' : v <= CHANCE[task] + 5 ? 'near chance' : '';
+    if (ERROR_TASKS[task]) return v <= 3 ? 'near ceiling: close to the answer resolution' : v >= 80 ? 'near chance (pointing at random averages 90°)' : '';
+    if (task === 'change') {
+      const s = sdtScores(rows); if (!s) return '';
+      const top = zOf((s.nS + 0.5) / (s.nS + 1)) - zOf(0.5 / (s.nN + 1));
+      return s.hits === s.nS && s.fas === 0 ? `at the ceiling these trial counts allow (d′ ${top.toFixed(2)})` : Math.abs(s.d) < 0.3 ? 'near chance' : '';
+    }
+    if (task === 'threshold') {
+      const f = Stair.fit(rows.filter(r => r.level_deg != null && r.correct != null && !r.timed_out).map(r => [r.level_deg, !!r.correct]));
+      return f && rows.length >= 30 ? `fitted 75% point ${f.x75.toFixed(1)}°, slope ${f.beta.toFixed(1)}, over ${f.n} trials` : 'fit needs 30 trials';
+    }
+    return '';
+  },
   // { 'mode|motion': [{ session, n, value, rt }] } for one task, sessions in order.
   series(task, log) {
     const groups = {};
@@ -3972,10 +4321,10 @@ const Progress = {
     return out;
   },
   sentence(task, mode, motion, pts) {
-    const head = `${cap1(TASK_NAMES[task])}, ${MODE_NAMES[mode]}, ${MOTION_NAMES[motion]}: `, err = ERROR_TASKS[task];
+    const head = `${cap1(TASK_NAMES[task])}, ${MODE_NAMES[mode]}, ${MOTION_NAMES[motion]}: `, err = lowerBetter(task);
     const what = this.metricName(task), f = v => this.fmt(task, v);
-    if (pts.length === 1) return head + `${err ? 'mean error' : what} ${f(pts[0].value)} in session ${pts[0].session} (${pts[0].n} trial${pts[0].n === 1 ? '' : 's'}).`;
-    const a = pts[0].value, b = pts[pts.length - 1].value, d = b - a, flat = Math.abs(d) < (task === 'change' ? 0.2 : err ? 2 : 5);
+    if (pts.length === 1) return head + `${ERROR_TASKS[task] ? 'mean error' : what} ${f(pts[0].value)} in session ${pts[0].session} (${pts[0].n} trial${pts[0].n === 1 ? '' : 's'}).`;
+    const a = pts[0].value, b = pts[pts.length - 1].value, d = b - a, flat = Math.abs(d) < (task === 'change' ? 0.2 : task === 'threshold' ? 0.3 : err ? 2 : 5);
     const verb = flat ? 'stayed about the same,' : d < 0 ? 'fell' : 'rose';
     return head + `${what} ${verb} from ${f(a)} to ${f(b)} over ${pts.length} sessions.`;
   },
@@ -3985,6 +4334,10 @@ const Progress = {
       const s = sdtScores(rows), ch = rows.filter(r => r.sdt === 'hit' || r.sdt === 'miss'), ca = rows.filter(r => r.sdt === 'fa' || r.sdt === 'cr');
       const parts = `${ch.filter(r => r.sdt === 'hit').length} of ${ch.length} changes heard, ${ca.filter(r => r.sdt === 'fa').length} false alarm${ca.filter(r => r.sdt === 'fa').length === 1 ? '' : 's'} in ${ca.length} catch trial${ca.length === 1 ? '' : 's'}`;
       return (s ? `d′ ${noNegZero(s.d.toFixed(2))}: ${parts}` : `${cap1(parts)}; d′ needs both change and catch trials`) + (out ? `, ${out} timed out.` : '.');
+    }
+    if (task === 'threshold') {
+      const r = rows.filter(x => x.level_deg != null), last = r[r.length - 1];
+      return `${rows.length} trial${rows.length === 1 ? '' : 's'}, ${last ? last.stair_reversals : 0} reversals; ${v == null ? 'a threshold needs at least 6 reversals' : `staircase threshold ${v.toFixed(1)} degrees`}` + (out ? `, ${out} timed out.` : '.');
     }
     const t = ERROR_TASKS[task] ? `Mean error ${Math.round(v == null ? 0 : v)} degrees over ${rows.length} trial${rows.length === 1 ? '' : 's'}`
       : `${rows.filter(r => r.correct).length} of ${rows.length} correct`;
@@ -3998,7 +4351,7 @@ const Progress = {
   /* The study log, limited by "Split-ear streams" in the progress view (rows without it were
      unsplit), and by one answer about you as it was on each trial's date, when one is chosen. */
   log() {
-    const f = $('progSplit').value, all = StudyLog.load(), pf = $('progFactor').value;
+    const f = $('progSplit').value, all = StudyLog.load().filter(r => !r.practice), pf = $('progFactor').value;
     let out = f === 'all' ? all : all.filter(r => !!r.split === (f === 'on'));
     // Rows logged before a factor existed count as off.
     if (pf !== 'all') {
@@ -4063,20 +4416,43 @@ const Progress = {
     for (const t of lines.length ? lines : [`No ${TASK_NAMES[task]} trials yet.`]) { const li = document.createElement('li'); li.textContent = t; ul.append(li); }
     this.chart(task, motion, log);
     // Table: every mode and motion for the task, one row per session.
-    $('progTableCap').textContent = `${cap1(TASK_NAMES[task])}: per session, every mode and motion. ${task === 'change' ? 'd′, higher is better, with the hit and false-alarm rates' : err ? 'Mean angle error, lower is better' : 'Percent correct, higher is better'}.`;
-    $('progHead').innerHTML = `<tr><th scope="col">Mode</th><th scope="col">Motion</th><th scope="col">Session</th><th scope="col">Trials</th><th scope="col">${task === 'change' ? 'd′ (hits, false alarms)' : err ? 'Mean error' : 'Correct'}</th><th scope="col">Mean response time</th></tr>`;
+    $('progTableCap').textContent = `${cap1(TASK_NAMES[task])}: per session, every mode and motion. ${task === 'change' ? 'd′, higher is better, with the hit and false-alarm rates and the criterion c' : task === 'threshold' ? 'Staircase threshold in degrees, lower is better' : err ? 'Mean angle error, lower is better' : 'Percent correct, higher is better'}. Each score has a bootstrap 95% interval: the range the score would likely fall in if the same sessions were run again. Practice trials are left out.`;
+    $('progHead').innerHTML = `<tr><th scope="col">Mode</th><th scope="col">Motion</th><th scope="col">Session</th><th scope="col">Trials</th><th scope="col">${task === 'change' ? 'd′ (hits, false alarms)' : task === 'threshold' ? 'Threshold' : err ? 'Mean error' : 'Correct'}</th><th scope="col">95% interval</th><th scope="col">Chance level</th>${task === 'change' ? '<th scope="col">Criterion c</th>' : ''}<th scope="col">Mean response time</th><th scope="col">Notes</th></tr>`;
     const tb = $('progRows'); tb.textContent = '';
-    const s = this.series(task, log);
+    const s = this.series(task, log), chance = task === 'change' ? 'd′ 0' : task === 'threshold' ? '–' : this.fmt(task, CHANCE[task]);
     for (const S of SERIES) for (const m of Object.keys(MOTION_NAMES)) for (const p of s[`${S.mode}|${m}`] || []) {
-      const tr = document.createElement('tr');
+      const tr = document.createElement('tr'), rows = log.filter(r => r.task === task && r.mode === S.mode && r.motion === m && r.session === p.session);
       const score = p.sdt ? `${this.fmt(task, p.value)} (${Math.round(p.sdt.hitRate * 100)}%, ${Math.round(p.sdt.faRate * 100)}%)` : this.fmt(task, p.value);
-      for (const t of [cap1(MODE_NAMES[S.mode]), cap1(MOTION_NAMES[m]), String(p.session), String(p.n), score, p.rt == null ? '–' : `${(p.rt / 1000).toFixed(1)} s`]) {
-        const td = document.createElement('td'); td.textContent = t; tr.append(td);
-      }
+      const cells = [cap1(MODE_NAMES[S.mode]), cap1(MOTION_NAMES[m]), String(p.session), String(p.n), score, this.ciWords(task, this.ci(task, rows), p.n), chance];
+      if (task === 'change') { const c = Info.criterion(p.sdt.H, p.sdt.F); cells.push(`${noNegZero(c.toFixed(2))}${Math.abs(c) < 0.1 ? ', unbiased' : c > 0 ? ', leaning to "nothing changed"' : ', leaning to "changed"'}`); }
+      cells.push(p.rt == null ? '–' : `${(p.rt / 1000).toFixed(1)} s`, this.edgeNote(task, rows, p.value) || '–');
+      for (const t of cells) { const td = document.createElement('td'); td.textContent = t; tr.append(td); }
       tb.append(tr);
     }
-    if (!tb.children.length) { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 6; td.textContent = 'No trials yet.'; tr.append(td); tb.append(tr); }
+    if (!tb.children.length) { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = task === 'change' ? 10 : 9; td.textContent = 'No trials yet.'; tr.append(td); tb.append(tr); }
+    this.curves(task, log);
+    Throughput.render(task, log);
     this.ratings(task, log);
+  },
+  /* Learning curves: for each mode and motion with at least 4 sessions of 5 or more scored
+     trials, the exponential fit across sessions; otherwise one sentence saying what is needed. */
+  CURVE_SESSIONS: 4, CURVE_TRIALS: 5,
+  curveLines(task, log) {
+    const s = this.series(task, log), lines = []; let most = 0;
+    for (const m of Object.keys(MOTION_NAMES)) for (const S of SERIES) {
+      const pts = (s[`${S.mode}|${m}`] || []).filter(p => p.n >= this.CURVE_TRIALS);
+      most = Math.max(most, pts.length);
+      if (pts.length < this.CURVE_SESSIONS) continue;
+      const f = fitExp(pts.map(p => [p.session, p.value])); if (!f) continue;
+      const fm = v => this.fmt(task, v);
+      lines.push(`${cap1(TASK_NAMES[task])}, ${MODE_NAMES[S.mode]}, ${MOTION_NAMES[m]}: fitted curve starts at ${fm(f.start)} and approaches ${fm(f.asym)}, closing about two thirds of the gap every ${f.tau.toFixed(1)} session${f.tau.toFixed(1) === '1.0' ? '' : 's'} (time constant); it accounts for ${Math.round(Math.max(0, f.r2) * 100)}% of the session-to-session variation (R² ${Math.max(0, f.r2).toFixed(2)}), over ${f.n} sessions. With one person and few sessions this describes your sessions; it is not a forecast.`);
+    }
+    if (!lines.length) lines.push(`No learning curve yet: a curve is fitted for a mode and motion once it has ${this.CURVE_SESSIONS} sessions with at least ${this.CURVE_TRIALS} scored trials each, because with fewer points a curve with three numbers fits almost anything. The most so far is ${most}.`);
+    return lines;
+  },
+  curves(task, log) {
+    const ul = $('progCurves'); ul.textContent = '';
+    for (const t of this.curveLines(task, log)) { const li = document.createElement('li'); li.textContent = t; ul.append(li); }
   },
   /* Journal ratings beside the scores: one row per study session that has trials or notes, and
      one column per journal scale question (the ones in use, then any other answered in these
@@ -4130,7 +4506,7 @@ const Progress = {
     return `<path d="M${x} ${y - r - 1}L${x + r + 1} ${y}L${x} ${y + r + 1}L${x - r - 1} ${y}Z"/>`;
   },
   chart(task, motion, log) {
-    const s = this.series(task, log), err = ERROR_TASKS[task], box = $('progChart'), legend = $('progLegend');
+    const s = this.series(task, log), err = lowerBetter(task), box = $('progChart'), legend = $('progLegend');
     const shown = SERIES.map(S => ({ ...S, pts: s[`${S.mode}|${motion}`] || [] })).filter(S => S.pts.length);
     legend.textContent = '';
     if (!shown.length) { box.innerHTML = `<p class="small text-body-secondary mb-0">No ${TASK_NAMES[task]} trials yet with the motion "${MOTION_NAMES[motion]}".</p>`; return; }
@@ -4143,9 +4519,9 @@ const Progress = {
     const vals = shown.flatMap(S => S.pts.map(p => p.value)), dp = task === 'change';
     // d′ can be below zero: the scale runs from the lowest whole number (0 at most) to 3 or more.
     const bot = dp ? Math.min(0, Math.floor(Math.min(...vals))) : 0;
-    const top = dp ? Math.max(3, Math.ceil(Math.max(...vals))) : err ? Math.max(30, Math.ceil(Math.max(...vals) / 10) * 10) : 100;
+    const top = dp ? Math.max(3, Math.ceil(Math.max(...vals))) : task === 'threshold' ? Math.max(10, Math.ceil(Math.max(...vals) / 5) * 5) : err ? Math.max(30, Math.ceil(Math.max(...vals) / 10) * 10) : 100;
     const X = sv => sess.length === 1 ? L + iw / 2 : L + iw * sess.indexOf(sv) / (sess.length - 1), Y = v => T + ih * (1 - (v - bot) / (top - bot));
-    const title = `${cap1(TASK_NAMES[task])}, ${MOTION_NAMES[motion]}: ${dp ? 'd′' : err ? 'mean angle error' : 'percent correct'} per session`;
+    const title = `${cap1(TASK_NAMES[task])}, ${MOTION_NAMES[motion]}: ${dp ? 'd′' : task === 'threshold' ? 'threshold in degrees' : err ? 'mean angle error' : 'percent correct'} per session`;
     const desc = shown.map(S => this.sentence(task, S.mode, motion, S.pts)).join(' ');
     let g = '';
     for (let i = 0; i <= 4; i++) {
@@ -4178,7 +4554,656 @@ const Progress = {
     const log = this.log();
     if (!log.length) { Announce.say('No study trials yet.', 'progress', true); return; }
     const lines = Object.keys(TASK_NAMES).flatMap(t => this.summaries(t, log));
+    // Effective throughput for every task with trials, all sessions together where there are several.
+    const tp = Object.keys(TASK_NAMES).flatMap(t => Throughput.lines(t, Throughput.groups(t, log)));
+    if (tp.length) lines.push('Effective throughput.', ...tp);
     Announce.say(lines.join(' '), 'progress', true);
+  }
+};
+
+/* ============ Seeded trial order and balanced designs ============ */
+/* A small seeded generator (mulberry32): the same seed always gives the same numbers, so a
+   block's targets, starting directions and draws can be rebuilt from the seed in its log. */
+function seededRng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const Design = {
+  // A fresh seed from 1 to 2^31 − 1, from the browser's random source where there is one.
+  newSeed() {
+    try { const u = new Uint32Array(1); crypto.getRandomValues(u); return (u[0] % 2147483646) + 1; } catch (e) { return 1 + Math.floor(Math.random() * 2147483646); }
+  },
+  // A typed seed: a whole number from 1 to 2^31 − 1, or null when the box holds anything else.
+  parseSeed(text) { const t = String(text || '').trim(); if (!/^\d{1,10}$/.test(t)) return null; const n = Number(t); return n >= 1 && n <= 2147483647 ? n : null; },
+  shuffle(a, rnd) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
+  // The longest run of equal neighbours, compared by key.
+  longestRun(seq, key = x => x) { let best = 0, run = 0; for (let i = 0; i < seq.length; i++) { run = i && key(seq[i]) === key(seq[i - 1]) ? run + 1 : 1; best = Math.max(best, run); } return best; },
+  /* n items in permuted blocks: each block is every value once, shuffled, so every value comes
+     equally often (within one, when n is not a multiple of the block) and the order is still
+     unpredictable. A block is reshuffled when it would make a run longer than maxRun (by key)
+     where it joins the last one. */
+  balanced(values, n, rnd, maxRun = 1, key = x => x) {
+    const out = [];
+    while (out.length < n) {
+      let blk = null;
+      for (let tries = 0; tries < 200; tries++) {
+        const b = this.shuffle(values.slice(), rnd), joined = out.slice(-maxRun).concat(b);
+        if (this.longestRun(joined, key) <= maxRun || tries === 199) { blk = b; break; }
+      }
+      out.push(...blk);
+    }
+    return out.slice(0, n);
+  },
+  /* A balanced Latin square for n conditions (Williams): every condition comes once in each
+     position, and each follows every other once (n even) or, with the mirrored rows, twice
+     over 2n rows (n odd). Rows are lists of indices. */
+  williams(n) {
+    // The usual order 0, 1, n−1, 2, n−2 … : start at 0, then alternate up and down.
+    const base = [0]; for (let k = 1, up = 1, dn = n - 1; base.length < n; k++) base.push(k % 2 ? up++ : dn--);
+    const rows = []; for (let r = 0; r < n; r++) rows.push(base.map(c => (c + r) % n));
+    if (n % 2) for (let r = 0; r < n; r++) rows.push(rows[r].slice().reverse());
+    return rows;
+  },
+  /* The plan for a list of conditions over some sessions: ABBA and BAAB in turn for two,
+     else one row of the balanced Latin square per session, in turn. */
+  schedule(conds, sessions) {
+    const n = conds.length, rows = [];
+    if (n === 2) for (let s = 0; s < sessions; s++) rows.push((s % 2 ? [1, 0, 0, 1] : [0, 1, 1, 0]).map(i => conds[i]));
+    else { const sq = this.williams(n); for (let s = 0; s < sessions; s++) rows.push(sq[s % sq.length].map(i => conds[i])); }
+    return { design: n === 2 ? 'ABBA' : 'balanced Latin square', rows };
+  }
+};
+
+/* ============ Information and small-sample statistics ============ */
+const LOG2E = 1 / Math.LN2;
+const log2 = x => Math.log(x) * LOG2E;
+// The binary entropy h(p) in bits.
+const hBin = p => p <= 0 || p >= 1 ? 0 : -(p * log2(p) + (1 - p) * log2(1 - p));
+/* The standard normal distribution function Φ, from the error function approximation 7.1.26
+   of Abramowitz and Stegun (absolute error below 1.5e-7). */
+function phiOf(x) {
+  const t = 1 / (1 + 0.3275911 * Math.abs(x) / Math.SQRT2);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x / 2);
+  return x >= 0 ? (1 + y) / 2 : (1 - y) / 2;
+}
+const Info = {
+  /* Mutual information between what was shown and what was answered, from pairs [shown,
+     answered], in bits. plugin is the straight estimate from the confusion matrix, which is
+     biased upward with few trials; mm adds the Miller–Madow correction to each entropy,
+     H + (m − 1) / (2 N ln 2) with m the cells seen, so the information gets
+     ((mx − 1) + (my − 1) − (mxy − 1)) / (2 N ln 2). bias is the first-order upward bias that
+     guessing alone would show, (Kx − 1)(Ky − 1) / (2 N ln 2) for Kx shown and Ky possible answers. */
+  mi(pairs, kx, ky) {
+    const N = pairs.length; if (!N) return null;
+    const cx = new Map(), cy = new Map(), cxy = new Map();
+    for (const [x, y] of pairs) { cx.set(x, (cx.get(x) || 0) + 1); cy.set(y, (cy.get(y) || 0) + 1); const k = x + '\u0000' + y; cxy.set(k, (cxy.get(k) || 0) + 1); }
+    const H = m => { let h = 0; for (const c of m.values()) { const p = c / N; h -= p * log2(p); } return h; };
+    const plugin = H(cx) + H(cy) - H(cxy);
+    const corr = ((cx.size - 1) + (cy.size - 1) - (cxy.size - 1)) / (2 * N * Math.LN2);
+    const Kx = kx || cx.size, Ky = ky || cy.size;
+    return { plugin, mm: plugin + corr, n: N, mx: cx.size, my: cy.size, mxy: cxy.size, bias: (Kx - 1) * (Ky - 1) / (2 * N * Math.LN2) };
+  },
+  /* Pointing: the spread of the signed errors on the circle. R is the length of the mean
+     unit vector of the errors; the circular standard deviation is sqrt(−2 ln R). Unlike the
+     RMS of the wrapped error, it leaves out a steady offset (pointing 10° right every time
+     still tells where the object is), and it stays sensible when an answer is near the
+     opposite side. The spread is held at 1° at least, the answer's resolution. A spread
+     σ carries as much uncertainty as a flat spread of width √(2πe) σ, about 4.13 σ (the
+     entropy of a normal distribution), so the effective error is that width, and
+     bits = log2(360 ÷ effective error), at 0 at least. */
+  circSd(errs) {
+    const n = errs.length; if (!n) return null;
+    let s = 0, c = 0; for (const e of errs) { const r = e * Math.PI / 180; s += Math.sin(r); c += Math.cos(r); }
+    const R = Math.min(1, Math.hypot(s, c) / n);
+    return R <= 0 ? Infinity : Math.sqrt(-2 * Math.log(R)) * 180 / Math.PI;
+  },
+  EFF: Math.sqrt(2 * Math.PI * Math.E),
+  pointBits(errs, range = 360) {
+    const sd = this.circSd(errs); if (sd == null) return null;
+    const eff = this.EFF * Math.max(1, sd);
+    return { sd, eff, bits: Math.max(0, log2(range / eff)), max: log2(range / this.EFF) };
+  },
+  /* Change detection: bits per decision from d′, as the capacity of a binary symmetric
+     channel whose error rate is that of an unbiased observer with this d′:
+     C = 1 − h(Φ(−d′ / 2)), with h the binary entropy. 0 at d′ = 0, toward 1 as d′ grows.
+     It reads the sensitivity only, so a habit of saying "changed" does not change it. */
+  dprimeBits(d) { return 1 - hBin(phiOf(-Math.max(0, d) / 2)); },
+  // Two choices, left or right: the binary symmetric channel at the share answered right.
+  twoChoiceBits(pc) { return 1 - hBin(pc); },
+  // Criterion c = −(z(H) + z(F)) / 2: 0 is unbiased, above 0 a leaning to "nothing changed".
+  criterion(H, F) { return -(zOf(H) + zOf(F)) / 2; }
+};
+/* Percentile bootstrap: resample the trials with replacement B times, with a fixed seed so
+   the interval on screen does not change between redraws, and take the 2.5th and 97.5th
+   percentiles of the statistic. stat gets an array of trials and returns a number or null. */
+function bootstrap(rows, stat, B = 1000, seed = 20241219) {
+  const rnd = seededRng(seed), n = rows.length, vals = [];
+  if (!n) return null;
+  for (let b = 0; b < B; b++) {
+    const s = new Array(n); for (let i = 0; i < n; i++) s[i] = rows[Math.floor(rnd() * n)];
+    const v = stat(s); if (v != null && Number.isFinite(v)) vals.push(v);
+  }
+  if (vals.length < B / 2) return null;
+  vals.sort((a, b) => a - b);
+  const q = p => vals[Math.min(vals.length - 1, Math.max(0, Math.round(p * (vals.length - 1))))];
+  return { lo: q(0.025), hi: q(0.975), n: vals.length };
+}
+/* Learning curve: an exponential approach to an asymptote, y = c + a·exp(−(s − s1) / τ), by
+   least squares: for each τ on a log grid, c and a are a straight-line fit, and the τ with the
+   least squared error wins. Returns the start (c + a), the asymptote c, τ in sessions and R². */
+function fitExp(pts) {
+  const n = pts.length; if (n < 4) return null;
+  const s1 = pts[0][0], my = pts.reduce((a, p) => a + p[1], 0) / n;
+  const sst = pts.reduce((a, p) => a + (p[1] - my) ** 2, 0);
+  let best = null;
+  for (let k = 0; k <= 240; k++) {
+    const tau = 0.25 * Math.pow(400, k / 240);
+    const xs = pts.map(p => Math.exp(-(p[0] - s1) / tau)), mx = xs.reduce((a, b) => a + b, 0) / n;
+    let sxy = 0, sxx = 0; for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (pts[i][1] - my); sxx += (xs[i] - mx) ** 2; }
+    if (sxx < 1e-12) continue;
+    const a = sxy / sxx, c = my - a * mx;
+    let sse = 0; for (let i = 0; i < n; i++) sse += (pts[i][1] - c - a * xs[i]) ** 2;
+    if (!best || sse < best.sse) best = { a, c, tau, sse };
+  }
+  if (!best) return null;
+  return { start: best.c + best.a, asym: best.c, tau: best.tau, r2: sst > 0 ? 1 - best.sse / sst : 0, n };
+}
+
+/* ============ Adaptive staircase and the psychometric function ============ */
+/* 1-up/2-down (Levitt's transformed rule): two right answers in a row make the next offset
+   smaller, one wrong answer makes it bigger, so the offset settles where two right in a row
+   is as likely as not, about 70.7% right. Steps are multiplicative: × 1.5 until the second
+   reversal, then × 1.2. */
+const Stair = {
+  START: 12, MIN: 0.25, MAX: 16, BIG: 1.5, SMALL: 1.2,
+  create(start = this.START) { return { level: start, streak: 0, dir: 0, reversals: [], n: 0 }; },
+  // Updates the state after an answer at s.level; returns the state.
+  update(s, correct) {
+    s.n++;
+    let move = 0;
+    if (correct) { s.streak++; if (s.streak >= 2) { move = -1; s.streak = 0; } } else { move = 1; s.streak = 0; }
+    if (move) {
+      if (s.dir && move !== s.dir) s.reversals.push(s.level);
+      s.dir = move;
+      const f = s.reversals.length < 2 ? this.BIG : this.SMALL;
+      s.level = Math.min(this.MAX, Math.max(this.MIN, move < 0 ? s.level / f : s.level * f));
+    }
+    return s;
+  },
+  // Replays a list of [level, correct] answers in order and gives the state.
+  replay(trials) { const s = this.create(trials.length ? trials[0][0] : this.START); for (const [, ok] of trials) this.update(s, ok); return s; },
+  /* The staircase estimate: the geometric mean of the levels at the reversals after the first
+     two, an even number of them, at most the last 8. null below 6 reversals. */
+  estimate(reversals) {
+    const r = reversals.slice(2); if (r.length < 4) return null;
+    const k = Math.min(8, r.length - (r.length % 2)), use = r.slice(-k);
+    return Math.exp(use.reduce((a, v) => a + Math.log(v), 0) / use.length);
+  },
+  /* A two-choice Weibull psychometric function: P(right) = 0.5 + (0.5 − λ)(1 − exp(−(x/α)^β)),
+     with the lapse rate λ held at 0.02. α is the offset answered right about 80% of the time,
+     β the slope. Fitted by maximum likelihood on a grid of α (0.1° to 40°) and β (0.5 to 8). */
+  LAPSE: 0.02,
+  p(x, a, b, lam = this.LAPSE) { return 0.5 + (0.5 - lam) * (1 - Math.exp(-Math.pow(x / a, b))); },
+  fit(trials, coarse) {
+    if (trials.length < 2) return null;
+    const NA = coarse ? 60 : 240, NB = coarse ? 16 : 48;
+    let best = null;
+    for (let i = 0; i < NA; i++) {
+      const a = 0.1 * Math.pow(400, i / (NA - 1));
+      for (let j = 0; j < NB; j++) {
+        const b = 0.5 * Math.pow(16, j / (NB - 1));
+        let ll = 0;
+        for (const [x, ok] of trials) { const q = this.p(x, a, b); ll += Math.log(ok ? q : 1 - q); }
+        if (!best || ll > best.ll) best = { a, b, ll };
+      }
+    }
+    // The offset answered right 75% of the time, from the fitted curve.
+    const x75 = best.a * Math.pow(-Math.log(1 - 0.25 / (0.5 - this.LAPSE)), 1 / best.b);
+    return { alpha: best.a, beta: best.b, x75, ll: best.ll, n: trials.length };
+  }
+};
+
+/* ============ Yoked replays: an active block's own paths, trial by trial ============ */
+/* When an active block ends, each trial's turning is kept: [milliseconds since the trial
+   began, heading change in hundredths of a degree], with the block's seed. A passive block
+   that replays it rebuilds the same trial list from that seed (the same targets and starting
+   directions, in the same order) and moves the view along the path turned in each trial, so
+   active and passive differ only in who did the turning. The last 30 blocks are kept. */
+const Yokes = {
+  MAX: 30, GAP_MS: 50, MAX_SAMPLES: 3000,
+  valid(y) {
+    return !!y && typeof y.id === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(y.id) && !!TASK_NAMES[y.task] && Number.isInteger(y.seed) && y.seed >= 1 &&
+      Number.isInteger(y.n) && y.n >= 1 && y.n <= 100 && Array.isArray(y.trials);
+  },
+  // A readable yoke from a profile file, with only its known fields; null when it cannot be read.
+  clean(y0) {
+    if (!Yokes.valid(y0)) return null;
+    const int = (v, lo, hi, d) => Number.isInteger(v) && v >= lo && v <= hi ? v : d;
+    const trials = y0.trials.filter(t => t && Number.isInteger(t.trial) && Array.isArray(t.samples) && t.samples.length >= 2 &&
+      t.samples.length <= Yokes.MAX_SAMPLES && t.samples.every(s => Array.isArray(s) && s.length === 2 && Number.isFinite(s[0]) && Number.isFinite(s[1])))
+      .map(t => ({ trial: t.trial, practice: t.practice === true, samples: t.samples.map(s => [Math.round(s[0]), Math.round(s[1])]) }));
+    return { id: y0.id, created: String(y0.created || ''), session: int(y0.session, 1, 1e6, 1), block: int(y0.block, 1, 1e6, 1), task: y0.task,
+      seed: y0.seed, n: y0.n, practice: int(y0.practice, 0, 10, 0), k: int(y0.k, 1, 20, 4), mode_choice: String(y0.mode_choice || ''), trials };
+  },
+  load() { return Profiles.getBig('yokes').filter(y => this.valid(y)); },
+  get(id) { return this.load().find(y => y.id === id) || null; },
+  add(y) { const a = this.load(); a.push(y); return Profiles.setBig('yokes', a.slice(-this.MAX)); },
+  label(y) { return `active block ${y.block} of session ${y.session}, ${TASK_NAMES[y.task]}, ${y.n} trial${y.n === 1 ? '' : 's'}`; },
+  // The yoke ids that a passive block has already replayed, from the study log.
+  replayed() { return new Set(StudyLog.load().map(r => r.yoked_from).filter(Boolean)); },
+  // The newest active block of this task not yet replayed, else the newest of this task.
+  suggest(task) {
+    const a = this.load().filter(y => y.task === task), done = this.replayed();
+    return a.filter(y => !done.has(y.id)).pop() || a.pop() || null;
+  },
+  // The trial's path as a recording the drive can replay, or null.
+  path(y, practice, n) {
+    const t = y && y.trials.find(x => x.practice === practice && x.trial === n);
+    if (!t || t.samples.length < 2) return null;
+    return { id: y.id + ':' + n, name: this.label(y), samples: t.samples, dur: t.samples[t.samples.length - 1][0] };
+  }
+};
+
+/* ============ Listening checks: headphones, stereo and a comfortable level ============ */
+/* The headphone check follows Woods, Siegel, Traer and McDermott (2017): six trials, each
+   three 200 Hz tones of 1 second with 100 ms ramps and 500 ms between them. One tone is 6 dB
+   quieter; of the two louder ones, one has the right channel's wave inverted (antiphase).
+   Over headphones the antiphase tone is as loud as the other; over loudspeakers the two
+   channels partly cancel in the air, so it can sound quietest. Pass: 5 or 6 of 6 right
+   (guessing passes about 1.8% of the time). No feedback is given during it. The stereo
+   check plays one tone in one ear, four times (twice each side, in a shuffled order). */
+const Checks = {
+  F: 200, DUR: 1, RAMP: 0.1, GAP: 0.5, QUIET_DB: -6, BASE: 0.3, HP_N: 6, HP_PASS: 5, busy: false, st: null, ctx: null, own: false, timer: 0,
+  // One tone as left and right samples: 'ref' in phase, 'anti' with the right channel inverted,
+  // 'quiet' in phase and 6 dB lower. amp is the reference peak.
+  tone(sr, kind, amp) {
+    const n = Math.round(this.DUR * sr), r = Math.round(this.RAMP * sr), L = new Float32Array(n), R = new Float32Array(n);
+    const g = amp * (kind === 'quiet' ? Math.pow(10, this.QUIET_DB / 20) : 1), w = 2 * Math.PI * this.F / sr;
+    for (let i = 0; i < n; i++) {
+      const env = i < r ? 0.5 - 0.5 * Math.cos(Math.PI * i / r) : i >= n - r ? 0.5 - 0.5 * Math.cos(Math.PI * (n - 1 - i) / r) : 1;
+      const v = g * env * Math.sin(w * i); L[i] = v; R[i] = kind === 'anti' ? -v : v;
+    }
+    return { L, R };
+  },
+  // A stereo tone in one ear (side −1 left, +1 right) for the stereo check, 660 Hz.
+  sideTone(sr, side, amp) {
+    const n = Math.round(0.5 * sr), r = Math.round(0.02 * sr), L = new Float32Array(n), R = new Float32Array(n), w = 2 * Math.PI * 660 / sr;
+    for (let i = 0; i < n; i++) {
+      const env = i < r ? i / r : i >= n - r ? (n - 1 - i) / r : 1, v = amp * env * Math.sin(w * i);
+      if (side < 0) L[i] = v; else R[i] = v;
+    }
+    return { L, R };
+  },
+  /* The six trials: the quiet tone comes first, second and third twice each, in a shuffled
+     order, and the other two places hold the in-phase and antiphase tones in a random order. */
+  hpPlan(rnd) {
+    return Design.shuffle([0, 0, 1, 1, 2, 2], rnd).map(q => {
+      const rest = rnd() < 0.5 ? ['ref', 'anti'] : ['anti', 'ref'], order = [];
+      for (let i = 0, j = 0; i < 3; i++) order.push(i === q ? 'quiet' : rest[j++]);
+      return { order, answer: q + 1 };
+    });
+  },
+  stereoPlan(rnd) { return Design.shuffle([-1, -1, 1, 1], rnd).map(side => ({ side, answer: side < 0 ? 1 : 2 })); },
+  // Correct answers and the verdict.
+  score(plan, answers) { const correct = plan.filter((t, i) => answers[i] === t.answer).length; return { correct, of: plan.length, passed: plan.length === this.HP_N ? correct >= this.HP_PASS : correct === plan.length }; },
+  saved() { const c = Profiles.cur.listenChecks; return c && typeof c === 'object' ? c : {}; },
+  save(part, v) { const c = { ...this.saved(), [part]: v }; Profiles.cur.listenChecks = c; Profiles.saveCur(); },
+  async context() {
+    if (Engine.running && Engine.ctx) { this.own = false; this.ctx = Engine.ctx; }
+    else { const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); this.own = true; }
+    await this.ctx.resume();
+    return this.ctx;
+  },
+  play(parts) {
+    const ctx = this.ctx, sr = ctx.sampleRate, gap = Math.round(this.GAP * sr);
+    const len = parts.reduce((a, p) => a + p.L.length, 0) + gap * (parts.length - 1);
+    const buf = ctx.createBuffer(2, len, sr), L = buf.getChannelData(0), R = buf.getChannelData(1);
+    let at = 0; for (const p of parts) { L.set(p.L, at); R.set(p.R, at); at += p.L.length + gap; }
+    const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); src.start(ctx.currentTime + 0.05);
+    return (len / sr + 0.1) * 1000;
+  },
+  async start(kind) {
+    if (Study.running) { note('ckMsg', 'Run the listening checks between study blocks, not during one.', 'checks'); return; }
+    if (this.busy) return;
+    try { await this.context(); } catch (e) { note('ckMsg', 'The check could not start: audio could not start in this browser.', 'checks'); return; }
+    const rnd = seededRng(Design.newSeed());
+    this.st = { kind, i: 0, plan: kind === 'hp' ? this.hpPlan(rnd) : this.stereoPlan(rnd), answers: [] };
+    this.busy = true; setVol();
+    const three = kind === 'hp';
+    $('ckLegend').textContent = three ? 'Which tone was the quietest? Keys 1 to 3.' : 'Which ear was the tone in? Key 1 for left, 2 for right.';
+    $('ck1').textContent = three ? '1: The first' : '1: Left ear'; $('ck2').textContent = three ? '2: The second' : '2: Right ear'; $('ck3').hidden = !three;
+    note('ckMsg', three ? 'Headphone check: 6 questions. Each plays three low tones; then choose the quietest. Answers are not marked until the end.'
+      : 'Stereo check: 4 questions. Each plays one short tone; then say which ear it was in.', 'checks');
+    $('checksH').focus();
+    this.timer = setTimeout(() => this.trial(), 1800);
+  },
+  trial() {
+    const s = this.st; if (!s) return;
+    const amp = this.BASE * volUsed() / 100, sr = this.ctx.sampleRate, t = s.plan[s.i];
+    const parts = s.kind === 'hp' ? t.order.map(k => this.tone(sr, k, amp)) : [this.sideTone(sr, t.side, amp)];
+    $('ckAnswer').hidden = true; s.phase = 'play';
+    const ms = this.play(parts);
+    setMsg('ckMsg', `Question ${s.i + 1} of ${s.plan.length}: listen.`);
+    this.timer = setTimeout(() => {
+      s.phase = 'answer'; $('ckAnswer').hidden = false;
+      for (const b of $('ckAnswer').querySelectorAll('button')) b.disabled = false;
+      $('ck1').focus();
+      Announce.say(`Question ${s.i + 1} of ${s.plan.length}. ${$('ckLegend').textContent}`, 'checks', true);
+    }, ms);
+  },
+  answer(n) {
+    const s = this.st; if (!s || s.phase !== 'answer') return false;
+    if (n < 1 || n > (s.kind === 'hp' ? 3 : 2)) return false;
+    s.answers.push(n); s.i++; s.phase = 'wait';
+    for (const b of $('ckAnswer').querySelectorAll('button')) b.disabled = true;
+    if (s.i < s.plan.length) { this.timer = setTimeout(() => this.trial(), 700); return true; }
+    this.finish();
+    return true;
+  },
+  numberKey(n) { return !!this.st && this.st.phase === 'answer' && this.answer(n); },
+  finish() {
+    const s = this.st, r = this.score(s.plan, s.answers), time = new Date().toISOString();
+    this.stop();
+    if (s.kind === 'hp') {
+      this.save('hp', { time, correct: r.correct, of: r.of, passed: r.passed });
+      note('ckMsg', r.passed ? `Headphone check passed: ${r.correct} of ${r.of} right. Saved with today's date.`
+        : `Headphone check not passed: ${r.correct} of ${r.of} right; 5 are needed. This often means loudspeakers, or headphones worn with one side off. Saved with today's date; try again with headphones on both ears.`, 'checks');
+    } else {
+      this.save('stereo', { time, correct: r.correct, of: r.of, passed: r.passed });
+      note('ckMsg', r.passed ? 'Stereo check passed: all 4 right, so left is left and right is right.'
+        : `Stereo check not passed: ${r.correct} of 4 right. Check that the headphones are not on the wrong way round, and that mono audio is off in the device's accessibility settings.`, 'checks');
+    }
+    $('checksH').focus();
+  },
+  stop() {
+    clearTimeout(this.timer); this.timer = 0;
+    if (this.own && this.ctx) this.ctx.close().catch(() => {});
+    this.ctx = null; this.own = false; this.st = null; this.busy = false; setVol();
+    $('ckAnswer').hidden = true;
+  },
+  // The level sample: two seconds of tones across the lab's usual pitch range, at the scan's loudness scale.
+  async levelSample() {
+    if (this.busy || Study.running) return;
+    try { await this.context(); } catch (e) { note('ckMsg', 'The sample could not play: audio could not start in this browser.', 'checks'); return; }
+    this.busy = true; setVol();
+    const sr = this.ctx.sampleRate, amp = this.BASE * volUsed() / 100, parts = [];
+    for (const f of [500, 1000, 2000, 4000]) {
+      const n = Math.round(0.4 * sr), r = Math.round(0.02 * sr), L = new Float32Array(n), w = 2 * Math.PI * f / sr;
+      for (let i = 0; i < n; i++) L[i] = amp * (i < r ? i / r : i >= n - r ? (n - 1 - i) / r : 1) * Math.sin(w * i);
+      parts.push({ L, R: L });
+    }
+    const keep = this.GAP; this.GAP = 0.1; const ms = this.play(parts); this.GAP = keep;
+    note('ckMsg', `Level sample playing at ${volUsed()} percent volume. It should be comfortable and clear, never loud. Change the volume under Sound and image or on your device, play it again, then save.`, 'checks');
+    this.timer = setTimeout(() => this.stop(), ms);
+  },
+  saveLevel() {
+    this.save('level', { time: new Date().toISOString(), vol: volUsed(), gentle: gentleOn() });
+    note('ckMsg', `Saved ${volUsed()} percent as your comfortable level, with today's date. Each study trial records the volume it used beside it.`, 'checks');
+  },
+  // Words for the panel and Describe now: the saved results, dated.
+  words() {
+    const c = this.saved(), day = t => new Date(t).toLocaleDateString([], { month: 'short', day: 'numeric' }), out = [];
+    if (c.hp) out.push(`Headphone check ${c.hp.passed ? 'passed' : 'not passed'}, ${c.hp.correct} of ${c.hp.of}, on ${day(c.hp.time)}.`);
+    if (c.stereo) out.push(`Stereo check ${c.stereo.passed ? 'passed' : 'not passed'} on ${day(c.stereo.time)}.`);
+    if (c.level) out.push(`Comfortable level ${c.level.vol} percent, saved on ${day(c.level.time)}.`);
+    return out.length ? out.join(' ') : 'No check run yet in this profile.';
+  },
+  render() { if (!this.busy) setMsg('ckMsg', this.words()); }
+};
+
+/* ============ Counterbalanced plan ============ */
+/* The plan is kept with the profile: the factor, the conditions, one row per session, and
+   how many planned blocks are done. "Set up the next planned block" sets the block's mode or
+   motion; a block started that way logs plan_id and plan_step, and finishing it moves on. */
+const MOTION_ORDER = ['active', 'replay', 'still', 'const'], MODE_ORDER = ['frame', 'live', 'anchor', 'manual', 'chord'];
+const Plan = {
+  pending: null,
+  get() { const p = Profiles.cur.studyPlan; return p && Array.isArray(p.rows) ? p : null; },
+  valid(p) {
+    if (!p || typeof p !== 'object' || !['motion', 'mode'].includes(p.factor) || typeof p.id !== 'string' || !Array.isArray(p.rows)) return false;
+    const names = p.factor === 'motion' ? MOTION_NAMES : MODE_NAMES;
+    return p.rows.length >= 1 && p.rows.length <= 20 && p.rows.every(r => Array.isArray(r) && r.length >= 2 && r.length <= 10 && r.every(c => !!names[c])) &&
+      Number.isInteger(p.step) && p.step >= 0;
+  },
+  steps(p) { const out = []; p.rows.forEach((r, s) => r.forEach((c, i) => out.push({ session: s + 1, pos: i + 1, cond: c }))); return out; },
+  condName(p, c) { return p.factor === 'motion' ? MOTION_NAMES[c] : MODE_NAMES[c]; },
+  make() {
+    const factor = $('planFactor').value, order = factor === 'motion' ? MOTION_ORDER : MODE_ORDER, pre = factor === 'motion' ? 'planM-' : 'planD-';
+    const conds = order.filter(c => $(pre + c).checked);
+    if (conds.length < 2) { note('planMsg', 'Tick at least two conditions to compare.', 'plan'); return; }
+    if (factor === 'motion' && conds.length > 4) return;
+    const sessions = Math.max(1, Math.min(20, Math.round(Number($('planSessions').value)) || 4));
+    const sc = Design.schedule(conds, sessions);
+    // A passive replay needs an active block before it: the first session starts with an
+    // order where active comes before replay.
+    if (conds.includes('active') && conds.includes('replay')) {
+      const ok = r => r.indexOf('active') < r.indexOf('replay'), k = sc.rows.findIndex(ok);
+      if (k > 0) sc.rows.push(...sc.rows.splice(0, k));
+    }
+    const p = { id: 'plan' + Date.now().toString(36), created: new Date().toISOString(), factor, design: sc.design, rows: sc.rows, step: 0 };
+    Profiles.cur.studyPlan = p; Profiles.saveCur(); this.render();
+    note('planMsg', `Plan made: ${sc.design}, ${sessions} session${sessions === 1 ? '' : 's'} of ${sc.rows[0].length} blocks. ${this.nextWords(p)}`, 'plan');
+  },
+  clear() {
+    if (!this.get()) return;
+    if (!confirm('Remove the counterbalanced plan? The study log keeps the plan steps already run.')) return;
+    delete Profiles.cur.studyPlan; Profiles.saveCur(); this.pending = null; this.render();
+    note('planMsg', 'Plan removed.', 'plan'); $('planMake').focus();
+  },
+  nextWords(p) {
+    const st = this.steps(p);
+    if (p.step >= st.length) return 'Every planned block is done.';
+    const x = st[p.step];
+    return `Next: block ${p.step + 1} of ${st.length}, session ${x.session} position ${x.pos}: ${this.condName(p, x.cond)}.`;
+  },
+  // Sets the block's mode or motion to the next planned condition (and, for a replay, the
+  // newest active block of this task not yet replayed).
+  next() {
+    const p = this.get(); if (!p) return;
+    if (Study.running) { note('planMsg', 'Finish or stop the block that is running first.', 'plan'); return; }
+    const st = this.steps(p);
+    if (p.step >= st.length) { note('planMsg', 'Every planned block is done. Make a new plan to go on.', 'plan'); return; }
+    const x = st[p.step];
+    let extra = '';
+    if (p.factor === 'motion') {
+      setField($('stMotion'), x.cond);
+      if (x.cond === 'replay') {
+        const y = Yokes.suggest($('stTask').value);
+        if (y) { Recs.render(); $('stRec').value = 'y:' + y.id; extra = ` It replays ${Yokes.label(y)}, trial by trial.`; }
+        else extra = ' There is no active block of this task to replay yet, so it uses the chosen recording; run the active block first for a yoked comparison.';
+      }
+    } else setField($('stMode'), x.cond);
+    this.pending = { id: p.id, step: p.step };
+    note('planMsg', `Set up planned block ${p.step + 1} of ${st.length}: session ${x.session}, position ${x.pos}, ${this.condName(p, x.cond)}.${extra} Press Start block.`, 'plan');
+    $('stStart').focus();
+  },
+  // A planned block ended with at least one scored trial: move on.
+  done(step) {
+    const p = this.get(); if (!p || !step || step.id !== p.id || step.step !== p.step) return;
+    p.step++; Profiles.saveCur(); this.render();
+  },
+  render() {
+    const p = this.get(), box = $('planTableBox');
+    $('planNext').disabled = !p; $('planClear').disabled = !p;
+    $('planMotionSet').hidden = $('planFactor').value !== 'motion'; $('planModeSet').hidden = $('planFactor').value !== 'mode';
+    if (!p) { box.hidden = true; setMsg('planMsg', 'No plan yet.'); return; }
+    box.hidden = false;
+    const cols = p.rows[0].length, done = p.step, st = this.steps(p);
+    $('planCap').textContent = `The plan (${p.design}): one row per session, the ${p.factor === 'motion' ? 'motion conditions' : 'scan modes'} in the order to run them. Done blocks are marked.`;
+    $('planHead').innerHTML = '<tr><th scope="col">Session</th>' + Array.from({ length: cols }, (_, i) => `<th scope="col">Block ${i + 1}</th>`).join('') + '</tr>';
+    const tb = $('planRows'); tb.textContent = '';
+    let k = 0;
+    p.rows.forEach((r, s) => {
+      const tr = document.createElement('tr'), th = document.createElement('th'); th.scope = 'row'; th.textContent = String(s + 1); tr.append(th);
+      for (const c of r) { const td = document.createElement('td'); td.textContent = cap1(this.condName(p, c)) + (k < done ? ' (done)' : k === done ? ' (next)' : ''); tr.append(td); k++; }
+      tb.append(tr);
+    });
+    setMsg('planMsg', `${p.design}, ${done} of ${st.length} planned blocks done. ${this.nextWords(p)}`);
+  }
+};
+
+/* ============ Effective throughput ============ */
+/* Per task, mode, motion and session (and all sessions together): how many bits a trial
+   carried, from your answers, with a bootstrap 95% interval; bits per listening second and
+   per second in all; and the raw rates of the signal beside them. A figure is refused, with
+   the reason in words, below the trials it needs. */
+const TP_MIN = { identifyPer: 5, point: 10, change: 10, motion: 10 };
+const Throughput = {
+  objs() { return Scene.objs.map(o => o.name); },
+  // The figure for one group of trials (already without practice), or a refusal.
+  compute(task, rows) {
+    const out = { n: rows.length, status: 'ok', reason: '', bits: null, lo: null, hi: null, plugin: null, chance: 0, max: null, c: null, d: null };
+    const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+    if (task === 'identify') {
+      const objs = this.objs(), ans = rows.filter(r => !r.timed_out && r.answer && objs.includes(r.answer) && objs.includes(r.target));
+      const counts = objs.map(o => [o, ans.filter(r => r.target === o).length]).sort((a, b) => a[1] - b[1]);
+      out.max = log2(objs.length); out.n = ans.length;
+      if (counts[0][1] < TP_MIN.identifyPer) {
+        out.status = 'refused';
+        out.reason = `needs every object shown at least ${TP_MIN.identifyPer} times; the ${counts[0][0]} was shown ${counts[0][1]} time${counts[0][1] === 1 ? '' : 's'}. With fewer, most cells of the confusion table are noise and the estimate is biased upward`;
+        return this.rates(out, rows);
+      }
+      const pairs = ans.map(r => [r.target, r.answer]), m = Info.mi(pairs, objs.length, objs.length);
+      out.plugin = m.plugin; out.bias = m.bias; out.bits = Math.max(0, Math.min(out.max, m.mm));
+      const b = bootstrap(pairs, s => { const x = Info.mi(s, objs.length, objs.length); return Math.max(0, Math.min(out.max, x.mm)); });
+      if (b) { out.lo = b.lo; out.hi = b.hi; }
+    } else if (ERROR_TASKS[task]) {
+      const errs = rows.filter(r => r.signed_error_deg != null).map(r => r.signed_error_deg);
+      out.n = errs.length; out.max = log2(360 / Info.EFF);
+      if (errs.length < TP_MIN.point) {
+        out.status = 'refused';
+        out.reason = `needs at least ${TP_MIN.point} answered trials; there ${errs.length === 1 ? 'is' : 'are'} ${errs.length}. Below that the spread of the errors is too uncertain (about a quarter of itself or more)`;
+        return this.rates(out, rows);
+      }
+      const p = Info.pointBits(errs); out.bits = p.bits; out.sd = p.sd; out.eff = p.eff;
+      const b = bootstrap(errs, s => Info.pointBits(s).bits); if (b) { out.lo = b.lo; out.hi = b.hi; }
+    } else if (task === 'change') {
+      const S = rows.filter(r => r.sdt === 'hit' || r.sdt === 'miss'), N = rows.filter(r => r.sdt === 'fa' || r.sdt === 'cr');
+      out.n = S.length + N.length; out.max = 1;
+      if (S.length < TP_MIN.change || N.length < TP_MIN.change) {
+        out.status = 'refused';
+        out.reason = `needs at least ${TP_MIN.change} change trials and ${TP_MIN.change} catch trials; there are ${S.length} and ${N.length}. With fewer, the correction that keeps d′ finite pulls it far toward 0`;
+        return this.rates(out, rows);
+      }
+      const s = sdtScores(rows); out.d = s.d; out.c = Info.criterion(s.H, s.F); out.bits = Info.dprimeBits(s.d);
+      const b = this.bootPair(S, N, (s2, n2) => { const x = sdtScores(s2.concat(n2)); return x ? Info.dprimeBits(x.d) : null; });
+      if (b) { out.lo = b.lo; out.hi = b.hi; }
+    } else if (task === 'motion') {
+      const v = rows.filter(r => r.correct != null && !r.timed_out);
+      out.n = v.length; out.max = 1;
+      if (v.length < TP_MIN.motion) {
+        out.status = 'refused';
+        out.reason = `needs at least ${TP_MIN.motion} answered trials; there ${v.length === 1 ? 'is' : 'are'} ${v.length}`;
+        return this.rates(out, rows);
+      }
+      const f = s => Info.twoChoiceBits(Math.max(0.5, s.filter(r => r.correct).length / s.length));
+      out.bits = f(v); const b = bootstrap(v, f); if (b) { out.lo = b.lo; out.hi = b.hi; }
+    } else {
+      out.status = 'refused';
+      out.reason = 'not computed for the threshold task: the staircase keeps you near 71% right on purpose, so bits per trial would describe the procedure, not what you heard';
+      return this.rates(out, rows);
+    }
+    // Per second: the mean bits per trial over the mean listening time, and over the mean whole trial.
+    const timed = rows.filter(r => r.listen_ms != null && r.trial_ms != null);
+    if (timed.length === rows.length && rows.length) {
+      const L = mean(timed.map(r => r.listen_ms)) / 1000, T = mean(timed.map(r => r.trial_ms)) / 1000;
+      out.perListen = L > 0 ? out.bits / L : null; out.perTotal = T > 0 ? out.bits / T : null; out.listenS = L; out.totalS = T;
+    } else out.timeNote = 'needs the listening and trial times, which the log has from this version of the lab on';
+    return this.rates(out, rows);
+  },
+  // Change and catch trials resampled separately, so each resample keeps both kinds.
+  bootPair(S, N, stat, B = 1000) {
+    const rnd = seededRng(20241219), vals = [];
+    const draw = a => { const s = new Array(a.length); for (let i = 0; i < a.length; i++) s[i] = a[Math.floor(rnd() * a.length)]; return s; };
+    for (let b = 0; b < B; b++) { const v = stat(draw(S), draw(N)); if (v != null && Number.isFinite(v)) vals.push(v); }
+    if (vals.length < B / 2) return null;
+    vals.sort((a, b) => a - b);
+    return { lo: vals[Math.round(0.025 * (vals.length - 1))], hi: vals[Math.round(0.975 * (vals.length - 1))] };
+  },
+  // The raw rates: the mean over the trials that logged them.
+  rates(out, rows) {
+    const px = rows.filter(r => r.raw_px_s != null).map(r => r.raw_px_s), lim = rows.filter(r => r.pitch_limit_rows != null).map(r => r.pitch_limit_rows);
+    out.rawPx = px.length ? px.reduce((a, b) => a + b, 0) / px.length : null;
+    out.pitchLimit = lim.length ? lim.reduce((a, b) => a + b, 0) / lim.length : null;
+    return out;
+  },
+  // Every group of one task: mode × motion × session, then all sessions together.
+  groups(task, log) {
+    const by = new Map();
+    for (const r of log) {
+      if (r.task !== task || r.practice) continue;
+      const k = `${r.mode}|${r.motion}`; if (!by.has(k)) by.set(k, []); by.get(k).push(r);
+    }
+    const out = [];
+    for (const S of SERIES) for (const m of Object.keys(MOTION_NAMES)) {
+      const rows = by.get(`${S.mode}|${m}`); if (!rows) continue;
+      const sess = [...new Set(rows.map(r => r.session))].sort((a, b) => a - b);
+      for (const s of sess) out.push({ mode: S.mode, motion: m, session: s, rows: rows.filter(r => r.session === s) });
+      if (sess.length > 1) out.push({ mode: S.mode, motion: m, session: null, rows });
+    }
+    return out.map(g => ({ ...g, tp: this.compute(task, g.rows) }));
+  },
+  bitsWords(t) {
+    if (t.status !== 'ok') return `not shown: ${t.reason}`;
+    const iv = t.lo != null ? ` (95% interval ${t.lo.toFixed(2)} to ${t.hi.toFixed(2)})` : '';
+    return `${t.bits.toFixed(2)} bits per trial${iv}`;
+  },
+  refWords(task, t) {
+    if (task === 'identify') return `0 bits is no information; at most ${t.max.toFixed(2)} bits with ${this.objs().length} objects${t.bias != null ? `; guessing alone would read about ${t.bias.toFixed(2)} bits before the correction` : ''}`;
+    if (ERROR_TASKS[task]) return `0 bits for pointing at random; at most ${t.max.toFixed(2)} bits at the 1° resolution`;
+    if (task === 'change' || task === 'motion') return '0 bits at chance; at most 1 bit per decision';
+    return '–';
+  },
+  sentence(task, g) {
+    const t = g.tp, head = `${cap1(TASK_NAMES[task])}, ${MODE_NAMES[g.mode]}, ${MOTION_NAMES[g.motion]}, ${g.session == null ? 'all sessions' : 'session ' + g.session}: `;
+    if (t.status !== 'ok') return head + `throughput not shown: it ${t.reason}.`;
+    let s = head + this.bitsWords(t);
+    if (t.perListen != null) s += `, ${t.perListen.toFixed(2)} bits per listening second, ${t.perTotal.toFixed(2)} bits per second in all`;
+    if (t.c != null) s += `; criterion ${noNegZero(t.c.toFixed(2))}`;
+    if (t.rawPx != null) s += `. The sound carried about ${Math.round(t.rawPx)} picture points per second`;
+    return s + '.';
+  },
+  render(task, log) {
+    const gs = this.groups(task, log), head = $('tpHead'), tb = $('tpRows');
+    $('tpCap').textContent = `Effective throughput for ${TASK_NAMES[task]}: per mode, motion and session, and all sessions together. Raw rates of the sound beside it.`;
+    head.innerHTML = '<tr><th scope="col">Mode</th><th scope="col">Motion</th><th scope="col">Session</th><th scope="col">Trials</th><th scope="col">Bits per trial (95% interval)</th><th scope="col">Reference</th><th scope="col">Bits per listening second</th><th scope="col">Bits per second in all</th><th scope="col">Raw picture points per second</th><th scope="col">Pitch-separation limit (rows)</th></tr>';
+    tb.textContent = '';
+    for (const g of gs) {
+      const t = g.tp, tr = document.createElement('tr');
+      const cells = [cap1(MODE_NAMES[g.mode]), cap1(MOTION_NAMES[g.motion]), g.session == null ? 'All sessions' : String(g.session), String(g.rows.length),
+        t.status === 'ok' ? `${t.bits.toFixed(2)}${t.lo != null ? ` (${t.lo.toFixed(2)} to ${t.hi.toFixed(2)})` : ''}` : `Not shown: ${t.reason}.`,
+        this.refWords(task, t),
+        t.perListen != null ? t.perListen.toFixed(2) : t.status === 'ok' && t.timeNote ? `Not shown: ${t.timeNote}.` : '–',
+        t.perTotal != null ? t.perTotal.toFixed(2) : '–',
+        t.rawPx != null ? String(Math.round(t.rawPx)) : '–', t.pitchLimit != null ? `about ${Math.floor(t.pitchLimit)}` : '–'];
+      for (const c of cells) { const td = document.createElement('td'); td.textContent = c; tr.append(td); }
+      tb.append(tr);
+    }
+    if (!gs.length) { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 10; td.textContent = `No scored ${TASK_NAMES[task]} trials yet.`; tr.append(td); tb.append(tr); }
+    const ul = $('tpSummary'); ul.textContent = '';
+    const lines = this.lines(task, gs);
+    for (const t of lines.length ? lines : [`No scored ${TASK_NAMES[task]} trials yet.`]) { const li = document.createElement('li'); li.textContent = t; ul.append(li); }
+  },
+  // Summary sentences: all sessions together where there are several, else the one session.
+  lines(task, gs) { return gs.filter(g => g.session == null || !gs.some(h => h.session == null && h.mode === g.mode && h.motion === g.motion)).map(g => this.sentence(task, g)); },
+  COLS: ['task', 'mode', 'motion', 'session', 'trials', 'status', 'reason', 'bits_per_trial', 'ci_low', 'ci_high', 'plugin_bits', 'max_bits',
+    'bits_per_listen_s', 'bits_per_total_s', 'mean_listen_s', 'mean_trial_s', 'raw_px_per_s', 'pitch_limit_rows', 'd_prime', 'criterion_c', 'circular_sd_deg'],
+  csv(log) {
+    const r6 = v => v == null || !Number.isFinite(v) ? '' : Math.round(v * 1e6) / 1e6, lines = [this.COLS.join(',')];
+    for (const task of Object.keys(TASK_NAMES)) for (const g of this.groups(task, log)) {
+      const t = g.tp;
+      lines.push([task, g.mode, g.motion, g.session == null ? 'all' : g.session, g.rows.length, t.status, t.reason, r6(t.bits), r6(t.lo), r6(t.hi), r6(t.plugin), r6(t.max),
+        r6(t.perListen), r6(t.perTotal), r6(t.listenS), r6(t.totalS), r6(t.rawPx), r6(t.pitchLimit), r6(t.d), r6(t.c), r6(t.sd)].map(csvCell).join(','));
+    }
+    return lines.join('\r\n') + '\r\n';
+  },
+  download() {
+    saveFile(`${FILE_PREFIX}-throughput-${profileSlug()}.csv`, this.csv(Progress.log()), 'text/csv');
+    Announce.say('Downloading the effective throughput as a CSV file.', 'progress', true);
   }
 };
 
@@ -4250,7 +5275,7 @@ function resetSettings() {
   if (!confirm(`Put every control of the profile "${Profiles.active().name}" back to its starting value? Its trial history, study log and recordings are kept.`)) return;
   // The theme, which groups are open, the intro choice and the questions in use are kept; every control and the gyro drift go back.
   const keep = {};
-  for (const k of ['theme', 'openGroups', 'introSeen', 'activeQuestionnaire']) if (Profiles.cur[k] != null) keep[k] = Profiles.cur[k];
+  for (const k of ['theme', 'openGroups', 'introSeen', 'activeQuestionnaire', 'listenChecks', 'studyPlan']) if (Profiles.cur[k] != null) keep[k] = Profiles.cur[k];
   Profiles.cur = keep; Profiles.saveCur();
   Settings.load();
   Motion.reset(); Motion.gyro.bias = 0; Scanner.last = '';
@@ -5195,7 +6220,8 @@ const FirstRun = {
 // hiddenMute: the tab is hidden and "Mute when this tab is hidden" is ticked.
 let hiddenMute = false;
 // The imagery task also mutes the sound (Study.muted) while you point from memory.
-function setVol() { if (Engine.gain) Engine.gain.gain.setTargetAtTime(hiddenMute || Study.muted ? 0 : volUsed() / 100, Engine.ctx.currentTime, 0.02); }
+// The scan is silent while hidden, while a study trial mutes it, and while a listening check plays its own tones.
+function setVol() { if (Engine.gain) Engine.gain.gain.setTargetAtTime(hiddenMute || Study.muted || Checks.busy ? 0 : volUsed() / 100, Engine.ctx.currentTime, 0.02); }
 document.addEventListener('visibilitychange', () => { hiddenMute = document.hidden && Settings.on('muteHidden'); setVol(); });
 const fmt = {
   scanT: v => (+v).toFixed(2) + ' s', width: v => v + '%', minWidth: v => v + '%', fullSpeed: v => v + '°/s',
@@ -5261,7 +6287,7 @@ function applyProfile() {
   if (Journal.editing) { Journal.editing = null; Journal.setForm(null); $('jCancel').hidden = true; $('jSave').textContent = 'Save note'; }
   History.render(); Recs.render(); Answers.render();
   { const text = $('jText').value; Journal.setForm(null); $('jText').value = text; }
-  Journal.render(); Progress.syncTraitMenu(); Progress.render();
+  Journal.render(); Progress.syncTraitMenu(); Progress.render(); Checks.render(); Plan.render();
   ProfileUI.render();
 }
 const ProfileUI = {
@@ -5568,6 +6594,16 @@ $('logDownload').addEventListener('click', () => StudyLog.download());
 $('logImportBtn').addEventListener('click', () => $('logImport').click());
 $('logImport').addEventListener('change', e => StudyLog.importFile(e.target));
 $('logReset').addEventListener('click', () => StudyLog.reset());
+$('tpDownload').addEventListener('click', () => Throughput.download());
+$('hpStart').addEventListener('click', () => Checks.start('hp'));
+$('stereoStart').addEventListener('click', () => Checks.start('stereo'));
+$('levelPlay').addEventListener('click', () => Checks.levelSample());
+$('levelSave').addEventListener('click', () => Checks.saveLevel());
+for (const b of document.querySelectorAll('#ckAnswer button')) b.addEventListener('click', () => Checks.answer(+b.dataset.ck));
+$('planFactor').addEventListener('change', () => Plan.render());
+$('planMake').addEventListener('click', () => Plan.make());
+$('planNext').addEventListener('click', () => Plan.next());
+$('planClear').addEventListener('click', () => Plan.clear());
 for (const b of document.querySelectorAll('#stChangeBox button')) b.addEventListener('click', () => Study.chooseChange(b.dataset.change));
 $('stJournalBtn').addEventListener('click', () => Journal.open());
 $('singleBtn').addEventListener('click', singleStream);
@@ -5583,6 +6619,7 @@ $('jCsv').addEventListener('click', () => Journal.download('csv'));
 $('jJson').addEventListener('click', () => Journal.download('json'));
 Recs.render();
 Progress.render();
+Checks.render(); Plan.render();
 
 const view = $('view');
 let dragX = null;
@@ -5621,7 +6658,7 @@ addEventListener('keydown', e => {
   }
   if (onView && k === 'Home') { faceThePole(); e.preventDefault(); return; }
   if (e.repeat) return;
-  if (/^[1-9]$/.test(k) && Study.numberKey(+k)) { e.preventDefault(); return; }
+  if (/^[1-9]$/.test(k) && (Checks.numberKey(+k) || Study.numberKey(+k))) { e.preventDefault(); return; }
   switch (k === '?' ? '?' : k.toLowerCase()) {
     case 's': toggleSound(); break;
     case 'd': describe(); break;
@@ -5761,7 +6798,8 @@ function frame(now) {
 requestAnimationFrame(loop);
 
 // For automated checks only: ?selftest exposes the parts a test needs to read.
-if (/[?&]selftest\b/.test(location.search)) window.scanLabTest = { MotionLayer, Edges, FrameTime, FOVEA, PRESETS, toggleChord, toggleMotionLayer, Motion, Scanner, Stats, TurnState, Restart, Engine, Heard, Source, spanText, Recs, Drive, Study, StudyLog, Progress, Scene, Imager, PanoImager, Blind, describe, Store, Profiles, ProfileUI, History, ScanSynth, applyPreset, Questions, Answers, QForm, QuestionsUI, Journal, sdtScores, zOf, FirstRun, singleStream };
+if (/[?&]selftest\b/.test(location.search)) window.scanLabTest = { MotionLayer, Edges, FrameTime, FOVEA, PRESETS, toggleChord, toggleMotionLayer, Motion, Scanner, Stats, TurnState, Restart, Engine, Heard, Source, spanText, Recs, Drive, Study, StudyLog, Progress, Scene, Imager, PanoImager, Blind, describe, Store, Profiles, ProfileUI, History, ScanSynth, applyPreset, Questions, Answers, QForm, QuestionsUI, Journal, sdtScores, zOf, FirstRun, singleStream,
+  seededRng, Design, Info, bootstrap, fitExp, Stair, phiOf, hBin, Yokes, Checks, Plan, Throughput, stairScore, TP_MIN };
 }
 </script>
 </body>
