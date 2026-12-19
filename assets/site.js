@@ -1,4 +1,5 @@
-/* Shared by every page: colour theme and the navigation bar.
+/* Shared by every page: colour theme and the navigation bar, and on the lab page a message
+   in words when its modules cannot start.
    Loaded in <head> without defer so the theme is set before the first paint.
    The chosen theme is kept under earball:theme in local storage, or in a earball_theme cookie
    when local storage is blocked. On the lab page each profile has its own theme, and the
@@ -59,6 +60,28 @@
       if (target === here && !a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'page');
     });
   }
+
+  /* The lab page runs as JavaScript modules (assets/js/main.js), which a browser will not load
+     from a page opened straight from disk (file://), nor run if it is too old. Then the page
+     says so in words, in #labStartError, instead of sitting there silent. main.js marks the
+     page with data-lab-ready once it has started; a module that fails to load fires an error
+     on its script element, which reaches the window only while capturing. */
+  let startChecked = false;
+  function labStartFailed() {
+    const box = document.getElementById('labStartError');
+    if (!box || startChecked || root.dataset.labReady) return;
+    startChecked = true;
+    const local = location.protocol === 'file:';
+    box.textContent = local
+      ? 'The lab could not start: this page was opened straight from a file on disk (its address begins with file://), and browsers do not load the lab\'s scripts that way. Serve the folder with any static web server, for example by running python3 -m http.server in the folder and opening http://localhost:8000/, or use the hosted site. '
+      : 'The lab could not start: its scripts did not load or run. Reload the page; if this goes on, the browser may be too old for the lab, which needs one that runs JavaScript modules. ';
+    const a = document.createElement('a');
+    a.href = 'accessibility.html#opening'; a.textContent = 'How to open the lab';
+    box.append(a, '.');
+    box.hidden = false;
+  }
+  addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'SCRIPT' && t.type === 'module') labStartFailed(); }, true);
+  addEventListener('load', () => setTimeout(labStartFailed, 0));
 
   const ready = () => { wireThemeButton(); markNav(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
