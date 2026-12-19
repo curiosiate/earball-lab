@@ -1,6 +1,6 @@
 /* The lab's entry point: wires every control to its module, applies the active profile,
    loads the default questions and starts the main loop, in the order the page always has.
-   With ?selftest in the address it also sets window.scanLabTest, the parts an automated
+   With ?selftest in the address it also sets window.earballLabTest, the parts an automated
    check reads: the only global this script sets. */
 
 import { Answers } from './answers.js';
@@ -153,5 +153,5 @@ startLoop();
 document.documentElement.dataset.labReady = 'true';
 
 // For automated checks only: ?selftest exposes the parts a test needs to read.
-if (/[?&]selftest\b/.test(location.search)) window.scanLabTest = { MotionLayer, Edges, FrameTime, FOVEA, PRESETS, toggleChord, toggleMotionLayer, Motion, Scanner, Stats, TurnState, Restart, Engine, Heard, Source, spanText, Recs, Drive, Study, StudyLog, Progress, Scene, Imager, PanoImager, Blind, describe, Store, Profiles, ProfileUI, History, ScanSynth, applyPreset, Questions, Answers, QForm, QuestionsUI, Journal, sdtScores, zOf, FirstRun, singleStream,
+if (/[?&]selftest\b/.test(location.search)) window.earballLabTest = { MotionLayer, Edges, FrameTime, FOVEA, PRESETS, toggleChord, toggleMotionLayer, Motion, Scanner, Stats, TurnState, Restart, Engine, Heard, Source, spanText, Recs, Drive, Study, StudyLog, Progress, Scene, Imager, PanoImager, Blind, describe, Store, Profiles, ProfileUI, History, ScanSynth, applyPreset, Questions, Answers, QForm, QuestionsUI, Journal, sdtScores, zOf, FirstRun, singleStream,
   seededRng, Design, Info, bootstrap, fitExp, Stair, phiOf, hBin, Yokes, Checks, Plan, Throughput, stairScore, TP_MIN };

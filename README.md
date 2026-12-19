@@ -366,7 +366,7 @@ worklet and the default questionnaire are found from the module's own address
 The script sets no globals of its own. It reads `window.SiteTheme` from `assets/site.js`
 to apply a profile's theme, and marks the page with `data-lab-ready` once it has started,
 which `assets/site.js` checks before showing its "could not start" message. With
-`?selftest` in the address it also sets `window.scanLabTest`, the parts an automated check
+`?selftest` in the address it also sets `window.earballLabTest`, the parts an automated check
 reads; the browser tests use it.
 
 ### Tests

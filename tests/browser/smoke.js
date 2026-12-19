@@ -54,10 +54,10 @@ test('browser smoke test', { skip, timeout: 180000 }, async t => {
           if (engine === 'ScriptProcessor') await page.beforeLoad(NO_WORKLET);
           await page.goto(`${server.origin}${base}index.html?selftest`);
           await page.eval("document.getElementById('startBtn').click()", { gesture: true });
-          assert.ok(await page.waitFor('window.scanLabTest.Engine.running', 5000), 'the engine runs');
-          assert.equal(await page.eval('scanLabTest.Engine.kind'), engine);
+          assert.ok(await page.waitFor('window.earballLabTest.Engine.running', 5000), 'the engine runs');
+          assert.equal(await page.eval('earballLabTest.Engine.kind'), engine);
           // Sweeps arrive from the synth: the lag of a finished sweep is measured.
-          assert.ok(await page.waitFor('scanLabTest.Stats.last.lag != null', 6000), 'a sweep was heard');
+          assert.ok(await page.waitFor('earballLabTest.Stats.last.lag != null', 6000), 'a sweep was heard');
           assert.match(await page.eval("document.getElementById('stEngine').textContent"), new RegExp(`^${engine} · \\d+\\.\\d kHz`));
           assert.deepEqual(page.errors(), []);
           await page.close();
@@ -69,11 +69,11 @@ test('browser smoke test', { skip, timeout: 180000 }, async t => {
         await page.offline(server.origin);
         await page.goto(`${server.origin}${base}index.html?selftest`);
         await page.eval("(() => { const el = document.getElementById('ballSpeed'); el.value = '120'; el.dispatchEvent(new Event('input', { bubbles: true })); })()");
-        let total = 0, last = await page.eval('scanLabTest.Scene.ballPhase');
+        let total = 0, last = await page.eval('earballLabTest.Scene.ballPhase');
         const t0 = Date.now();
         while (total < 370 && Date.now() - t0 < 12000) {
           await sleep(100);
-          const now = await page.eval('scanLabTest.Scene.ballPhase');
+          const now = await page.eval('earballLabTest.Scene.ballPhase');
           total += ((now - last) % 360 + 360) % 360; last = now;
         }
         assert.ok(total >= 370, `the ball went ${total.toFixed(0)} degrees round`);
