@@ -1,0 +1,11 @@
+{
+  "name": "earball-lab",
+  "private": true,
+  "description": "Earball Lab: an accessible image-to-sound test bench. A static site with no build step; this file only marks the scripts as ES modules for Node's test runner.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "test:browser": "node tests/browser/smoke.js"
+  }
+}
