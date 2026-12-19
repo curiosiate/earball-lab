@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility · Earball Lab</title>
+<meta name="description" content="Using Earball Lab with VoiceOver, TalkBack, NVDA or the keyboard, and why camera and gyro need a secure page.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-bar">
+    <span class="brand" aria-hidden="true">Earball Lab</span>
+    <nav class="site-nav" aria-label="Site">
+    <ul>
+      <li><a href="index.html">Lab</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="study.html">Study</a></li>
+      <li><a href="accessibility.html" aria-current="page">Accessibility</a></li>
+      <li><a href="links.html">Links</a></li>
+    </ul>
+    </nav>
+    <button id="themeBtn" type="button" class="btn btn-outline-secondary btn-sm theme-btn">Theme: automatic</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="container prose py-4">
+<h1>Accessibility</h1>
+<p class="lead">The lab is built to be used with a screen reader or the keyboard alone, aiming at WCAG 2.2 level AA. This page explains how to drive it with VoiceOver, TalkBack and NVDA.</p>
+
+<h2>What is built in</h2>
+<ul>
+  <li><strong>Describe now</strong> (key <kbd>D</kbd>) speaks the current figures in words: the profile in use, the questions in use (title and version), heading and what is in view, whether split-ear streams are on and how they are set, whether gentle sound is on, whether the motion layer is on and whether something is moving just now (and on which side), the foveated centre and edge emphasis, turn speed and turning state, whether the world-anchored, manual or all-at-once mode is on and where the anchored directions sit now, which way sweeps run and the restart setting, sweep time, lag and coverage, for each half when split, and any study block (including a single-stream fallback), recording or replay under way. Figures are never read out on their own while the sound plays.</li>
+  <li>A compact strip at the top holds what you use most: Start sound, Describe now, Sound check, the scan mode (including All at once), Split-ear streams, Motion layer, Single stream now, Gentle sound, the preset menu, the profile menu and Show advanced settings. Everything else is in collapsed sections, each a button with a level-2 heading inside: Source, Scan, Split-ear streams, Motion layer, Turning and gyro, Sound and image, Study, Experience journal, About you (optional), and Data and profiles. With a screen reader, move by heading to the section you want and press Enter or Space to open it. Rarely used controls, such as the gyro's dead zone, smoothing and gain, stay hidden until <strong>Show advanced settings</strong> is ticked.</li>
+  <li>Short, polite announcements for things that change: sound on or off, mode, split-ear streams, profile switches, source, blind-trial results and score, study prompts and results, recordings, presets, and camera or gyro problems. They are spaced out so they do not pile up.</li>
+  <li>With the motion layer on, <strong>Announce "moving thing on the left"</strong> (in the Motion layer section, off by default) says politely "Moving thing on the left", "on the right" or "ahead" when something moves in the world beyond your own turning. It waits until the side has held for a moment, speaks at most every 3 seconds, repeats the same side only after 8 seconds, and stays quiet during a study block.</li>
+  <li>In the rebuilt "heard" picture, what the motion layer played is striped and labelled "moving", and a foveated sweep has tick marks every 5 degrees with a "5° ticks" label, so neither relies on colour. The picture is for sighted checking; Describe now gives the same information in words.</li>
+  <li>The turning state (still, turning left, turning right) is announced when it changes and has held for a moment, at most once every two seconds. Untick <strong>Announce turning-state changes</strong> in the Turning section to silence it.</li>
+  <li>A first-time intro sits near the top. Hide it with its button (Enter or Space) or with Escape while focus is in it; focus then moves to Start sound. It stays hidden for that profile. <strong>Show the intro again</strong> is in the keyboard shortcuts list on the lab page and under Data and profiles.</li>
+  <li>A <strong>Sound check</strong> button plays a tone in the left ear and then the right, so you know audio works before you start.</li>
+  <li><strong>Turn left 30°</strong> and <strong>Turn right 30°</strong> buttons, for when dragging the view is not possible.</li>
+  <li>The view is a slider whose value is your heading, with the object you are facing in the virtual room. Every slider says its value in words, such as "1.00 seconds" or "minus 66 degrees per second leftward".</li>
+  <li>Headings and landmarks for quick movement, a skip link, a visible focus ring, 44-pixel buttons, light and dark themes that pass contrast checks, and no information given by colour alone.</li>
+</ul>
+
+<h2>Getting started with a screen reader</h2>
+<ol>
+  <li>Use wired headphones if you can. Bluetooth adds delay.</li>
+  <li>Find the <strong>Sound check</strong> button near the top and activate it. You should hear a short tone on the left, then on the right.</li>
+  <li>Activate <strong>Start sound</strong>. You will hear a sweep about once a second.</li>
+  <li>Turn with the turn buttons, the arrow keys, or auto-turn in the Turning and gyro section. Then activate <strong>Describe now</strong> to hear what changed.</li>
+  <li>To test your ears, activate <strong>New blind trial</strong>, listen for a few sweeps while turning, then choose <strong>I hear frame</strong> or <strong>I hear live</strong>. The result and your score are announced.</li>
+</ol>
+
+<h2>VoiceOver on iPhone</h2>
+<ul>
+  <li>Swipe right to move through the page and double-tap to activate. The rotor's Headings setting jumps between sections.</li>
+  <li>Dragging the view does not work while VoiceOver is on, so use the turn buttons, auto-turn or the phone gyro.</li>
+  <li>On a slider, swipe up or down to change it; the new value is spoken in words.</li>
+  <li>If you hear nothing, check the ring/silent switch: on many iPhones it silences web audio. Then check the volume slider on the page.</li>
+  <li>"Use phone gyro" asks for motion permission the first time. Turn your whole body with the phone.</li>
+</ul>
+
+<h2>TalkBack on Android</h2>
+<ul>
+  <li>Swipe right to move and double-tap to activate. Use the reading controls to move by headings.</li>
+  <li>Use the turn buttons or auto-turn instead of dragging the view.</li>
+  <li>To change a slider, use TalkBack's adjust gestures: swipe up or down, or the volume keys, depending on your version.</li>
+  <li>Chrome asks for camera permission the first time you choose the Camera source.</li>
+</ul>
+
+<h2>NVDA on Windows</h2>
+<ul>
+  <li>NVDA starts in browse mode, where single letters move you around the page (B for the next button, for example). The lab's letter shortcuts only reach the page in focus mode. Press <kbd>NVDA</kbd>+<kbd>Space</kbd> to switch, and again to switch back.</li>
+  <li>Tab to the view. It is a slider, so NVDA usually switches to focus mode on its own. Hold the left or right arrow to turn; the up and down arrows turn 15°, Page Up and Page Down 45°, and Home faces the pole.</li>
+  <li>Press <kbd>D</kbd> in focus mode, or activate Describe now, to hear the figures.</li>
+  <li>JAWS works the same way: use forms mode, or the virtual cursor and the buttons.</li>
+</ul>
+
+<h2 id="keys">Keyboard shortcuts</h2>
+<p>Letter keys work when focus is not in a text box, number box, slider or menu (they also work on tick boxes, radio buttons and buttons), and only without Ctrl, Alt or Command, so they do not clash with screen-reader or browser shortcuts.</p>
+<div class="table-responsive">
+<table class="table table-sm">
+  <caption>Lab keyboard shortcuts</caption>
+  <thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>S</kbd></td><td>Start or stop the sound</td></tr>
+    <tr><td><kbd>T</kbd></td><td>Sound check: a tone in the left ear, then the right</td></tr>
+    <tr><td><kbd>D</kbd></td><td>Describe now: speak the profile, heading, turn speed and turning state, the split-ear state, the motion layer, foveated centre and edge emphasis, sweep direction and restart setting, sweep time (or the all-at-once figures), lag and coverage</td></tr>
+    <tr><td><kbd>M</kbd></td><td>Switch between frame snapshot and live column (from world-anchored, go to frame)</td></tr>
+    <tr><td><kbd>W</kbd></td><td>World-anchored sweep on, or back to the previous mode</td></tr>
+    <tr><td><kbd>V</kbd></td><td>Manual (centre slice) on, or back to the previous mode</td></tr>
+    <tr><td><kbd>K</kbd></td><td>All at once on, or back to the previous mode: no sweep, the whole picture sounds together. In a blind trial that may play it, K is the guess "all at once"</td></tr>
+    <tr><td><kbd>I</kbd></td><td>Motion layer on or off: a second sound for what moved in the world, beyond your own turning</td></tr>
+    <tr><td><kbd>H</kbd></td><td>Split-ear streams on or off: the left and right halves at once, one in each ear</td></tr>
+    <tr><td><kbd>O</kbd></td><td>Next split pattern: outward, inward, parallel, alternating</td></tr>
+    <tr><td><kbd>X</kbd></td><td>Single stream now: split-ear streams off at once, also in the middle of a study trial, where it is recorded and not counted as a failure</td></tr>
+    <tr><td><kbd>Y</kbd></td><td>Gentle sound on or off: volume held at 40% at most, a soft limiter, a slower scan and no click</td></tr>
+    <tr><td><kbd>J</kbd></td><td>Open the experience journal at a new note</td></tr>
+    <tr><td><kbd>U</kbd></td><td>Move to the profile menu (then choose a profile and activate Switch profile)</td></tr>
+    <tr><td><kbd>R</kbd></td><td>Restart the sweep on a turn: on or off</td></tr>
+    <tr><td><kbd>E</kbd></td><td>Restarted sweeps start from the left edge, or from the edge you turn toward</td></tr>
+    <tr><td><kbd>Z</kbd></td><td>Zero gyro drift (hold the phone still first)</td></tr>
+    <tr><td><kbd>B</kbd></td><td>New blind trial</td></tr>
+    <tr><td><kbd>F</kbd>, <kbd>L</kbd>, <kbd>A</kbd>, <kbd>G</kbd> or <kbd>K</kbd></td><td>In a blind trial, guess frame, live, world-anchored, manual or all at once (A, G and K only when the trial may play them)</td></tr>
+    <tr><td><kbd>C</kbd></td><td>Start or stop recording your turn</td></tr>
+    <tr><td><kbd>P</kbd></td><td>Replay the chosen recording as a passive turn, or stop it</td></tr>
+    <tr><td><kbd>N</kbd></td><td>Study: next trial, once you have answered</td></tr>
+    <tr><td><kbd>Q</kbd></td><td>Study: repeat the prompt</td></tr>
+    <tr><td><kbd>1</kbd> to <kbd>7</kbd></td><td>Study: choose an object (Identify), 1 for left and 2 for right (Motion direction), or 1 to 5 (Change detection: nothing changed, changed but not sure what, appeared, vanished, moved)</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>Study: on the view or the "Turn to answer" control, confirm that you face the object</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Turn while held, at 90° per second</td></tr>
+    <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Turn 15° right or left, when the view has focus</td></tr>
+    <tr><td><kbd>Page Up</kbd> <kbd>Page Down</kbd></td><td>Turn 45° right or left, when the view has focus</td></tr>
+    <tr><td><kbd>Home</kbd></td><td>Face the pole, when the view has focus</td></tr>
+    <tr><td><kbd>?</kbd></td><td>Open or close the shortcuts list on the lab page</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Hide the first-time intro, when focus is in it</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>K does two jobs that never meet: outside a blind trial it switches the all-at-once mode, and in a blind trial that may play all at once (when the mode buttons are locked) it is the guess. The <code>aria-keyshortcuts</code> attribute moves to whichever control K works at that moment.</p>
+<p>None of the letter keys (including V, G, C, P, N, Q, H, O, U, X, Y, J, K and I) use a modifier, so they leave screen-reader commands alone. As with the other letters, NVDA and JAWS users switch to focus mode first.</p>
+
+<h2 id="study">Study blocks with a screen reader</h2>
+<ul>
+  <li>Open the <strong>Study</strong> section (collapsed, under the measurements), choose the settings with the menus and number boxes, and activate <strong>Start block</strong>.</li>
+  <li>Each trial's prompt is spoken and shown, and focus moves to where you answer: the <strong>Turn to answer</strong> control (a slider: hold the left or right arrow, or use up, down, Page Up and Page Down, then press Enter), the bearing box (type a number of degrees, minus for left, or leave it empty, then press Enter), the list of objects, the left and right buttons, or the five change-detection buttons. Keys 1 to 7 also answer. In change detection the answer buttons stay disabled while you listen, and focus moves to the first one when the question is asked.</li>
+  <li>The Turn to answer control tells you how far you have turned since the trial began, never your heading, which is withheld during a block, along with the pictures.</li>
+  <li>After each answer the result is spoken and focus moves to <strong>Next trial</strong> (key <kbd>N</kbd>). <kbd>Q</kbd> repeats the prompt, and Describe now (<kbd>D</kbd>) says where you are in the block.</li>
+  <li>Nothing is timed unless you set a time limit. The <strong>Study progress</strong> section has a chart with a table of every number, sentences that sum up each line, and a button that reads them aloud. The <a href="study.html">Study page</a> explains it all.</li>
+</ul>
+
+<h2 id="gentle">Gentle sound, and a quick way back to one stream</h2>
+<ul>
+  <li><strong>Gentle sound</strong> (key <kbd>Y</kbd>, a tick box in the strip at the top) is for when the sound feels like too much. It holds the volume at 40% at most (the volume slider says so in words), adds a soft limiter that rounds off loud peaks, slows a scan faster than 1.5 seconds, and leaves out the click. The sound check follows the same ceiling. Turning it off puts the scan time back unless you changed it.</li>
+  <li><strong>Single stream now</strong> (key <kbd>X</kbd>, a button in the strip) turns split-ear streams off at once, from anywhere, including in the middle of a study trial or a blind trial. The change is announced. In a study block it holds for the rest of the block and is recorded in the log; it is never counted as a failure.</li>
+  <li>The <strong>experience journal</strong> (key <kbd>J</kbd>) is a text box and the journal questions of the questionnaire in use. Each saved note is a list item with a heading for its date, and Edit and Delete buttons that name the date. Deleting asks you to confirm and then moves focus to the next note.</li>
+  <li><strong>About you (optional)</strong> is a set of questions, every one skippable; the default ones also have "Prefer not to say". The answers stay on your device. A table lists every saved answer with its date and the questions it was asked in.</li>
+  <li>Every question, in either place, is a group with a legend: its label. Any help text is read with the group or field (it is tied to it with <code>aria-describedby</code>). Choices, yes or no and scales are radio buttons with "Not answered" first, or tick boxes for multiple choice; each point of a scale is read as its number, with the words for each end, for example "1, not at all". Text, number, date and time questions are one field named by the question, with a "Prefer not to say" tick box. A follow-up question that appears after an answer (for example the Bluetooth delay question, after choosing Bluetooth headphones) is announced.</li>
+  <li>If an answer cannot be saved, for example a number outside its range, nothing is saved: the page says in words which answers need a change and why, the reason appears under the question and is read with it, the field is marked invalid, and focus moves to the first one.</li>
+  <li>The questions come from a questionnaire file. Under "About you", <strong>Load questions from a file</strong> opens the file picker; the file can also be dropped on that box where drag and drop is available. The result, or what is wrong with the file, is announced. See <a href="study.html#write-questions">Write your own questions</a>.</li>
+</ul>
+
+<h2 id="profiles">Profiles: one per person</h2>
+<p>If more than one person uses the lab in the same browser, give each a profile. A profile keeps everything the lab remembers for that person: every control, the last preset chosen, the theme, the advanced-settings choice, which sections are open, the gyro drift correction, the field and turning settings, the blind-trial history, the study log, the turn recordings, the journal, the answers about you, the questions in use and whether the intro is hidden. A profile named Default is made the first time.</p>
+<h3 class="h5">Switching profiles with the keyboard</h3>
+<ol>
+  <li>Press <kbd>U</kbd> (or Tab to the <strong>Profile</strong> menu in the strip at the top). The profile in use is marked "in use".</li>
+  <li>Choose a profile with the arrow keys. Nothing changes yet.</li>
+  <li>Press Tab to <strong>Switch profile</strong> and activate it. The switch is announced, with how many blind trials, study trials and recordings that profile has.</li>
+</ol>
+<p>A profile cannot be switched while a study block runs; stop the block first. A recording under way is saved to the profile it began in.</p>
+<h3 class="h5">Managing profiles</h3>
+<p>Under <strong>Data and profiles</strong>: type a name, then activate <strong>New profile</strong>, <strong>Rename this profile</strong> or <strong>Duplicate this profile</strong>. <strong>Delete this profile</strong> asks you to confirm first, and the last profile cannot be deleted. <strong>Export this profile</strong> or <strong>Export all profiles</strong> saves a JSON file; <strong>Import profiles</strong> reads one back, after you choose <strong>Merge</strong> (add new profiles, and add new records to one already here) or <strong>Replace</strong> (asks you to confirm). What was imported, and anything that could not be read, is said in words. The CSV downloads of the history and the study log hold the profile in use only.</p>
+<h3 class="h5">Where profiles are kept</h3>
+<p>Profiles are kept in this browser's local storage, and no profile is ever sent anywhere. If the browser blocks local storage, the profile list and settings are kept in cookies in this browser instead, and the history, study log and recordings last only until the page is closed; a notice near the top says so. If all storage is blocked, nothing outlasts the page, and the notice says that too. In both cases, export your profile as JSON to keep it.</p>
+
+<h2 id="gyro">Setting up the phone gyro</h2>
+<ol>
+  <li>Open the lab from an https address on the phone and activate <strong>Use phone gyro</strong>. Allow motion access if asked.</li>
+  <li>Choose how you hold the phone in the menu next to it. If turning right turns the view left, tick <strong>Invert gyro</strong>.</li>
+  <li>Hold the phone still, for example against your chest, for about a second. Then activate <strong>Zero gyro drift</strong>, or press <kbd>Z</kbd>. The amount taken off is announced. Do this again if the view starts to creep, and after changing how the phone is held, which clears it. The correction is kept with your profile.</li>
+  <li>Tick <strong>Show advanced settings</strong> to reach the next settings. If the view still creeps while you stand still, raise the <strong>Gyro dead zone</strong> a little. If it feels jumpy, raise <strong>Gyro smoothing</strong>; if it feels slow to follow, lower it. <strong>Gyro gain</strong> above 1 turns the view further than the phone.</li>
+  <li>Turn slowly and listen for "turning left" or "turning right". If small sways set it off, raise <strong>Start turning above</strong>. If it stays "turning" too long after you stop, raise <strong>Stop turning below</strong>, which always stays under the start value.</li>
+  <li>The Turning and gyro section also shows the gyro's raw reading, the bias taken off and the rate in use, in text.</li>
+</ol>
+
+<h2 id="secure">Camera and gyro need a secure page</h2>
+<p>Browsers only allow the camera and motion sensors on a secure page: one served over <strong>https</strong>, or from <strong>localhost</strong> on your own computer. Opened straight from a file, or inside some embedded viewers, the camera and gyro are usually blocked, and the lab says so. The virtual room and video files work everywhere. To use the camera on a phone, open the lab from any static https host.</p>
+
+<h2>Known limits</h2>
+<ul>
+  <li>The two pictures are visual. The view has a text value (heading and what you face); the rebuilt "heard" picture is for sighted checking only, and Describe now gives its figures in words.</li>
+  <li>The page has been checked with automated tests: labels, contrast, keyboard paths and layout at phone width. It still needs testing by screen-reader users on real devices. If something is hard to use, that is a bug.</li>
+  <li>Reduced motion: page animations and transitions are switched off when your system asks for reduced motion. The moving pictures stay, because they are what is being turned into sound.</li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="mb-1">An independent side project. It follows the conventions of <a href="https://www.seeingwithsound.com/">The vOICe</a>, Peter Meijer's seeing-with-sound system, and is not affiliated with it. Code under the <a href="https://opensource.org/license/mit">MIT License</a>; text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="mb-0"><a href="about.html">About</a> · <a href="study.html">Study</a> · <a href="accessibility.html">Accessibility</a> · <a href="links.html">Links</a></p>
+  </div>
+</footer>
+</body>
+</html>

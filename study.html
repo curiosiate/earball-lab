@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study · Earball Lab</title>
+<meta name="description" content="What the lab's study mode is for: whether live-column scanning gets easier with practice when you move yourself, and how to run a fair comparison.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-bar">
+    <span class="brand" aria-hidden="true">Earball Lab</span>
+    <nav class="site-nav" aria-label="Site">
+    <ul>
+      <li><a href="index.html">Lab</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="study.html" aria-current="page">Study</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+      <li><a href="links.html">Links</a></li>
+    </ul>
+    </nav>
+    <button id="themeBtn" type="button" class="btn btn-outline-secondary btn-sm theme-btn">Theme: automatic</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="container prose py-4">
+<h1>The study mode</h1>
+<p class="lead">A way to test, on yourself, whether the cost of live-column scanning is real or partly a matter of practice.</p>
+
+<nav aria-labelledby="tocH" class="toc">
+  <h2 id="tocH" class="h6">On this page</h2>
+  <ul>
+    <li><a href="#question">The question</a></li>
+    <li><a href="#possibilities">Two possibilities and what each predicts</a></li>
+    <li><a href="#scale">How tightly each mode follows your movement</a></li>
+    <li><a href="#tasks">The five tasks</a></li>
+    <li><a href="#fair">Running a fair comparison</a></li>
+    <li><a href="#factors">The newer factors: motion layer, foveated centre, edges, all at once</a></li>
+    <li><a href="#run">How a block runs</a></li>
+    <li><a href="#progress">Reading the progress view</a></li>
+    <li><a href="#change">Change detection and d′</a></li>
+    <li><a href="#gentle">Gentle sound and the single-stream fallback</a></li>
+    <li><a href="#journal">The experience journal</a></li>
+    <li><a href="#differences">Individual differences and dated answers</a></li>
+    <li><a href="#write-questions">Write your own questions</a></li>
+    <li><a href="#limits">What this cannot tell you</a></li>
+  </ul>
+</nav>
+
+<h2 id="question">The question</h2>
+<p>With a still camera and a still scene, live column and frame snapshot sound exactly the same: every column comes from the same picture either way. They only differ when something moves, either you or the world.</p>
+<p>When you turn, live column bends the picture: it is squeezed one way and stretched the other. That looks like a cost. The question is whether the cost is real, or partly something an untrained listener has not yet learned to use.</p>
+
+<h2 id="possibilities">Two possibilities and what each predicts</h2>
+<p>One possibility is that the cost is simply real: a bent picture carries less, however long you practise. The other is that it is real at first, and for use without moving, but that while you are actively moving yourself, a scan tightly linked to your own motion helps you hear things as being out there in the room rather than in your headphones, and builds a firmer sense of the space around you.</p>
+<p>If the second is right, two things should happen with practice:</p>
+<ol>
+  <li><strong>Under your own motion</strong>, the cost of live column should shrink as you train.</li>
+  <li><strong>Under motion in the world</strong> (the moving ball, or a passive replay of a turn) it should not shrink, or not as much.</li>
+</ol>
+<p>The key comparison is <strong>active against passive at identical motion</strong>. The lab records your own turns and can replay them exactly. In a replay the view moves just as it did when you turned, but you are not the one turning. If practice helps under active turning and not under the replay of the same turning, the difference is the self-generated part.</p>
+
+<h2 id="scale">How tightly each mode follows your movement</h2>
+<p>The four scan modes sit on a scale, from no coupling to your movement to total coupling:</p>
+<ol>
+  <li><strong>Frame snapshot: none.</strong> Each sweep is one picture, taken at its start. Turning during the sweep changes nothing until the next one.</li>
+  <li><strong>Live column: partial.</strong> Each column is read from the newest picture, so turning during a sweep changes what you hear, and bends it.</li>
+  <li><strong>World-anchored: tied to the room.</strong> Each column keeps the direction in the room it had when the sweep began; your turning moves where those directions sit in your ears.</li>
+  <li><strong>Manual, centre slice: total.</strong> There is no automatic sweep. One column plays all the time, and your own movement is the scan.</li>
+</ol>
+<p>The manual mode follows an old idea: The vOICe for Windows has a Manual Scan option, explained on the <a href="how-it-works.html#manual">How it works</a> page.</p>
+<p>A fifth mode, <strong>all at once</strong>, has no sweep and no coupling through time at all: the whole picture sounds together and changes as soon as the picture does. It sits at the non-scanning end of a separate scale, how much of the picture is heard at the same moment, explained on the <a href="how-it-works.html#scale">How it works</a> page. A block can use it as its mode, and blind draws can include it.</p>
+
+<h2 id="tasks">The five tasks</h2>
+<p>Each trial starts facing a random direction, so knowing the layout of the room does not give the answer away. The pictures, the heading and "Face the pole" are withheld while a block runs. Nothing is timed unless you set a limit.</p>
+<dl class="defs">
+  <dt>Locate</dt>
+  <dd>The sound runs and the lab names an object. Turn to face it and press Enter, or type its bearing: how many degrees to the right of straight ahead it is (a minus number is to the left). The score is how many degrees you were off.</dd>
+  <dt>Identify</dt>
+  <dd>You start facing one of the seven objects. Choose which it is from a list, or with keys 1 to 7. The score is right or wrong, and how long you took.</dd>
+  <dt>Imagery (pointing from memory)</dt>
+  <dd>Listen for a few sweeps. Then the sound stops, and the lab names an object. Turn to face it from memory (turning still works) and confirm. The score is how many degrees you were off. This measures the map you built in your head, not what you hear at that moment.</dd>
+  <dt>Motion direction</dt>
+  <dd>A ball crosses in front of you. Say whether it moved left or right, with key 1 or 2. This is the world-motion condition: something moves that you did not move.</dd>
+  <dt>Change detection</dt>
+  <dd>Listen for two sweeps. As the third begins, a bright block in front of you may appear, vanish or move, or nothing may change. After two more sweeps, say whether anything changed: key 1 for nothing, 2 for a change you cannot name, or 3, 4 or 5 for appeared, vanished or moved. Naming the change is optional. See <a href="#change">Change detection and d′</a>.</dd>
+</dl>
+
+<h2 id="fair">Running a fair comparison</h2>
+<ul>
+  <li><strong>Record your own turns first.</strong> In the lab's study panel, under "Recordings of your turns", press C, turn the way you would in a real trial, and press C again. Name the recording. Use it for the passive condition.</li>
+  <li><strong>Keep everything else the same.</strong> Use the same task, the same number of trials, the same sweep settings and the same headphones in the conditions you compare.</li>
+  <li><strong>Counterbalance the order.</strong> Practice and tiredness both build up within a session. Alternate which comes first: active then passive one day, passive then active the next. Do the same for the scan modes.</li>
+  <li><strong>Use blind draws where you can.</strong> "Blind: a random mode each trial" hides the mode until you have answered, so what you expect of a mode cannot colour your answer.</li>
+  <li><strong>Train across several days.</strong> Learning a new sense takes time and sleep. One long session tells you little; short sessions over a week or two tell you more.</li>
+  <li><strong>Keep your data.</strong> The log lives in this browser only, in your profile. Download the CSV now and then, or export your whole profile as JSON under "Data and profiles", and import it back if you change browser or clear its storage. If several people use one browser, give each a profile, so their logs stay apart.</li>
+  <li><strong>Split-ear streams as a factor.</strong> A block can run with split-ear streams off, on, or drawn at random each trial. Each row of the log says whether split was on, and the progress view can show all trials, only those with split off, or only those with split on. Compare one thing at a time: keep split fixed while you compare modes, or keep the mode fixed while you compare split on and off.</li>
+</ul>
+
+<h2 id="factors">The newer factors: motion layer, foveated centre, edges, all at once</h2>
+<p>Each of these can be part of a block. Like split-ear streams, the motion layer, the foveated centre and edge emphasis each have their own menu in the block settings: <strong>off</strong>, <strong>on</strong> (with the settings in their own sections), or <strong>random each trial</strong>, told after you answer when feedback is on. The all-at-once mode is chosen as the block's scan mode, or included in blind draws by ticking "Blind trials may also play all at once".</p>
+<dl class="defs">
+  <dt>Motion layer</dt>
+  <dd>The main factor for the world-motion question. With it on, what moved beyond your own turning plays as a sound of its own. It is meant for the <strong>motion direction</strong> and <strong>change detection</strong> tasks: does a separate sound for the world's movement make the ball's direction, or a block appearing, vanishing or moving, easier to hear, and does that help more while you turn yourself than while a replay turns you? Compare blocks with it off and on, or draw it at random within a block, under the same motion condition. Spoken "moving thing" announcements are paused during a block, so they never give answers away.</dd>
+  <dt>Foveated centre</dt>
+  <dd>On uses the strength chosen in the Scan section, or mild when that is uniform. Locate and Identify are the natural tasks: more time at the centre may help to judge what is straight ahead.</dd>
+  <dt>Edge emphasis</dt>
+  <dd>On uses the amount in the Sound and image section. Try it with Identify, where outlines may tell the objects apart.</dd>
+  <dt>All at once</dt>
+  <dd>Counts scan times instead of sweeps in the imagery and change-detection tasks, as the manual mode does. It has its own line in the progress chart, with a downward-triangle marker and a dotted line.</dd>
+</dl>
+<p>Each log row records what was in force on that trial: <code>motion_layer</code>, <code>edges</code> (true or false), <code>fovea</code> (uniform, mild or strong), the block's choice for each (<code>motion_layer_choice</code>, <code>fovea_choice</code>, <code>edges_choice</code>: off, on or random), and <code>split_pattern</code> when split was on (including <code>alternate</code>, the alternating pattern). Rows from before these columns existed count as off. In the progress view, "Other factor" shows only the trials with one factor on or off; vary one factor at a time between the conditions you compare.</p>
+
+<h2 id="run">How a block runs</h2>
+<ol>
+  <li>Open the "Study" section on the lab page. Choose the scan mode, the motion, the task and the number of trials, then press Start block. The sound starts if it was off.</li>
+  <li>The prompt for each trial is shown and also spoken through your screen reader. Focus moves to where you answer: the "Turn to answer" control when you turn to answer, the bearing box when you cannot turn, the list of objects, or the left and right buttons. Press Q to hear the prompt again.</li>
+  <li>After you answer, the result is spoken (if "Tell me the right answer" is ticked), and focus moves to Next trial. Press N or the button when you are ready.</li>
+  <li>At the end, a short summary of the block is spoken. Press D at any time to hear where you are in the block.</li>
+  <li>If "Offer a journal note when a block ends" is ticked, the summary ends with an offer to write a note (key J). It is only an offer: nothing opens by itself, and skipping it changes nothing.</li>
+</ol>
+
+<h2 id="progress">Reading the progress view</h2>
+<p>The "Study progress" section on the lab page shows, for one task and one kind of motion at a time, one line per scan mode: the mean error (for Locate and Imagery, lower is better) or the percent correct (for Identify and Motion direction, higher is better) in each session. A session is one visit to the page in which you ran at least one block.</p>
+<p>Each line has its own marker shape and dash pattern as well as its own colour, and its name is written at its end. Below the chart, a table gives every number for every mode and motion, and sentences sum each line up, for example "Locate, live column, active self-turn: error fell from 34° to 18° over 5 sessions". The "Read the summary aloud" button speaks them all.</p>
+<p>What to look for, with the predictions above in mind: does the gap between live column and frame snapshot narrow over sessions under active turning, and does it narrow less under the passive replay of the same turns?</p>
+
+<p>The progress view can also limit the trials to one answer about you, as it was on each trial's date, or group the summary by those answers. Any question about you with choices, yes or no, or a scale can be chosen, including questions you added yourself and questions no longer asked. Below the table, "Journal ratings beside the scores" puts the mean answer to each journal scale question written in a study session next to that session's score, with a sentence when one has moved over the sessions, for example overwhelm falling over sessions with split on.</p>
+
+<h2 id="change">Change detection and d′</h2>
+<p>Half the trials are <strong>catch trials</strong>, where nothing changes; the other half split evenly between an object appearing, vanishing and moving. The order is random. Saying "changed" on a change trial is a <strong>hit</strong> and saying "nothing changed" is a <strong>miss</strong>; saying "changed" on a catch trial is a <strong>false alarm</strong>, and "nothing changed" is a <strong>correct rejection</strong>. Trials that time out are left out.</p>
+<p>Someone who always says "changed" gets every hit and every false alarm, so the hit rate alone says little. The score is <strong>d′</strong> (d-prime), the distance between the hit rate and the false-alarm rate on the scale of the normal distribution:</p>
+<p><strong>H = (hits + 0.5) ÷ (change trials + 1)</strong>, <strong>F = (false alarms + 0.5) ÷ (catch trials + 1)</strong>, and <strong>d′ = z(H) − z(F)</strong>,</p>
+<p>where z is the inverse of the standard normal distribution function. The added 0.5 and 1 (the log-linear correction) keep H and F away from 0 and 1, where z would be infinite. For example, 8 hits in 10 change trials and 2 false alarms in 10 catch trials give H = 8.5 ÷ 11 = 0.773, F = 2.5 ÷ 11 = 0.227 and d′ = 0.748 − (−0.748) = 1.50. A d′ of 0 means change trials and catch trials could not be told apart; higher is better. d′ needs at least one trial of each kind. The progress view shows it per session, with the hit and false-alarm rates beside it. Whether you named the change correctly is kept in the log (change_answer) but does not enter d′.</p>
+
+<h2 id="gentle">Gentle sound and the single-stream fallback</h2>
+<p>Two streams at once, or a fast scan, can be a lot to take in. <strong>Gentle sound</strong> (key Y, in the strip at the top) holds the volume at 40% at most, adds a soft limiter that rounds off loud peaks, slows a scan faster than 1.5 seconds to 1.5 seconds, and leaves out the click at the start of each sweep. Turning it off puts the scan time back, unless you changed it meanwhile. Each study row and journal note records whether it was on.</p>
+<p><strong>Single stream now</strong> (key X) turns split-ear streams off at once, wherever you are, including in the middle of a trial. In a study block it holds for the rest of the block. The trial goes on and is scored as usual; the log marks it, and every later trial in the block, with fallback = true, and the progress view counts such trials in words. Using the fallback is a choice about comfort, not a failure, and it is never counted as one.</p>
+
+<h2 id="journal">The experience journal</h2>
+<p>The journal (key J, or the "Experience journal" section) holds dated notes about what it felt like, in your own words, with the journal questions of the questionnaire in use. The default questions are four ratings from 1 to 5: <strong>overwhelm</strong>, <strong>effort</strong>, how <strong>"out there"</strong> things sounded (inside your head or headphones at 1, out in the room at 5, which researchers call distal attribution) and <strong>confidence</strong>; then where you were listening (quiet, some noise, noisy), and the device and the headphones or speakers used this time, filled in from your usual ones under "About you" so you only change them when this time was different. Every part is optional, and a note can be written at any time. Each note also keeps the scan mode, whether split was on, gentle sound, the fallback, a short summary of the settings and the session it was written in. Notes can be listed newest or oldest first, edited and deleted (after a confirmation), and downloaded as CSV or JSON; they also travel with the profile's JSON export.</p>
+
+<h2 id="differences">Individual differences and dated answers</h2>
+<p>People differ in ways that may matter here: musical training, absolute pitch, synesthesia, neurotype, hearing and vision, the device and headphones they listen with, whether they notice a Bluetooth delay, and how they imagine things (mostly as pictures, as positions and layout, as sounds, a mix, or with little or no imagery, which is called aphantasia). "About you (optional)" lets you record these. Every question can be left unanswered, and the default questions all have "Prefer not to say". The answers are self-reported, stay in your profile on your device, and are never sent anywhere.</p>
+<p>The comparisons that matter most are <strong>within one person over time</strong>: the same person, with the same headphones, before and after practice, or before and after a change in an answer. The lab never compares people with each other, and nothing it shows supports conclusions about groups of people. A handful of people with one trait tells you about those people, not about everyone with that trait.</p>
+<p>Answers are <strong>dated</strong> rather than overwritten. Sensitivity to sound, how overwhelming a busy stream feels, and even hearing itself can change with time, learning and adaptation, much as an infant develops near vision before far vision. Saving a new answer adds a dated entry and keeps the old one, so every study trial and journal note is read against the answers as they were on its date. The study CSV adds a column for each question about you, named q_ and the question's id (for example q_music, q_device, q_imagery_mode), with short codes (for example some, alot, pns for prefer not to say) and several choices joined by semicolons. Questions that are no longer asked keep their columns while any answer to them is on record.</p>
+
+<h2 id="write-questions">Write your own questions</h2>
+<p>The questions about you and the questions on each journal note are not part of the page: they come from a <strong>questionnaire file</strong>, a small JSON text file. The lab ships with one, <a href="assets/questionnaires/default.json">assets/questionnaires/default.json</a>. To ask about something new, write a file and load it under "About you", with "Load questions from a file" (or drop the file on that box). It is used for the profile in use. "Export these questions" saves the file in use, a good place to start from, and "Use the default questions" goes back.</p>
+<p>Questionnaire files are read on your device only and are <strong>never sent anywhere</strong>. Everything in them is shown as plain text: markup or code in a label is shown as the characters it is, never run.</p>
+<p>A small example, with one question about you and one for each journal note:</p>
+<pre class="example"><code>{
+  "format": "earball-questionnaire",
+  "schemaVersion": 1,
+  "id": "my-questions",
+  "title": "My questions",
+  "version": "1",
+  "language": "en",
+  "sections": [
+    { "target": "profile", "title": "Listening setup",
+      "questions": [
+        { "id": "dongle", "label": "Do you use a USB audio adapter?", "type": "yesno" },
+        { "id": "dongle_model", "label": "Which adapter?", "type": "text",
+          "showIf": { "question": "dongle", "equals": "yes" } } ] },
+    { "target": "journal", "title": "This session",
+      "questions": [
+        { "id": "tired", "label": "How tired were you?", "type": "scale",
+          "min": 1, "max": 5, "minLabel": "not at all", "maxLabel": "very" } ] }
+  ]
+}</code></pre>
+<p>The rules:</p>
+<dl class="defs">
+  <dt>The file</dt>
+  <dd>One JSON object with <code>format</code> "earball-questionnaire", <code>schemaVersion</code> 1, an <code>id</code> (a short lowercase name: a letter, then letters, digits, "-" or "_"), a <code>title</code>, a <code>version</code> (a number or a short text), a <code>language</code> tag such as "en", an optional <code>description</code> and a list of <code>sections</code>. At most 256 kilobytes, 20 sections and 200 questions (100 in one section).</dd>
+  <dt>A section</dt>
+  <dd>A <code>target</code>, "profile" for dated answers about you or "journal" for questions on each note; a <code>title</code>; optional <code>help</code>; and its <code>questions</code>.</dd>
+  <dt>A question</dt>
+  <dd>An <code>id</code> that never changes (a short lowercase name, different for every question; it names the CSV column q_ and the id), a <code>label</code> (at most 300 characters), an optional <code>short</code> name for tables and summaries, optional <code>help</code>, and a <code>type</code>. <code>preferNotToSay</code> is true unless you set it to false. Any field the format does not have is refused.</dd>
+  <dt>single and multiple</dt>
+  <dd>Single choice or multiple choice, with <code>options</code>: a list of <code>{ "value", "label" }</code>, at most 30. A value is a short lowercase code; "pns" is kept for "Prefer not to say". Single choice needs at least two options.</dd>
+  <dt>scale</dt>
+  <dd>Whole numbers from <code>min</code> to <code>max</code> in steps of <code>step</code> (1 if left out), at most 11 points, with optional end labels <code>minLabel</code> and <code>maxLabel</code>. Each point is read out as its number, with the end label at each end.</dd>
+  <dt>yesno</dt>
+  <dd>Yes, no or unsure. It has no options of its own.</dd>
+  <dt>text and longtext</dt>
+  <dd>Short text (one line, 200 characters unless <code>maxLength</code> says otherwise, at most 500) and long text (several lines, 2000 unless <code>maxLength</code> says otherwise, at most 4000).</dd>
+  <dt>number</dt>
+  <dd>A number, with an optional <code>unit</code> and optional <code>min</code>, <code>max</code> and <code>step</code>. A number outside the range is not saved, and the form says why.</dd>
+  <dt>date and time</dt>
+  <dd>A date (year, month and day) or a time of day (hours and minutes).</dd>
+  <dt>showIf</dt>
+  <dd>Optional: <code>{ "question": "an earlier id", "equals": a value or a list of values }</code>. The question is shown only while that earlier question, in the same section target, has one of those answers. It must name a single choice, multiple choice, yes or no, or scale question, and the values must be its answers. There are no expressions and no code.</dd>
+  <dt>defaultFrom</dt>
+  <dd>Optional, for journal questions: the id of a question about you, of the same type, whose current answer fills in a new note, as the default questions do for the device and headphones used this time.</dd>
+</dl>
+<p><strong>Versions.</strong> Answers are kept by question id, with the questionnaire id and version they were given in and their date. To change your questions, keep the id, raise the version and load the new file: every earlier answer stays. A question you leave out is no longer asked, but its answers stay in the history and in every download, marked as not in the current questions. Reuse an id only for the same question; a new question needs a new id. A file that breaks a rule is not loaded, the questions in use stay as they were, and the page says in words what to fix.</p>
+
+<h2 id="limits">What this cannot tell you</h2>
+<p>This is a personal test bench, not a controlled experiment. Your results describe you, with your headphones and your browser, over the sessions you ran. A few sessions with ten trials each are noisy, and a trend can come from tiredness, a change of headphones or simply getting used to the page. Nothing the lab shows proves either possibility right or wrong. It can only suggest whether one is worth testing properly.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="mb-1">An independent side project. It follows the conventions of <a href="https://www.seeingwithsound.com/">The vOICe</a>, Peter Meijer's seeing-with-sound system, and is not affiliated with it. Code under the <a href="https://opensource.org/license/mit">MIT License</a>; text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="mb-0"><a href="about.html">About</a> · <a href="study.html">Study</a> · <a href="accessibility.html">Accessibility</a> · <a href="links.html">Links</a></p>
+  </div>
+</footer>
+</body>
+</html>

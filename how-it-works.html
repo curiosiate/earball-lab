@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · Earball Lab</title>
+<meta name="description" content="How Earball Lab turns a picture into sound: frame snapshot, live column, world-anchored, manual and all-at-once modes, the motion layer, the foveated centre, edge emphasis, turn sensing and restarts, and what each figure means.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-bar">
+    <span class="brand" aria-hidden="true">Earball Lab</span>
+    <nav class="site-nav" aria-label="Site">
+    <ul>
+      <li><a href="index.html">Lab</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="how-it-works.html" aria-current="page">How it works</a></li>
+      <li><a href="study.html">Study</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+      <li><a href="links.html">Links</a></li>
+    </ul>
+    </nav>
+    <button id="themeBtn" type="button" class="btn btn-outline-secondary btn-sm theme-btn">Theme: automatic</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="container prose py-4">
+<h1>How it works</h1>
+<p class="lead">How a picture becomes sound, how the five modes differ, how turning is sensed, the options that add to the sound, and what each figure on the lab page means.</p>
+
+<nav aria-labelledby="tocH" class="toc">
+  <h2 id="tocH" class="h6">On this page</h2>
+  <ul>
+    <li><a href="#mapping">From picture to sound</a></li>
+    <li><a href="#modes">Frame snapshot and live column</a></li>
+    <li><a href="#field">Field width, and what happens to it when you turn</a></li>
+    <li><a href="#sensing">Sensing a turn: dead zone, smoothing and hysteresis</a></li>
+    <li><a href="#restart">Restarting the sweep on a turn</a></li>
+    <li><a href="#anchored">The world-anchored sweep</a></li>
+    <li><a href="#manual">The manual mode: a centre slice, no sweep</a></li>
+    <li><a href="#split">Split-ear streams: two halves at once</a></li>
+    <li><a href="#alternate">Alternating split: the halves take turns</a></li>
+    <li><a href="#chord">All at once: no sweep</a></li>
+    <li><a href="#fovea">The foveated centre</a></li>
+    <li><a href="#motion">The motion layer: your movement or the world's</a></li>
+    <li><a href="#edges">Edge emphasis</a></li>
+    <li><a href="#scale">How tightly each mode follows your movement, and the timing scale</a></li>
+    <li><a href="#replay">Recording and replaying a turn</a></li>
+    <li><a href="#stats">What each figure means</a></li>
+    <li><a href="#limit">The pitch-separation limit</a></li>
+    <li><a href="#room">The virtual room</a></li>
+  </ul>
+</nav>
+
+<h2 id="mapping">From picture to sound</h2>
+<p>The picture is shrunk to a small grid, for example 64 columns by 64 rows, and turned to grey. Then it is played one column at a time, from left to right:</p>
+<ul>
+  <li><strong>Time is left to right.</strong> Each column plays for one <em>column time</em>: the full-field scan time divided by the number of columns. With a 1 second scan and 64 columns, that is about 15.6 milliseconds per column.</li>
+  <li><strong>Height is pitch.</strong> Each row has its own sine tone. The top row is the highest pitch and the bottom row the lowest, spaced evenly on a musical (exponential) scale between the lowest and highest pitch you set, 500 and 5000 hertz by default.</li>
+  <li><strong>Brightness is loudness.</strong> Brightness first has the noise floor taken off, so dim areas fall silent, and then goes through a curve (a power, 1.5 by default) that keeps faint areas quiet and bright areas clear. "Invert image" swaps this, so dark is loud.</li>
+  <li><strong>Column position is stereo.</strong> The left-hand column sits in the left ear and the right-hand column in the right ear, with an even fade between.</li>
+  <li><strong>A click marks each new sweep</strong>, if you leave that option on.</li>
+</ul>
+<p>Tones fade over 2 milliseconds between columns to avoid clicks. This mapping follows <a href="https://www.seeingwithsound.com/">The vOICe</a>'s conventions; the lab is independent of it.</p>
+
+<h2 id="modes">Frame snapshot and live column</h2>
+<p>There are two more modes, the <a href="#anchored">world-anchored sweep</a> and the <a href="#manual">manual centre slice</a>, explained further down.</p>
+<p><strong>Frame snapshot</strong> freezes the picture at the start of each sweep and plays it all from that one picture. Everything in a sweep is from the same moment, but the right-hand edge is heard up to a full sweep after it was captured. On average the sound is about half a sweep old.</p>
+<p><strong>Live column</strong> takes each column from the newest picture available when that column starts. The sound stays close to the present, about one camera frame plus the audio output delay. The price is that a sweep is no longer one moment: if you turn during the sweep, the columns come from different directions.</p>
+<ul>
+  <li>Turning <strong>with</strong> the sweep (rightward) squeezes more of the world into one sweep.</li>
+  <li>Turning <strong>against</strong> it (leftward) stretches less of the world across the sweep.</li>
+  <li>Turning against it at the sweep's own speed holds every column on the same direction, so the sweep "locks on". That speed is the field of view divided by the sweep time: a 66° field over 1 second gives 66° per second, which is why the turning test uses −66°/s.</li>
+</ul>
+<p>A mode change takes effect at the start of the next sweep, so a sweep is never half one mode and half the other.</p>
+
+<h2 id="field">Field width, and what happens to it when you turn</h2>
+<p>"Field width" plays only a centre slice of the picture. Column time does not change, so a 30% field sweeps in about 30% of the time: it refreshes more often and keeps the same pitch detail, but sees less.</p>
+<p>"When you turn, the field" has three choices:</p>
+<ul>
+  <li><strong>Stays fixed</strong> (the default). The field never changes size.</li>
+  <li><strong>Narrows while turning.</strong> While the <a href="#sensing">turning state</a> says you are turning, the field slides from your chosen width toward the narrowest field as you turn faster, reaching it at the "turn speed for narrowest". When you stop, it holds for half a second and then returns to full width. Because it follows the turning state, with its dead zone and hysteresis, it never moves while you are still. (It used to follow the raw turn speed, so small gyro readings while standing still kept resizing it.)</li>
+  <li><strong>Stays fixed; the sweep restarts on a turn instead.</strong> Rather than narrowing, a new sweep starts the moment you start or reverse a turn, so what you hear catches up straight away. This is the same as ticking "Restart the sweep when a turn starts or reverses", explained <a href="#restart">below</a>, and the two stay in step.</li>
+</ul>
+<p>The presets say which they use: "Narrow while turning" shows the second, "Restart on reversal" and "Turn into the scanner" the third, and the others keep the field fixed.</p>
+
+<h2 id="sensing">Sensing a turn: dead zone, smoothing and hysteresis</h2>
+<p>A phone's gyro measures how fast it is turning, but never perfectly. Even lying on a table it reports a small turn, called drift, and a hand adds tremor. Added up over time, that would slowly swing the heading round on its own. The Turning section has four controls for the gyro alone; dragging, the keys, the turn buttons and auto-turn are exact and are not filtered.</p>
+<ul>
+  <li><strong>Dead zone.</strong> Any turn slower than this, 3° per second by default, counts as standing still. Drift and tremor fall below it, so the heading stays put until you really turn.</li>
+  <li><strong>Smoothing.</strong> The gyro reading is averaged over a short time, 120 milliseconds by default, and that average decides whether you are turning and gives the turn speed. Longer is calmer, but the turn speed follows a little later; zero passes every reading straight through. The heading itself follows the gyro without that delay: once you are turning, it moves with each new reading. (Before, the heading also followed the averaged reading, so it trailed the phone by about the smoothing time, which was enough to put world-anchored directions several degrees off while turning.)</li>
+  <li><strong>Gain.</strong> Multiplies the gyro reading, so a small turn of the phone can turn the view further, or less.</li>
+  <li><strong>Zero gyro drift.</strong> Hold the phone still for a second and press it (key <kbd>Z</kbd>). Whatever the gyro reports then is drift, and is taken off every reading from then on.</li>
+</ul>
+<p>From the turn speed the lab works out a <strong>turning state</strong>: still, turning left or turning right. It uses <strong>hysteresis</strong>, which means it needs more to start turning than to keep turning. You start turning once the speed goes above "start turning above", 20° per second by default, and stop only when it falls below "stop turning below", 8° per second. A speed wobbling around one number cannot flip the state back and forth, because the two thresholds are apart. "Stop below" is always kept under "start above". A swing straight from one direction past the other's start threshold is a reversal. The state is shown in the Turning section in words and with an arrow, and is announced when it changes, at most once every two seconds, unless you switch that off.</p>
+
+<h2 id="restart">Restarting the sweep on a turn</h2>
+<p>Normally a new turn is heard only after the current sweep has finished, up to a whole sweep later. With <strong>Restart the sweep when a turn starts or reverses</strong> on (key <kbd>R</kbd>), the current sweep is cut short and a new one begins at once, with its click, so the first sweep you hear after starting a turn already reflects it.</p>
+<p>The new sweep can start from <strong>the left edge</strong> as usual, or from <strong>the edge you are turning toward</strong> (key <kbd>E</kbd>). Turning right then starts at the right edge and sweeps right to left. The stereo position, the rebuilt "heard" picture and the coverage figures all follow the direction. A sweep keeps its direction until the next restart; switching the option off, or back to the left edge, returns to left-to-right sweeps.</p>
+<p>"Shortest time between restarts", 400 milliseconds by default, stops a shaky hand from restarting the sweep over and over. A turn inside that time only sets the side for the next sweep.</p>
+
+<h2 id="anchored">The world-anchored sweep</h2>
+<p>In the frame and live modes the sweep moves across the <em>screen</em>: column 10 is always the same place in the picture, wherever you are facing. In the <strong>world-anchored</strong> mode (key <kbd>W</kbd>) the sweep moves across the <em>world</em> instead. When a sweep begins, the lab notes your heading, and each column is tied to the direction in the room that it pointed at then. The sweep runs through those directions at its usual pace, and you hear what is in each direction now.</p>
+<p>The sweep ends when it reaches the far edge of the field as you face now, not as you faced at the start. So turning changes how much of the world one sweep covers:</p>
+<ul>
+  <li><strong>Standing still</strong>, a sweep covers exactly the field, as in the other modes.</li>
+  <li><strong>Turning into the sweep</strong> (left while it runs left to right, or right while it runs right to left) brings the far edge toward the scanner. The two meet sooner, so the sweep ends early and the next one starts sooner. That is "turning into the scanner": you reach the edge you are turning toward, and refresh what lies there, faster. Turning into the sweep at its own speed halves the time and the world covered.</li>
+  <li><strong>Turning with the sweep</strong> moves the far edge away, so the sweep takes longer and covers more than the field. If you turn as fast as the sweep runs it would never end, so it stops after three fields.</li>
+</ul>
+<p>In numbers: if the sweep moves through the world at <em>v</em> degrees per second (the field width divided by its sweep time: 66° per second for a 66° field and 1 second) and you turn at <em>w</em> degrees per second, counted positive in the sweep's direction, one sweep covers the field times <em>v</em> divided by (<em>v</em> minus <em>w</em>). With <em>w</em> at zero that is the field; turning into the sweep makes <em>w</em> negative and the span smaller.</p>
+<p>Every column is still at its true direction, so nothing is squeezed or stretched as in the live mode; only how far the sweep gets changes. In the virtual room the lab reads the anchored direction from the whole 360° room, so it is heard even after it has turned out of view. A camera or a video only shows what is in front of it, so a direction that has left the view is silent.</p>
+<p>That is the default, <strong>ends when it reaches the far edge</strong>. If the changing length is distracting, choose <strong>always takes one sweep time</strong> under "World-anchored sweeps": each sweep then runs over the directions it started on in the usual time, with a steady rhythm, while those directions still keep their place in the room as you turn. The "Anchored, steady rhythm" preset sets this up.</p>
+<p>Sound reaches your ears a little after it is made: the browser reports this output delay, and Bluetooth adds more. While you turn, a direction heard that late is a few degrees off. <strong>Place anchored directions ahead by the audio delay</strong>, on by default, aims each direction at where it will be when you hear it: the heading now, plus the turn speed times the delay.</p>
+<p>On the view, a dashed outline marked "anchored" shows the directions the current sweep is tied to. As you turn, it slides across the view, and Describe now says where those directions now sit, for example "from 40 degrees left to 26 degrees right of straight ahead, moved 7 degrees left since the sweep began".</p>
+<p>The anchored mode pairs well with restarting on a turn from the edge you turn toward. Each turn starts a sweep on the side you are turning to, running back into your turn, so it reaches across sooner. The "Turn into the scanner" preset sets this up.</p>
+
+<h2 id="manual">The manual mode: a centre slice, no sweep</h2>
+<p>The <strong>manual</strong> mode (key <kbd>V</kbd>) has no automatic sweep at all. One column, the centre by default, plays all the time. It is re-read from the newest picture every column time (about 16 milliseconds with the defaults) and placed in stereo where that column sits. Your own turning, by gyro, drag, keys or a replay, moves the picture across that slice, so your movement is the scan: turn slowly and you hear the room slowly; stop and you hear one direction. There is no click, because there are no sweeps. "Manual mode: slice position" moves the slice left or right of centre.</p>
+<p>The figures change to match: "Sweep" says "no sweep: your movement scans", lag is the picture's age, and coverage is the range of headings your turning swept over the last second. The rebuilt "heard" picture becomes a strip of the last second of sound, newest on the right.</p>
+<p><strong>Earlier work.</strong> This is an old idea. The vOICe for Windows, by Peter Meijer, has had a <strong>Manual Scan</strong> option (Options | Video Rate | Manual Scan) since version 1.24 in May 1999. Its documentation describes it as switching off the automatic left-to-right scanning and, by default, sounding a single vertical slice at the centre of the camera view, which then follows the user's own sweeping movements, for example with the camera mounted on a cane, or moved over print to read it as with the old Stereotoner reading aid. The only limit the documentation gives is the camera's frame rate. The lab's manual mode was made independently and has no affiliation with The vOICe; see <a href="https://www.seeingwithsound.com/">seeingwithsound.com</a>.</p>
+
+<h2 id="split">Split-ear streams: two halves at once</h2>
+<p><strong>Split-ear streams</strong> (key <kbd>H</kbd>, or the box in the strip at the top of the lab) is a switch that works alongside any of the five modes (with all at once, each half is its own chord in its own ear). The picture is cut down the middle. The left half becomes one stream of sound, played in your left ear, and the right half becomes a second stream, played in your right ear. Both play <em>at the same time</em>. "Crossed" swaps the ears.</p>
+<h3 class="h5">Why splitting can carry more</h3>
+<p>A normal sweep plays one column at a time, so the time a sweep takes is the column time multiplied by the number of columns. Two streams play two columns at once, so twice as much of the picture reaches you in the same time. You can spend that in one of two ways, chosen under "Sweep timing":</p>
+<ul>
+  <li><strong>Same column time</strong> (the default): each half takes half as long, so the whole picture is heard twice as often. With a 1 second scan, each ear hears its half every half second.</li>
+  <li><strong>Same sweep time</strong>: each column lasts twice as long, so a sweep takes as long as before. Longer columns make each pitch purer, which raises the <a href="#limit">pitch-separation limit</a>: more rows can be told apart.</li>
+</ul>
+<h3 class="h5">What it costs</h3>
+<ul>
+  <li><strong>More to attend to.</strong> Two streams at once ask more of your attention than one. Following both, or switching between them, takes practice, and at first one may simply mask the other.</li>
+  <li><strong>Less stereo position within a half.</strong> In a normal sweep, stereo runs across the whole width, so it tells you where a column is. With split, each half has only its own side of the stereo field (or none, with the hard split), so stereo says less about where in that half something is. Time within the sweep has to carry more of that.</li>
+  <li><strong>A seam at the centre.</strong> The centre is where the halves meet, and an object straddling it is heard half in each ear. "Centre overlap or gap" lets both halves play a few shared columns there, or leave a strip out.</li>
+</ul>
+<h3 class="h5">The settings</h3>
+<ul>
+  <li><strong>Sweep directions.</strong> <em>Outward</em>: both streams start at the centre and sweep to their outer edges, so they are mirror images of each other; <em>mirrored</em> is another name for this. <em>Inward</em>: from the outer edges to the centre. <em>Parallel</em>: both sweep left to right, so the two ears hear the same rhythm a half-width apart. Key <kbd>O</kbd> moves to the next pattern.</li>
+  <li><strong>Stereo.</strong> "Within each ear's side" keeps the left stream between the far left and slightly left of centre, and the right stream on the right, still moving with the column. "Hard split" puts each stream in one ear only.</li>
+  <li><strong>Telling the streams apart.</strong> The right half can be pitched a few semitones higher (3 by default), or given a brighter timbre (an added partial an octave up, at the same loudness), so the two streams separate more easily. A higher right half also has a wider pitch-separation limit, which the figures show.</li>
+  <li><strong>Loudness.</strong> Each stream is turned down by 3 decibels, so the two together are as loud as one stream alone, not twice as loud.</li>
+</ul>
+<h3 class="h5">How it combines with each mode</h3>
+<ul>
+  <li><strong>Frame snapshot</strong>: each stream takes its own snapshot at the start of its own sweep.</li>
+  <li><strong>Live column</strong>: each column of each stream is read from the newest picture.</li>
+  <li><strong>World-anchored</strong>: each stream anchors its own directions when its own sweep begins, and ends on its own. While you turn, one half can finish before the other: turning right brings the left half's outer edge toward its sweep and pushes the right half's away.</li>
+  <li><strong>Manual</strong>: two fixed slices play all the time, at the left and right thirds by default ("Manual mode, split: left slice" and "right slice" move them).</li>
+</ul>
+<p>Restarting on a turn restarts both streams. "The edge you are turning toward" only changes the direction of the parallel pattern; outward and inward keep theirs. The rebuilt picture shows two cursors marked L and R, and a dashed line at the seam. The figures give each half its own lag and coverage, and Describe now says the whole split state in words. Blind trials and study blocks can include split as a factor, and the study progress view can show trials with split on or off.</p>
+<h3 class="h5">Related features elsewhere</h3>
+<p>The vOICe for Windows can scan right to left instead of left to right, with <kbd>Control</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd>, which <a href="https://www.seeingwithsound.com/winvoic2.htm">its documentation</a> describes as useful for reading Hebrew or Arabic print. For registered users it also has a <a href="https://www.seeingwithsound.com/binocular.htm">stereo vision mode</a>: two cameras are combined into an anaglyph, and the left camera's image can be sounded to the left ear and the right camera's image to the right ear, each scanned normally, so close objects stand out through the difference between the two views. By default that mode maps distance to brightness. The lab's split mode is different: it sends the two halves of <em>one</em> camera's image to the two ears at once.</p>
+
+<h2 id="alternate">Alternating split: the halves take turns</h2>
+<p>The <strong>alternating</strong> pattern, under "Sweep directions" in the Split-ear streams section (key <kbd>O</kbd> reaches it after parallel), plays the halves one after the other instead of together. The left half sweeps from the centre out to the left edge, in the left ear; then the right half sweeps from the centre out to the right edge, in the right ear; then the left again. While one half plays, the other is silent.</p>
+<p>With "same column time" one cycle of both halves takes the usual full-field time, so each ear hears its half once per cycle, and only one column sounds at any moment, as in an unsplit sweep. What changes is the order: every sweep starts at the centre, and the ear tells you which half you are in. The other split options still apply: crossed ears, stereo within each side or a hard split, the right half pitched higher or brighter, the centre overlap or gap, and the foveated centre. A restart on a turn starts with the left half, or with the right half when the restart is toward a right turn.</p>
+
+<h2 id="chord">All at once: no sweep</h2>
+<p>The <strong>all-at-once</strong> mode (key <kbd>K</kbd>, or "All at once" with the other mode buttons) does not scan at all. Every column of the field sounds together, all the time, as one chord:</p>
+<ul>
+  <li><strong>Rows are pitch</strong>, on the same scale as the sweeps.</li>
+  <li><strong>Brightness is loudness</strong>, as before.</li>
+  <li><strong>Place across the picture is stereo.</strong> Each column adds to its rows' tones in the left and right ears according to where it sits, so a row's tone is heard toward where its bright columns are.</li>
+</ul>
+<p>The chord is rebuilt from the newest picture every 20 milliseconds and glides from one to the next, so it follows movement closely. A busy, bright picture would be very loud, so the level is divided by the square root of the number of columns or bands, and then held so that neither ear goes above a fixed loudness: a bright scene is no louder than a dim one with a few bright spots, and the sound never clips. "All at once: columns heard" can group neighbouring columns into 16, 8 or 4 bands, each as loud as its brightest column, for fewer and clearer positions.</p>
+<p>What it costs: with no sweep, time no longer says where something is across the picture. Only stereo does, and two things at the same height on the left and right make one tone in both ears, heard in the middle. Up and down stay clear. With split-ear streams on, each half is its own chord in its own ear. Blind trials can include it ("Blind trials may also play all at once", guess key <kbd>K</kbd>), and a study block can use it as its mode. In the study it counts scan times instead of sweeps, as the manual mode does. The figures say "no sweep", the lag is the picture's age, and there is no pitch-separation limit from column time, because the tones are steady.</p>
+
+<h2 id="fovea">The foveated centre</h2>
+<p>The eye sees most detail at its centre. <strong>Foveated centre</strong>, in the Scan section, does something similar in time: the sweep takes smaller steps across the picture near its centre and bigger ones toward the edges, so the centre gets more time and more samples per degree, and the periphery less. The number of steps is the same, so the sweep takes exactly as long as before.</p>
+<ul>
+  <li><strong>Uniform</strong> (the default): every step is one column, as always.</li>
+  <li><strong>Mild</strong>: steps at the centre are 0.6 of a column, so the centre is about 1.7 times as dense; steps at the far edges are about 1.8 columns.</li>
+  <li><strong>Strong</strong>: steps at the centre are 0.3 of a column, about 3.3 times as dense; steps at the far edges are about 2.4 columns.</li>
+</ul>
+<p>The formula: with <em>K</em> steps, step <em>i</em> is played at the fraction <em>s</em> = 2(<em>i</em> + ½)/<em>K</em> − 1 of the way across, from −1 at the left to 1 at the right, and lands at <em>g</em>(<em>s</em>) = <em>s</em> × (1 − <em>a</em> + <em>a</em> <em>s</em>²) of the half-width from the centre, with <em>a</em> = 0.4 for mild and 0.7 for strong. A step between two columns hears both, mixed by how close it is to each. Stereo follows where the step really is.</p>
+<p>A single sweep is densest at the view centre. With split-ear streams, outward and alternating sweeps are densest where they start, at the centre seam, and inward sweeps where they end, also at the centre. Parallel split, the manual mode and all at once are not changed. The rebuilt picture is laid out by time, one step per column, so the centre looks magnified; short ticks along its top mark every 5 degrees of the view, closer together where the sweep moves fast. The coverage figures use where each step really was, so they stay correct.</p>
+
+<h2 id="motion">The motion layer: your movement or the world's</h2>
+<p>When you turn, the whole picture slides across the sweep. When something in the world moves, only that thing changes. In the ordinary sound both are just "the sound changed", and telling them apart takes practice. The <strong>motion layer</strong> (key <kbd>I</kbd>, or "Motion layer" in the strip at the top) separates them, so the world's own movement gets a sound of its own.</p>
+<p>How it works: each new picture is compared with the previous one, after the previous one has been moved by how far you turned in between. The lab knows your heading from the gyro, a drag, the keys, auto-turn and replays, and a turn of <em>d</em> degrees moves the picture by <em>d</em> ÷ field of view × columns: with a 66° view and 64 columns, about one column per degree. What still differs after that, beyond a small threshold, is what moved in the world. That remainder, the residual, plays as a second layer over the main sound, on the same pitches and at the same places, in every scan mode and with split.</p>
+<ul>
+  <li><strong>In the virtual room the comparison is exact.</strong> Both pictures are taken from the whole 360° room at your new heading, so the walls and objects match perfectly however you turn, and only the ball or a study object leaves a residual.</li>
+  <li><strong>With the camera or a video it is an estimate.</strong> The previous picture is slid sideways by the turn. Columns that slid in from outside the view have nothing to compare with and stay silent, and tilting, walking (near things shift more than far ones), lens distortion, gyro error and the camera's own noise are not compensated. Raise "Smallest change heard" if noise is heard as motion. A video file does not turn with the lab's heading, so with a video keep still, or the turn is compensated for nothing.</li>
+</ul>
+<p>Why it helps: if the main sound changes but the motion layer stays quiet, the change came from you; if the motion layer sounds, something out there moved, and where it sounds says where. That is a step toward hearing a stable world that you move through, rather than a sound that changes whenever you do.</p>
+<p>The settings, in the Motion layer section: the sound of the layer (a tremolo flutter on the moving cells, a brighter timbre with a higher partial, or a noise texture at each moving cell's pitch), its level, and the smallest change that counts. A change stays audible for a moment after it happens and then fades. <strong>Motion only</strong> turns the main sound off, so only what moved is heard. <strong>Announce "moving thing on the left"</strong>, off by default, says politely which side something is moving on, at most every few seconds and not during a study block. In the rebuilt picture, what moved is striped and labelled "moving".</p>
+
+<h2 id="edges">Edge emphasis</h2>
+<p><strong>Edge emphasis</strong>, in the Sound and image section, makes outlines louder. Before the picture is played, the lab finds how sharply brightness changes at each point (the Sobel operator, which compares each point's neighbours on either side) and mixes that with the brightness by the amount you set. At 100% only the outlines sound; at 60% outlines are loud and flat areas quieter. It works in every mode, and the rebuilt picture shows the mixed picture. The motion layer still compares the plain pictures.</p>
+
+<h2 id="scale">How tightly each mode follows your movement, and the timing scale</h2>
+<p>The four scanning modes form a scale of how much your own movement shapes what you hear:</p>
+<ol>
+  <li><strong>Frame snapshot: none.</strong> A sweep is one picture, taken at its start.</li>
+  <li><strong>Live column: partial.</strong> Each column comes from the newest picture, so turning during a sweep reshapes it.</li>
+  <li><strong>World-anchored: tied to the room.</strong> Each column keeps its direction in the room, and your turning moves where it sits in your ears.</li>
+  <li><strong>Manual: total.</strong> Your motion is the sweep.</li>
+</ol>
+<p>The <a href="study.html">study mode</a> uses this scale to ask whether tighter coupling becomes an advantage with practice when the movement is your own.</p>
+<p>A second scale is <strong>how much of the picture is heard at the same moment</strong>, from a sweep to none:</p>
+<ol>
+  <li><strong>A single sweep</strong>: one column at a time; a slower scan gives each column more time.</li>
+  <li><strong>A foveated sweep</strong>: still one column at a time, but the time is shared unevenly, more at the centre.</li>
+  <li><strong>Split-ear streams</strong>: two columns at a time, one per ear (alternating split goes back to one at a time, in turn).</li>
+  <li><strong>All at once</strong>: every column at the same moment. This is the non-scanning end: nothing waits for a sweep, so it reacts fastest, but time no longer says where across the picture something is; only stereo does.</li>
+</ol>
+
+<h2 id="replay">Recording and replaying a turn</h2>
+<p>In the study panel, "Recordings of your turns" records your heading over time (key <kbd>C</kbd> to start and stop), from any kind of turning. A replay (key <kbd>P</kbd>) moves the view along exactly the same path as a passive auto-turn, from the same starting heading: the same motion, but not made by you. While it runs, your own turning is ignored. Recordings are kept in this browser, can be named, deleted, and exported or imported as JSON files. Each sample is a time in milliseconds and a change of heading in hundredths of a degree, about 33 a second.</p>
+
+<h2 id="stats">What each figure means</h2>
+<dl class="defs">
+  <dt>Sweep</dt><dd>How long one sweep of the field in use takes, and the column time. In the manual mode: "no sweep: your movement scans".</dd>
+  <dt>Field used</dt><dd>How many of the columns are played, out of the full width, and the percentage.</dd>
+  <dt>Pitch-separation limit</dt><dd>Roughly how many rows can be told apart at this column time and pitch range, next to how many rows you are using. When you use more rows than the limit, the figure says "over the limit" and is outlined. See <a href="#limit">the pitch-separation limit</a> below.</dd>
+  <dt>Scene → ear lag</dt><dd>How old the picture is when you hear it, averaged over the last sweep, plus the largest value. It includes the audio output delay the browser reports. In the world-anchored mode it is still the picture's age, marked "picture age"; the directions themselves were set when the sweep began, which the coverage figure's duration shows. Silent, out-of-view columns are left out. Bluetooth headphones can add 150 milliseconds or more, which the browser may only partly report. Hidden during a blind trial, because it gives the mode away.</dd>
+  <dt>Heading · turn speed</dt><dd>Which way you are facing, from 0° to 359°, how fast you are turning, in degrees per second (plus is rightward), and the <a href="#sensing">turning state</a>. Hidden while a study block runs.</dd>
+  <dt>World covered by last sweep</dt><dd>How many degrees of the world the last sweep actually covered, against the width of the field. "Matches the field" means no bending; "squeezed", "stretched", "locked on one direction" and "running backwards" describe what turning did. "Right to left" marks a sweep that ran that way, and "cut short by a restart" one that a turn restarted. In the world-anchored mode it says whether the sweep matched the field, ended early or ran long, how long it actually took, and how many columns were out of view and silent. In the manual mode, the range of headings your turning swept over the last second. Hidden during a blind trial or a blind study block.</dd>
+  <dt>Refresh</dt><dd>Sweeps per second: one divided by the sweep time.</dd>
+  <dt>With split-ear streams</dt><dd>"Sweep" is the time one half takes, and both run at once. "Field used" gives each half's columns, and how many are shared at the centre or left out. "Pitch-separation limit" is per stream, at the stream's column time; with the right half pitched higher it gives each half's limit. "Refresh" is sweeps per second in each ear. "Scene → ear lag" and "World covered" are given for each half, marked L and R.</dd>
+  <dt>All at once</dt><dd>"Sweep" says "no sweep" and how many columns or bands sound together; "Refresh" is every 20 milliseconds; "World covered" is the whole field, all the time; there is no pitch-separation limit from column time.</dd>
+  <dt>Foveated centre and alternating split</dt><dd>"Sweep" adds "foveated" and how much denser the centre is. With alternating split, "Sweep" is the time of one cycle, both halves in turn, and "Refresh" is cycles per second in each ear.</dd>
+  <dt>Audio engine</dt><dd>Which audio path is running. AudioWorklet is the modern, low-delay one; ScriptProcessor is the older fallback. Also the sample rate and the reported output delay.</dd>
+</dl>
+<p>On the lab page, <strong>Describe now</strong> (key <kbd>D</kbd>) speaks these figures in words.</p>
+
+<h2 id="limit">The pitch-separation limit</h2>
+<p>In words: <strong>the limit is about one, plus the pitch range in hertz times the column time in seconds, divided by two.</strong></p>
+<p>The reasoning is that a tone lasting only a short time is not a pure pitch. It is smeared across roughly one divided by its length, in hertz, on each side. Two tones that last one column time need about two divided by the column time between them to be heard as separate. Dividing the pitch range by that spacing, and adding one for the first row, gives the count.</p>
+<p>Example: 500 to 5000 hertz is a range of 4500 hertz. A 1 second scan over 64 columns gives a column time of about 0.0156 seconds. 4500 times 0.0156 is about 70; half of that is 35; plus one is about 36 rows. Using all 64 rows is over the limit, so neighbouring rows blur together. That is expected, and is part of what the lab shows.</p>
+<p>It is a rough, whole-range estimate. Rows are spaced on a musical scale, so the low rows are packed closer together than the high ones, and the bottom of the picture blurs first. A narrower field does not change the limit, because it leaves the column time alone. A longer scan time or fewer columns raises it.</p>
+
+<h2 id="room">The virtual room</h2>
+<p>The virtual room is a dark, all-round space with white objects, so you can test turning without a camera. During a study block, the ball is hidden except in the Motion direction task, where it crosses in front of you once, to the left or to the right. The Change detection task adds a bright upright block in front of you that may appear, vanish or move. Directions are measured from the pole, rightward: pole at 0°, door at 40°, ramp at 90°, lamp at 150°, stairs at 210°, table at 270° and twin poles at 320°. A ball circles the room, rightward, at 40° per second unless you change its speed in the Source section; it keeps going for as long as the page is open. The view is 66° wide, and the coverage figures assume the same 66° for a camera or a video file.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="mb-1">An independent side project. It follows the conventions of <a href="https://www.seeingwithsound.com/">The vOICe</a>, Peter Meijer's seeing-with-sound system, and is not affiliated with it. Code under the <a href="https://opensource.org/license/mit">MIT License</a>; text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="mb-0"><a href="about.html">About</a> · <a href="study.html">Study</a> · <a href="accessibility.html">Accessibility</a> · <a href="links.html">Links</a></p>
+  </div>
+</footer>
+</body>
+</html>

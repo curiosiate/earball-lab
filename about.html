@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Earball Lab</title>
+<meta name="description" content="What Earball Lab, an accessible image-to-sound test bench, tests and why, in plain language.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-bar">
+    <span class="brand" aria-hidden="true">Earball Lab</span>
+    <nav class="site-nav" aria-label="Site">
+    <ul>
+      <li><a href="index.html">Lab</a></li>
+      <li><a href="about.html" aria-current="page">About</a></li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="study.html">Study</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+      <li><a href="links.html">Links</a></li>
+    </ul>
+    </nav>
+    <button id="themeBtn" type="button" class="btn btn-outline-secondary btn-sm theme-btn">Theme: automatic</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="container prose py-4">
+<h1>About this project</h1>
+<p class="lead">A small side project that tests one idea about turning pictures into sound: what happens if each part of the sound is taken from the newest camera frame, instead of from one snapshot?</p>
+
+<h2>The background</h2>
+<p>Some sensory-substitution systems let blind people "see with sound". The best known is <a href="https://www.seeingwithsound.com/">The vOICe</a>, by Peter Meijer. A camera picture is played as a short sound that sweeps from left to right, about once a second. Height becomes pitch: higher in the picture is a higher note. Brightness becomes loudness. Left and right come through the matching ear.</p>
+<p>A sweep takes time. In the usual way of doing it, the picture is frozen at the start of the sweep, so by the time you hear the right-hand edge, that part of the picture is up to a second old. If you turn your head during the sweep, the sound and the world drift apart.</p>
+
+<h2>The idea being tested</h2>
+<p>This lab compares ways of reading the picture, starting with two:</p>
+<ul>
+  <li><strong>Frame snapshot:</strong> take one picture at the start of each sweep and play it column by column. This is the conventional approach.</li>
+  <li><strong>Live column:</strong> read each column from the newest picture available at the moment it is played, a bit like a rolling-shutter camera. The delay drops to about one camera frame, but turning while you listen bends the picture: it is squeezed one way and stretched the other.</li>
+</ul>
+<p>A third, <strong>world-anchored</strong> sweep ties each column to a direction in the world when the sweep begins, so turning into the sweep reaches its far edge sooner. The sweep can also restart the moment you start or reverse a turn. A fourth, <strong>manual</strong> mode has no automatic sweep at all: one slice plays all the time and your own movement does the scanning. <a href="how-it-works.html#anchored">How it works</a> explains them.</p>
+<p>The questions are plain ones. Can people hear the difference? Does the lower delay help while turning? How badly does turning bend the picture, and can a narrower field of view keep the sweep quick without losing detail? The lab measures all of this and lets you run blind trials, where the mode is hidden and you guess. Its <a href="study.html">study mode</a> asks a further question: whether live column's cost while turning shrinks with practice when the turning is your own.</p>
+
+<h2>Earlier work</h2>
+<p>Linking the scan to your own movement is not a new idea. The vOICe for Windows, by Peter Meijer, has had a <strong>Manual Scan</strong> option (Options | Video Rate | Manual Scan) since version 1.24 in May 1999. It switches off the automatic left-to-right sweep and sounds a single vertical slice, by default at the centre of the camera view, so the user's own movement makes the sweep: the documented uses are a camera mounted on a cane, swept left and right, and reading print by moving the camera over it, in the manner of the old Stereotoner reading aid. It sits at the fully self-coupled end of the scale the lab explores. The lab's manual mode follows the same idea. This project was made independently, with no affiliation to The vOICe; see <a href="https://www.seeingwithsound.com/">seeingwithsound.com</a> for the original.</p>
+
+<h2>What it is not</h2>
+<p>This is a test bench, not a mobility aid or a medical device. Do not use it to get around. It is not a replacement for The vOICe or any other tool. If you want to learn to see with sound, start at <a href="https://www.seeingwithsound.com/">The vOICe's website</a>.</p>
+
+<h2>Relationship to The vOICe</h2>
+<p>This project is independent. It is not made, checked or endorsed by The vOICe or its author, and has no affiliation with them. It only follows The vOICe's published conventions for the basic image-to-sound mapping, so that results are easy to compare. Any mistakes are this project's own.</p>
+
+<h2>Privacy</h2>
+<p>Everything runs in your browser. Camera pictures and video files never leave your device, and there is no account, tracking or analytics. Your settings, blind-trial history, study log and turn recordings are kept in this browser's local storage (or, if that is blocked, settings in cookies and the rest only until the page closes), in named profiles, one per person, and you can clear them from the lab page. No profile is ever sent anywhere; exporting one saves a file on your own device. The pages load one stylesheet, Bootstrap, from the cdnjs content network.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="mb-1">An independent side project. It follows the conventions of <a href="https://www.seeingwithsound.com/">The vOICe</a>, Peter Meijer's seeing-with-sound system, and is not affiliated with it. Code under the <a href="https://opensource.org/license/mit">MIT License</a>; text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="mb-0"><a href="about.html">About</a> · <a href="study.html">Study</a> · <a href="accessibility.html">Accessibility</a> · <a href="links.html">Links</a></p>
+  </div>
+</footer>
+</body>
+</html>

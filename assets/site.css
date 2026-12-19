@@ -1,0 +1,280 @@
+/* Shared styles for every page of the Earball Lab site. Sits on top of Bootstrap 5.3. */
+
+/* ---------- Accessibility basics ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+body { overflow-x: clip; }
+/* The hidden attribute always wins. Bootstrap's display utilities (d-flex and the like) are
+   !important and come after its own [hidden] rule, so an element with both stayed visible;
+   that is how the lab's first-run hint failed to hide. */
+[hidden] { display: none !important; }
+
+.skip-link {
+  position: absolute; left: .75rem; top: -100px; z-index: 1000;
+  padding: .75rem 1rem; border-radius: .5rem;
+  background: var(--bs-body-bg); color: var(--bs-body-color);
+  border: 2px solid currentColor; font-weight: 600;
+}
+.skip-link:focus { top: .75rem; }
+
+/* One clear focus ring everywhere, drawn outside the element. */
+:focus-visible, .btn-check:focus-visible + .btn {
+  outline: 3px solid var(--focus-ring, #1a5fb4) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px var(--bs-body-bg) !important;
+}
+main:focus, main:focus-visible { outline: none !important; box-shadow: none !important; }
+
+/* Touch targets: 44 px minimum for anything you press. */
+.btn, .form-select, .form-control { min-height: 44px; }
+.form-range { height: 44px; }
+.form-check { min-height: 44px; display: flex; align-items: center; gap: .6rem; padding-left: 0; margin-bottom: 0; }
+.form-check .form-check-input { float: none; margin: 0; width: 1.5rem; height: 1.5rem; flex: none; }
+.form-check-label { padding: .5rem 0; }
+summary { min-height: 44px; display: list-item; padding: .6rem 0; cursor: pointer; }
+
+/* ---------- Lab page ---------- */
+.stage canvas { width: 100%; aspect-ratio: 4/3; background: #000; border-radius: .5rem; display: block; }
+#view { touch-action: pan-y; cursor: grab; }
+.cap { font-size: .875rem; color: var(--bs-secondary-color); margin-bottom: .25rem; }
+
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: 0 0 1rem; }
+@media (min-width: 768px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stat { border: 1px solid var(--bs-border-color); border-radius: .5rem; padding: .5rem .75rem; min-width: 0; }
+.stat dt { font-size: .8rem; font-weight: 400; color: var(--bs-secondary-color); }
+.stat dd { margin: 0; font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.stat.warn { border-color: var(--warn-text, #a51d2d); border-width: 2px; }
+.stat.warn dd { color: var(--warn-text, #a51d2d); }
+
+.card-title { font-size: 1rem; font-weight: 600; }
+output { font-variant-numeric: tabular-nums; color: var(--bs-secondary-color); }
+.range-head { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; }
+.range-head label { margin-bottom: 0; }
+fieldset { min-width: 0; }
+.describe-out { border-left: 4px solid var(--bs-border-color); padding: .25rem .75rem; }
+kbd { font-size: .85em; }
+/* Inline code in the prose pages: the body text colour, not Bootstrap's pink, which is under 4.5:1 on the light page. */
+code { color: var(--text); }
+
+/* ---------- Palette ----------
+   Contrast ratios (computed, WCAG 2.x formula), light / dark:
+   body text on page 14.9 / 15.1, muted text 7.2 / 8.6, accent text 6.5 / 9.3,
+   warning text 6.8 / 9.2, control borders 3.7 / 5.0 (need 3), white on filled
+   accent 7.1 / 5.8. In dark mode the filled accent is 2.9 against a card, so filled
+   controls also carry a light accent border (8.6) to keep their edge visible. */
+:root, [data-bs-theme="light"] {
+  --page-bg: #f5f6f8; --surface: #ffffff; --hover-bg: #e7ecf3;
+  --text: #1b2130; --muted: #4a5363; --line: #d3d9e2; --control-line: #767f8e;
+  --accent-text: #1b58a3; --accent-solid: #1b58a3; --accent-edge: #1b58a3; --on-accent: #ffffff;
+  --warn-text: #a3261b; --focus-ring: #1b58a3; --track: #c9d0db;
+}
+[data-bs-theme="dark"] {
+  --page-bg: #11151b; --surface: #181d25; --hover-bg: #232a35;
+  --text: #e6e9ef; --muted: #a9b2c0; --line: #2f3744; --control-line: #7d8696;
+  --accent-text: #8fbaff; --accent-solid: #2b64b8; --accent-edge: #8fbaff; --on-accent: #ffffff;
+  --warn-text: #ff9d92; --focus-ring: #8fbaff; --track: #3a4352;
+}
+:root, [data-bs-theme] {
+  --bs-body-bg: var(--page-bg); --bs-body-color: var(--text); --bs-emphasis-color: var(--text);
+  --bs-secondary-color: var(--muted); --bs-border-color: var(--line);
+  --bs-link-color: var(--accent-text); --bs-link-color-rgb: initial; --bs-link-hover-color: var(--accent-text);
+  --bs-secondary-bg: var(--hover-bg); --bs-tertiary-bg: var(--hover-bg);
+}
+body { background: var(--page-bg); color: var(--text); line-height: 1.55; }
+a { color: var(--accent-text); text-underline-offset: .15em; }
+a:hover { text-decoration-thickness: 2px; }
+.card { --bs-card-bg: var(--surface); --bs-card-border-color: var(--line); border-radius: .75rem; }
+.table { --bs-table-bg: transparent; --bs-table-color: var(--text); }
+caption { color: var(--muted); }
+
+/* Controls: borders that meet 3:1, accent thumbs and fills. */
+.form-control, .form-select, .form-check-input { border-color: var(--control-line); background-color: var(--surface); color: var(--text); }
+.form-check-input:checked { background-color: var(--accent-solid); border-color: var(--accent-edge); }
+.form-range::-webkit-slider-thumb { background: var(--accent-text); width: 1.25rem; height: 1.25rem; margin-top: -.4rem; }
+.form-range::-moz-range-thumb { background: var(--accent-text); width: 1.25rem; height: 1.25rem; }
+.form-range::-webkit-slider-runnable-track { background: var(--track); height: .45rem; }
+.form-range::-moz-range-track { background: var(--track); height: .45rem; }
+.form-text { color: var(--muted); }
+
+.btn-primary {
+  --bs-btn-bg: var(--accent-solid); --bs-btn-border-color: var(--accent-edge); --bs-btn-color: var(--on-accent);
+  --bs-btn-hover-bg: var(--accent-solid); --bs-btn-hover-border-color: var(--accent-edge); --bs-btn-hover-color: var(--on-accent);
+  --bs-btn-active-bg: var(--accent-solid); --bs-btn-active-border-color: var(--accent-edge); --bs-btn-active-color: var(--on-accent);
+}
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-outline-primary, .btn-outline-secondary {
+  --bs-btn-color: var(--text); --bs-btn-border-color: var(--control-line); --bs-btn-bg: var(--surface);
+  --bs-btn-hover-bg: var(--hover-bg); --bs-btn-hover-color: var(--text); --bs-btn-hover-border-color: var(--control-line);
+  --bs-btn-active-bg: var(--accent-solid); --bs-btn-active-color: var(--on-accent); --bs-btn-active-border-color: var(--accent-edge);
+  --bs-btn-disabled-color: var(--muted); --bs-btn-disabled-border-color: var(--line); --bs-btn-disabled-bg: transparent;
+}
+.btn-outline-primary { --bs-btn-color: var(--accent-text); --bs-btn-border-color: var(--accent-text); }
+.btn-outline-danger {
+  --bs-btn-color: var(--warn-text); --bs-btn-border-color: var(--warn-text);
+  --bs-btn-hover-bg: var(--warn-text); --bs-btn-hover-color: var(--page-bg); --bs-btn-hover-border-color: var(--warn-text);
+  --bs-btn-active-bg: var(--warn-text); --bs-btn-active-color: var(--page-bg);
+}
+/* A chosen option in a button group is filled AND bold, so it never relies on colour alone. */
+.btn-check:checked + .btn { font-weight: 600; }
+
+/* ---------- Layout ---------- */
+.lab { max-width: 1100px; }
+.lab-head h1 { font-weight: 650; letter-spacing: -.01em; }
+.lab section + section, .lab .quick { margin-top: .25rem; }
+.quick { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; padding: .75rem; }
+.quick h2 { font-size: .95rem; font-weight: 600; }
+.first-run { border-radius: .75rem; }
+.stats { gap: .4rem; }
+.stat { background: var(--surface); padding: .4rem .6rem; }
+.stat dt { font-size: .75rem; line-height: 1.3; }
+.stat dd { font-size: .95rem; line-height: 1.35; }
+.describe-out { border-left-color: var(--accent-text); background: var(--surface); border-radius: 0 .5rem .5rem 0; padding: .5rem .75rem; }
+.card-body > h2.card-title { margin-bottom: .75rem; }
+.keys { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; }
+.keys dt { font-weight: 400; } .keys dd { margin: 0; }
+kbd { background: var(--hover-bg); color: var(--text); border: 1px solid var(--control-line); border-radius: .3rem; padding: .05rem .35rem; }
+details > summary { color: var(--text); }
+footer.lab-foot { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
+
+@media (max-width: 400px) {
+  .container { padding-left: 16px; padding-right: 16px; }
+  .lab-head .btn-lg { font-size: 1rem; padding: .5rem .9rem; }
+  .btn-group > .btn { padding-left: .5rem; padding-right: .5rem; }
+}
+
+/* ---------- Site header, navigation and footer (every page) ---------- */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; padding-top: .35rem; padding-bottom: .35rem; max-width: 1100px; }
+.brand { font-weight: 700; letter-spacing: -.01em; margin-right: .25rem; }
+.site-nav { flex: 1 1 auto; min-width: 0; }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 .15rem; }
+.site-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 .6rem;
+  border-radius: .5rem; color: var(--text); text-decoration: none;
+}
+.site-nav a:hover { background: var(--hover-bg); text-decoration: underline; }
+/* The current page is marked by a thick underline and bold text, not by colour alone. */
+.site-nav a[aria-current="page"] { font-weight: 650; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .35em; text-decoration-color: var(--accent-text); }
+.theme-btn { white-space: nowrap; }
+.site-footer { border-top: 1px solid var(--line); margin-top: 2rem; padding: 1.25rem 0 2rem; font-size: .9rem; color: var(--muted); }
+.site-footer .container { max-width: 1100px; }
+@media (max-width: 400px) {
+  .site-nav a { padding: 0 .45rem; }
+  .site-bar { padding-left: 16px; padding-right: 16px; }
+}
+
+/* ---------- Prose pages ---------- */
+.prose { max-width: 46rem; }
+.prose h1 { font-size: 1.9rem; font-weight: 650; letter-spacing: -.01em; margin-bottom: .75rem; }
+.prose h2 { font-size: 1.3rem; font-weight: 650; margin-top: 2rem; margin-bottom: .6rem; }
+.prose .lead { font-size: 1.15rem; color: var(--muted); }
+.prose li + li { margin-top: .35rem; }
+.toc { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; padding: .75rem 1rem; margin: 1.25rem 0; }
+.toc h2 { margin-top: 0; font-size: .95rem; }
+.toc ul { margin: 0; padding-left: 1.1rem; }
+.defs dt { font-weight: 650; margin-top: .9rem; }
+.defs dd { margin-left: 0; }
+.prose pre.example { background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; padding: .75rem; font-size: .85rem; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+.prose pre.example code { color: inherit; }
+.feature-link { background: var(--surface); border: 2px solid var(--accent-text); border-radius: .75rem; padding: 1.25rem; margin: 1.25rem 0 2rem; }
+.feature-link h2 { margin-top: 0; }
+.feature-link .btn { white-space: normal; text-align: left; }
+.link-list li + li { margin-top: .5rem; }
+@media (max-width: 575.98px) {
+  /* Phones: brand and theme button share the first row, the links wrap below. */
+  .site-bar { justify-content: space-between; }
+  .theme-btn { order: 2; }
+  .site-nav { order: 3; flex-basis: 100%; }
+  .site-nav a { padding: 0 .4rem; }
+}
+
+/* ---------- Turning-state readout (lab) ----------
+   Uses the existing palette tokens only: a muted label, the state in bold text with an
+   arrow, and an accent edge. No meaning is carried by colour. */
+.turn-state { border-left: 4px solid var(--accent-text); background: var(--page-bg); border-radius: 0 .5rem .5rem 0; padding: .4rem .75rem; font-variant-numeric: tabular-nums; }
+
+/* ---------- Study mode (lab) ----------
+   Hidden views stay drawn (the sound is read from them) but show black. The turn control
+   and prompts use the existing tokens; the chart's series colours were checked with a
+   palette validator and for contrast: each is at least 3:1 on the card in its theme, and
+   every series also has its own marker shape, dash pattern and a text label. */
+.views-hidden canvas { filter: brightness(0); }
+.views-note { border-left: 4px solid var(--accent-text); padding: .25rem .75rem; background: var(--surface); border-radius: 0 .5rem .5rem 0; }
+.study-part { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; padding: .75rem; margin-bottom: .75rem; }
+.study-part fieldset legend { font-size: .95rem; font-weight: 600; }
+.trial { border: 2px solid var(--accent-text); }
+.trial-prompt { font-weight: 600; }
+.trial-result { border-left: 4px solid var(--accent-text); padding: .25rem .75rem; }
+.turn-ctl {
+  display: flex; align-items: center; min-height: 44px; padding: .5rem .75rem; border: 2px dashed var(--control-line);
+  border-radius: .5rem; background: var(--page-bg); font-variant-numeric: tabular-nums;
+}
+:root, [data-bs-theme="light"] { --s-frame: #2a78d6; --s-live: #d4561f; --s-anchor: #12855c; --s-manual: #6250d6; --s-chord: #b0368a; }
+[data-bs-theme="dark"] { --s-frame: #3987e5; --s-live: #d95926; --s-anchor: #199e70; --s-manual: #9085e9; --s-chord: #e070b8; }
+.prog-fig { margin: 0 0 .75rem; }
+.prog-chart { background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; padding: .5rem; }
+.prog-svg { width: 100%; height: auto; display: block; color: var(--text); }
+.prog-svg .grid { stroke: var(--line); stroke-width: 1; }
+.prog-svg .tick, .prog-svg .lab { fill: var(--muted); font-size: 13px; }
+.prog-svg .lab { fill: var(--text); font-weight: 600; }
+.s-frame { stroke: var(--s-frame); fill: var(--s-frame); }
+.s-live { stroke: var(--s-live); fill: var(--s-live); }
+.s-anchor { stroke: var(--s-anchor); fill: var(--s-anchor); }
+.s-manual { stroke: var(--s-manual); fill: var(--s-manual); }
+/* All at once: 5.6 / 5.8 on the card (light / dark), with its own downward-triangle marker
+   and a dotted line. */
+.s-chord { stroke: var(--s-chord); fill: var(--s-chord); }
+.series polyline { fill: none; }
+.series .pt * { stroke: var(--surface); stroke-width: 2; }
+.prog-legend { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.prog-legend svg line { fill: none; }
+
+/* ---------- Lab: compact strip, grouped settings, advanced toggle ----------
+   Uses the existing palette tokens only. The canvas cursors of split-ear streams are
+   #ff6b70 (L) and #5ac8ff (R) on black, 7.6:1 and 11.1:1, each with its letter. The motion
+   layer's stripes and "moving" label in the rebuilt picture are #ffd166 on black, 14.6:1,
+   and the foveation ticks white on black, 21:1. */
+.strip { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; padding: .75rem; display: grid; gap: .6rem; }
+.strip-row { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; }
+.strip-pair { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.strip-pair .form-select { width: auto; max-width: 100%; }
+.strip-pair label { font-weight: 600; }
+.mode-group { flex-wrap: wrap; }
+.store-note { border-left: 4px solid var(--warn-text); background: var(--surface); padding: .5rem .75rem; border-radius: 0 .5rem .5rem 0; }
+.groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+.group, .group-body, .strip-row > * { min-width: 0; }
+.group .form-select, .strip .form-select { max-width: 100%; text-overflow: ellipsis; }
+.group { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; padding: 0 .75rem; }
+.group > summary { display: flex; align-items: center; gap: .5rem; list-style: none; }
+.group > summary::-webkit-details-marker { display: none; }
+.group > summary::before { content: "▸"; font-size: .9rem; color: var(--muted); width: 1rem; flex: none; }
+.group[open] > summary::before { content: "▾"; }
+.group-h { font-size: 1rem; font-weight: 600; margin: 0; display: inline; }
+.group-body { padding: .25rem 0 .75rem; }
+.group .study-part { background: var(--page-bg); }
+.sub-details { border-top: 1px solid var(--line); }
+.lab:not(.show-adv) .adv { display: none !important; }
+@media (max-width: 400px) {
+  .strip { padding: .6rem; }
+  .strip .btn-lg { font-size: 1rem; padding: .5rem .8rem; }
+}
+
+/* ---------- First-run hint, journal and answers about you (lab) ----------
+   Uses the existing palette tokens only; no new colours. */
+.first-run { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem; }
+.first-run-text { flex: 1 1 16rem; min-width: 0; }
+/* Questions drawn from a questionnaire file: one fieldset per question. */
+.q-item { border-top: 1px solid var(--line); padding-top: .4rem; min-width: 0; }
+.q-item .form-check-inline { margin-right: 1rem; }
+.q-item legend { overflow-wrap: anywhere; }
+.q-field-row { display: flex; align-items: center; gap: .5rem; max-width: 32rem; }
+.q-field-row .q-input { flex: 1 1 auto; min-width: 0; }
+.q-unit { color: var(--muted); }
+.q-error { color: var(--warn-text); font-weight: 600; }
+.q-item[aria-invalid="true"], .q-input[aria-invalid="true"] { border-left: 4px solid var(--warn-text); padding-left: .5rem; }
+.q-drop { border: 2px dashed var(--control-line); border-radius: .5rem; padding: .5rem .75rem; color: var(--muted); }
+#qsBox.q-dropping { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.journal-list > li + li { margin-top: .75rem; }
+.journal-entry { border-left: 4px solid var(--accent-text); padding: .25rem .75rem; background: var(--surface); border-radius: 0 .5rem .5rem 0; }
+.journal-text { white-space: pre-wrap; overflow-wrap: anywhere; }

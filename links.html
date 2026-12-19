@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Links · Earball Lab</title>
+<meta name="description" content="Links to The vOICe, background reading, related systems and research, and accessibility resources.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-bar">
+    <span class="brand" aria-hidden="true">Earball Lab</span>
+    <nav class="site-nav" aria-label="Site">
+    <ul>
+      <li><a href="index.html">Lab</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="study.html">Study</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+      <li><a href="links.html" aria-current="page">Links</a></li>
+    </ul>
+    </nav>
+    <button id="themeBtn" type="button" class="btn btn-outline-secondary btn-sm theme-btn">Theme: automatic</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="container prose py-4">
+<h1>Links</h1>
+<p class="lead">Where to go next.</p>
+
+<section class="feature-link" aria-labelledby="voiceH">
+  <h2 id="voiceH">The vOICe: seeing with sound</h2>
+  <p><a class="btn btn-primary btn-lg" href="https://www.seeingwithsound.com/">Visit The vOICe at seeingwithsound.com</a></p>
+  <p>The vOICe is Peter Meijer's long-running sensory-substitution system, which turns live camera views into soundscapes so that blind people can "see with sound". Its website has the software, training material, and background on the research.</p>
+  <p class="mb-0">This lab is an independent side project with no affiliation. It only follows The vOICe's conventions for the basic mapping (left-to-right sweep, height as pitch, brightness as loudness) to test one idea about scanning while turning.</p>
+</section>
+
+<h2>Background reading</h2>
+<ul class="link-list">
+  <li><a href="https://en.wikipedia.org/wiki/Sensory_substitution">Sensory substitution</a> (Wikipedia): using one sense to carry information usually taken in by another.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Rolling_shutter">Rolling shutter</a> (Wikipedia): the camera effect that the live-column mode resembles.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API">Web Audio API</a> (MDN): the browser audio system the lab is built on.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet">AudioWorklet</a> (MDN): the low-delay audio path the lab uses when it can.</li>
+</ul>
+
+<h2 id="related">Related systems and reading</h2>
+<p>Further reading on other ways of turning pictures into sound, and on how well such sound can be heard and learned. Each link goes to the publisher's page or the paper's DOI.</p>
+<ul class="link-list">
+  <li><a href="https://doi.org/10.3233/RNN-130338">EyeMusic: Introducing a "visual" colorful experience for the blind using auditory sensory substitution</a> (Abboud and colleagues, Restorative Neurology and Neuroscience, 2014): a device that conveys shape and colour with musical notes, a different instrument timbre for each colour.</li>
+  <li><a href="https://doi.org/10.1155/2010/282341">The Vibe: A Versatile Vision-to-Audition Sensory Substitution Device</a> (Hanneton, Auvray and Durette, Applied Bionics and Biomechanics, 2010): a non-scanning approach from French research, in which receptive fields across the image each drive a sound source and all sound at the same time, in stereo.</li>
+  <li><a href="https://doi.org/10.1109/10.720206">A real-time experimental prototype for enhancement of vision rehabilitation using auditory substitution</a> (Capelle and colleagues, IEEE Transactions on Biomedical Engineering, 1998): the PSVA (Prosthesis for Substitution of Vision by Audition), a non-scanning mapping in which each pixel has its own tone, with finer resolution at the centre of the image.</li>
+  <li><a href="https://doi.org/10.1007/s12193-021-00376-w">SoundSight: a mobile sensory substitution device that sonifies colour, distance, and temperature</a> (Hamilton-Fletcher and colleagues, Journal on Multimodal User Interfaces, 2021): a phone app that maps depth, colour and thermal camera data to sounds the user can choose.</li>
+  <li><a href="https://doi.org/10.3389/fict.2015.00020">Mobile Video-to-Audio Transducer and Motion Detection for Sensory Substitution</a> (Ambard, Benezeth and Pfister, Frontiers in ICT, 2015): a wearable device that detects moving objects by comparing successive frames and encodes their position in sound.</li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3684791/">How well do you see what you hear? The acuity of visual-to-auditory sensory substitution</a> (Haigh, Brown, Meijer and Proulx, Frontiers in Psychology, 2013): a measurement of the acuity reached with The vOICe by first-time, blindfolded sighted users.</li>
+  <li><a href="https://www.nature.com/articles/s41598-021-94133-4">Training-induced plasticity enables visualizing sounds with a visual-to-auditory conversion device</a> (Pesnot Lerousseau, Arnold and Auvray, Scientific Reports, 2021): a training study with The vOICe in which visual distractors came to interfere with identifying its sounds.</li>
+</ul>
+
+<h2>Accessibility</h2>
+<ul class="link-list">
+  <li><a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2</a>: the standard these pages aim at, level AA.</li>
+  <li><a href="https://www.nvaccess.org/">NV Access</a>: makers of the free NVDA screen reader for Windows.</li>
+  <li><a href="https://support.google.com/accessibility/android/">Android accessibility help</a>, including TalkBack.</li>
+  <li><a href="https://www.apple.com/accessibility/">Apple accessibility</a>, including VoiceOver.</li>
+</ul>
+
+<h2>This site</h2>
+<ul class="link-list">
+  <li><a href="index.html">The lab</a></li>
+  <li><a href="about.html">About this project</a></li>
+  <li><a href="how-it-works.html">How it works</a></li>
+  <li><a href="accessibility.html">Accessibility and keyboard shortcuts</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="mb-1">An independent side project. It follows the conventions of <a href="https://www.seeingwithsound.com/">The vOICe</a>, Peter Meijer's seeing-with-sound system, and is not affiliated with it. Code under the <a href="https://opensource.org/license/mit">MIT License</a>; text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="mb-0"><a href="about.html">About</a> · <a href="study.html">Study</a> · <a href="accessibility.html">Accessibility</a> · <a href="links.html">Links</a></p>
+  </div>
+</footer>
+</body>
+</html>

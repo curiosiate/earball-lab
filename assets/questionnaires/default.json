@@ -1,0 +1,87 @@
+{
+  "format": "earball-questionnaire",
+  "schemaVersion": 1,
+  "id": "earball-default",
+  "title": "Earball Lab questions",
+  "version": "1",
+  "language": "en",
+  "sections": [
+    {
+      "target": "profile",
+      "title": "About you",
+      "help": "Self-reported. Answer only what you want to.",
+      "questions": [
+        { "id": "music", "short": "musical training", "label": "Musical training", "type": "single",
+          "options": [ { "value": "none", "label": "None" }, { "value": "some", "label": "Some" }, { "value": "alot", "label": "A lot" } ] },
+        { "id": "absolute_pitch", "short": "absolute pitch", "label": "Absolute pitch: naming a note without a reference note", "type": "yesno" },
+        { "id": "synesthesia", "short": "synesthesia", "label": "Synesthesia: does a sound bring something else with it?", "help": "Choose any.", "type": "multiple",
+          "options": [ { "value": "none", "label": "None" }, { "value": "colour", "label": "Sound to colour" }, { "value": "space", "label": "Sound to space or shape" },
+                       { "value": "other", "label": "Another kind" }, { "value": "unsure", "label": "Unsure" } ] },
+        { "id": "neurotype", "short": "neurotype", "label": "Neurotype, as you describe yourself", "help": "Choose any.", "type": "multiple",
+          "options": [ { "value": "autistic", "label": "Autistic" }, { "value": "adhd", "label": "ADHD" }, { "value": "dyslexic", "label": "Dyslexic" },
+                       { "value": "other", "label": "Another neurotype" }, { "value": "none", "label": "None of these" } ] },
+        { "id": "hearing", "short": "hearing", "label": "Hearing", "help": "Choose any.", "type": "multiple",
+          "options": [ { "value": "typical", "label": "Typical hearing" }, { "value": "loss1", "label": "Hearing loss in one ear" }, { "value": "loss2", "label": "Hearing loss in both ears" },
+                       { "value": "tinnitus", "label": "Tinnitus" }, { "value": "hyper", "label": "Hyperacusis or sound sensitivity" }, { "value": "aids", "label": "Uses hearing aids" } ] },
+        { "id": "vision", "short": "vision", "label": "Vision", "type": "single",
+          "options": [ { "value": "blind_birth", "label": "Blind from birth" }, { "value": "blind_later", "label": "Blind later in life" }, { "value": "low", "label": "Low vision" }, { "value": "sighted", "label": "Sighted" } ] }
+      ]
+    },
+    {
+      "target": "profile",
+      "title": "Your usual equipment",
+      "help": "What you usually listen with. Each journal note can say what you used that time.",
+      "questions": [
+        { "id": "device", "short": "device", "label": "Device you usually use the lab on", "type": "single",
+          "options": [ { "value": "phone", "label": "Phone" }, { "value": "tablet", "label": "Tablet" }, { "value": "laptop", "label": "Laptop" },
+                       { "value": "desktop", "label": "Desktop computer" }, { "value": "other", "label": "Other" } ] },
+        { "id": "audio_output", "short": "audio output", "label": "What you usually listen through", "type": "single",
+          "options": [ { "value": "wired_headphones", "label": "Wired headphones" }, { "value": "bt_headphones", "label": "Bluetooth headphones" },
+                       { "value": "wired_earbuds", "label": "Wired earbuds" }, { "value": "bt_earbuds", "label": "Bluetooth earbuds" },
+                       { "value": "bone_conduction", "label": "Bone-conduction headphones" }, { "value": "speakers", "label": "Speakers" } ] },
+        { "id": "audio_model", "short": "headphone model", "label": "Make and model of what you listen through (optional)", "help": "For example the name printed on the box. Leave it empty if you prefer.", "type": "text", "maxLength": 120 },
+        { "id": "bt_latency", "short": "Bluetooth delay noticed", "label": "Have you noticed a delay between what happens and what you hear over Bluetooth?", "help": "Bluetooth can add 150 milliseconds or more, which the lag figure only partly sees.", "type": "yesno",
+          "showIf": { "question": "audio_output", "equals": [ "bt_headphones", "bt_earbuds" ] } }
+      ]
+    },
+    {
+      "target": "profile",
+      "title": "Mental imagery",
+      "help": "People imagine in very different ways, and there is no better or worse answer.",
+      "questions": [
+        { "id": "imagery_mode", "short": "mental imagery", "label": "When you imagine a place or an object, how does it mostly come to you?", "type": "single",
+          "options": [ { "value": "visual", "label": "Mostly visual, like a picture" }, { "value": "spatial", "label": "Mostly spatial, as positions and layout" },
+                       { "value": "auditory", "label": "Mostly auditory, as sounds" }, { "value": "mixed", "label": "A mix of these" },
+                       { "value": "aphantasia", "label": "Little or no imagery (aphantasia)" }, { "value": "unsure", "label": "Unsure" } ] },
+        { "id": "imagery_vividness", "short": "imagery vividness", "label": "How vivid is your mental imagery, in general?", "help": "Any point on the scale is an ordinary way to be.", "type": "scale",
+          "min": 1, "max": 5, "step": 1, "minLabel": "no imagery or very faint", "maxLabel": "very vivid" }
+      ]
+    },
+    {
+      "target": "journal",
+      "title": "How it felt",
+      "questions": [
+        { "id": "overwhelm", "short": "overwhelm", "label": "How overwhelming was it?", "type": "scale", "min": 1, "max": 5, "step": 1, "minLabel": "not at all", "maxLabel": "very" },
+        { "id": "effort", "short": "effort", "label": "How much effort did it take?", "type": "scale", "min": 1, "max": 5, "step": 1, "minLabel": "very little", "maxLabel": "a great deal" },
+        { "id": "out_there", "short": "out there", "label": "How \"out there\" did things sound: inside your head or headphones, or out in the room?", "type": "scale", "min": 1, "max": 5, "step": 1, "minLabel": "inside my head", "maxLabel": "out in the room" },
+        { "id": "confidence", "short": "confidence", "label": "How confident were you about what you heard?", "type": "scale", "min": 1, "max": 5, "step": 1, "minLabel": "not at all", "maxLabel": "very" }
+      ]
+    },
+    {
+      "target": "journal",
+      "title": "This time",
+      "help": "Filled in from your usual equipment under About you, when you have answered there. Change it if this time was different.",
+      "questions": [
+        { "id": "environment", "short": "listening environment", "label": "Where were you listening?", "type": "single",
+          "options": [ { "value": "quiet", "label": "Somewhere quiet" }, { "value": "some_noise", "label": "Some noise around" }, { "value": "noisy", "label": "Somewhere noisy" } ] },
+        { "id": "session_device", "short": "device this time", "label": "Device used this time", "type": "single", "defaultFrom": "device",
+          "options": [ { "value": "phone", "label": "Phone" }, { "value": "tablet", "label": "Tablet" }, { "value": "laptop", "label": "Laptop" },
+                       { "value": "desktop", "label": "Desktop computer" }, { "value": "other", "label": "Other" } ] },
+        { "id": "session_output", "short": "audio output this time", "label": "Listened through this time", "type": "single", "defaultFrom": "audio_output",
+          "options": [ { "value": "wired_headphones", "label": "Wired headphones" }, { "value": "bt_headphones", "label": "Bluetooth headphones" },
+                       { "value": "wired_earbuds", "label": "Wired earbuds" }, { "value": "bt_earbuds", "label": "Bluetooth earbuds" },
+                       { "value": "bone_conduction", "label": "Bone-conduction headphones" }, { "value": "speakers", "label": "Speakers" } ] }
+      ]
+    }
+  ]
+}
