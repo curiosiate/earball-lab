@@ -1,5 +1,7 @@
 # Human written preamble
-this is generated purely from vibes. I don't know psychophysics. I am not an expert. 
+this is generated purely from vibes, slight tweaks from human mostly AI slop. 
+
+I don't know psychophysics. I am not an expert. 
 this is to play around and experiment. 
 
 things may not work, may be inconsistent and more - which for a mobility aid is not good so don't trust it. 
