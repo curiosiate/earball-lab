@@ -118,10 +118,13 @@ system, and has no affiliation with it. It is a test bench, not a mobility aid.
 | `how-it-works.html` | The image-to-sound mapping, the five modes, split-ear streams and the alternating pattern, all at once, the foveated centre, the motion layer, edge emphasis, the timing scale, field behaviour, turn sensing and restarts, recordings and replays, what each figure means, the pitch-separation limit, raw rates against effective throughput |
 | `study.html` | The study mode: the question, the two possibilities and their predictions, the six tasks, listening checks, fair comparisons, trial order, practice and breaks, counterbalancing and yoked replays, the threshold staircase, reading the progress view, change detection, the d′ formula and the criterion c, effective throughput, deciding the comparison first, a psychophysics audit, the timing columns, gentle sound and the fallback, the journal, individual differences and dated answers, writing your own questions, and the newer factors (motion layer, foveated centre, edges, all at once) |
 | `assets/questionnaires/default.json` | The default questionnaire: the questions about you and the journal questions |
-| `accessibility.html` | Using the lab with VoiceOver, TalkBack and NVDA; keyboard shortcuts; gentle sound, the single-stream fallback, the journal and the questions about you; profiles and switching them by keyboard; setting up the gyro; the https note for camera and gyro |
+| `accessibility.html` | Using the lab with VoiceOver, TalkBack and NVDA; keyboard shortcuts; opening the lab from a web server; gentle sound, the single-stream fallback, the journal and the questions about you; profiles and switching them by keyboard; setting up the gyro; the https note for camera and gyro |
 | `links.html` | The vOICe, background reading, related systems and reading, and accessibility resources |
 | `assets/site.css` | Shared styles, on top of Bootstrap 5.3.3 from cdnjs |
-| `assets/site.js` | Shared script: colour theme (with `window.SiteTheme` for the lab) and navigation |
+| `assets/site.js` | Shared script: colour theme (with `window.SiteTheme` for the lab), navigation, and the lab's message when its modules cannot start |
+| `assets/js/` | The lab's script, as JavaScript modules; `main.js` is the entry point (see [Developing](#developing)) |
+| `tests/` | Unit tests and the browser smoke test (see [Developing](#developing)) |
+| `package.json` | Marks the scripts as modules for Node's test runner; there is nothing to install |
 
 There is no build step and no dependencies to install. Downloaded files are named
 `earball-lab-…` (for example `earball-lab-profile-<name>.json` and
@@ -130,17 +133,21 @@ There is no build step and no dependencies to install. Downloaded files are name
 
 ## Running it
 
-Open `index.html` straight from disk and the virtual room and video files work.
-
-The camera and the phone gyro only work on a secure page: served over **https**, or
-from **localhost**. To try them, serve the folder with any static server, for example:
+The lab's script is a set of JavaScript modules, and browsers do not load modules from a
+page opened straight from disk (an address starting `file://`). Serve the folder with any
+static web server, for example:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000/` on the same computer. To use the camera and gyro on
-a phone, put the folder on any static https host and open it there.
+Then open `http://localhost:8000/` on the same computer, or use the hosted site. Opened
+from disk, the lab page says in words that it could not start and how to open it.
+
+The camera and the phone gyro only work on a secure page: served over **https**, or
+from **localhost**. To use them on a phone, put the folder on any static https host and
+open it there. Every address in the site is relative, so it works from a subpath too, as a
+GitHub Pages project site serves it (`https://<user>.github.io/earball-lab/`).
 
 ## Profiles and storage
 
@@ -323,6 +330,75 @@ never with Ctrl, Alt or Command.
 | Up / Down, Page Up / Page Down, Home | Turn 15° or 45°, or face the pole, when the view has focus |
 | `?` | Show the shortcuts list |
 | `Esc` | Hide the first-run intro, when focus is in it |
+
+## Developing
+
+There is no build step: edit the files and reload the page from a local server.
+
+### The modules
+
+`index.html` holds the lab's markup and loads one script, `assets/js/main.js`, as a module.
+Each module starts with a comment saying what it owns.
+
+| Module | What it owns |
+| --- | --- |
+| `main.js` | The entry point: wires the controls, applies the active profile, loads the default questions and starts the loop |
+| `loop.js` | The main loop: each frame from source to grid to audio, and the drawing |
+| `synth.js` | `ScanSynth`, which turns grids into samples in every mode; no page access, shared by both engines |
+| `worklet.js` | The AudioWorklet processor; imports `synth.js` and is loaded with `audioWorklet.addModule` |
+| `engine.js` | The audio engine, the ScriptProcessor fallback, the volume in use and the sound check |
+| `scene.js`, `source.js` | The virtual room and the ball; the room, camera or video as the source |
+| `motion.js` | Heading, gyro, the turning state with hysteresis, and driven heading for replays |
+| `imager.js` | The brightness grid, edge emphasis and the motion layer's residual |
+| `scanner.js` | The scan parameters: modes, field and narrowing, split, foveation, restarts |
+| `heard.js`, `stats.js` | The heard picture and the overlays; the measurements and the stats grid |
+| `blind.js`, `recordings.js` | Blind A/B trials and their history; turn recordings |
+| `profiles.js` | Storage with the cookie and memory fallbacks, profiles, profile files, settings |
+| `questionnaire.js`, `questionnaire-ui.js`, `answers.js`, `journal.js` | Questionnaire files and their validation; the forms; dated answers about you; the journal |
+| `presets.js` | Presets and the settings reset |
+| `study/` | `tasks.js` (blocks and trials), `design.js` (seeded order, balanced draws, Latin squares), `staircase.js`, `plan.js` (counterbalancing), `log.js`, `progress.js`, `statistics.js`, `throughput.js`, `yokes.js`, `checks.js` (listening checks), `names.js` |
+| `ui/` | `announce.js`, `describe.js` (Describe now), `shortcuts.js` (keys), `actions.js` (what the keys and strip do), `settings.js` (slider values, advanced settings, theme and sections), `profiles.js`, `view.js`, `firstrun.js` |
+
+Every address is relative: the modules import each other by relative paths, and the
+worklet and the default questionnaire are found from the module's own address
+(`new URL('./worklet.js', import.meta.url)`), so the site works from any folder.
+
+The script sets no globals of its own. It reads `window.SiteTheme` from `assets/site.js`
+to apply a profile's theme, and marks the page with `data-lab-ready` once it has started,
+which `assets/site.js` checks before showing its "could not start" message. With
+`?selftest` in the address it also sets `window.scanLabTest`, the parts an automated check
+reads; the browser tests use it.
+
+### Tests
+
+The unit tests need only Node 18 or newer, with nothing to install and no network. From
+the repository folder:
+
+```sh
+node --test
+```
+
+They cover the throughput maths, d′ and the criterion, the Miller–Madow correction,
+circular error bits, the staircase on a simulated observer and the psychometric fit,
+questionnaire validation (including files meant to break or abuse the page), profile
+export and import (and the cookie fallback), the CSV formats, the seeded trial order and
+its balance, and the foveation warp. They load the real modules with a small stand-in for
+the page, built from the controls in `index.html` (`tests/helpers/fake-dom.js`).
+
+The browser smoke test is optional:
+
+```sh
+node tests/browser/smoke.js
+```
+
+It uses a locally installed Chrome or Chromium in headless mode, found on `PATH` or
+through the `CHROME_PATH` environment variable, and skips itself when there is none. It
+serves the folder from a local server, at the root and under `/earball-lab/`, and checks
+that every page returns 200 and loads with no console error, that the sound starts in both
+the AudioWorklet and the ScriptProcessor engine, that the ball circles past 360°, and that
+the lab opened from `file://` says why it cannot start. Requests that would leave the
+local server, such as Bootstrap's stylesheet, are answered with an empty file, so it needs
+no network either.
 
 ## License
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Accessibility · Earball Lab</title>
-<meta name="description" content="Using Earball Lab with VoiceOver, TalkBack, NVDA or the keyboard, and why camera and gyro need a secure page.">
+<meta name="description" content="Using Earball Lab with VoiceOver, TalkBack, NVDA or the keyboard, how to open it, and why camera and gyro need a secure page.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="icon" href="data:,">
@@ -174,8 +174,12 @@
   <li>The Turning and gyro section also shows the gyro's raw reading, the bias taken off and the rate in use, in text.</li>
 </ol>
 
+<h2 id="opening">Opening the lab</h2>
+<p>Open the lab from the hosted site, or serve the folder from your own computer with any static web server. With Python installed, open a terminal in the folder, run <code>python3 -m http.server 8000</code>, and open <code>http://localhost:8000/</code> in the browser.</p>
+<p>The lab cannot be opened straight from a file on disk, with an address that starts <code>file://</code>: its script is made of several files, and browsers do not load such scripts from disk. If you open it that way, a message at the top of the lab page says so in words, with these instructions; the other pages read as usual.</p>
+
 <h2 id="secure">Camera and gyro need a secure page</h2>
-<p>Browsers only allow the camera and motion sensors on a secure page: one served over <strong>https</strong>, or from <strong>localhost</strong> on your own computer. Opened straight from a file, or inside some embedded viewers, the camera and gyro are usually blocked, and the lab says so. The virtual room and video files work everywhere. To use the camera on a phone, open the lab from any static https host.</p>
+<p>Browsers only allow the camera and motion sensors on a secure page: one served over <strong>https</strong>, or from <strong>localhost</strong> on your own computer. Inside some embedded viewers the camera and gyro are usually blocked, and the lab says so. The virtual room and video files work wherever the lab runs. To use the camera on a phone, open the lab from any static https host.</p>
 
 <h2>Known limits</h2>
 <ul>
