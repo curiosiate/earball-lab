@@ -14,6 +14,8 @@ however. it may work well enough for proof of concepts.
 # try it out
 https://curiosiate.github.io/earball-lab
 
+Source: https://github.com/curiosiate/earball-lab
+
 
 # Earball Lab
 
