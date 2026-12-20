@@ -175,12 +175,28 @@
   <li>The Turning and gyro section also shows the gyro's raw reading, the bias taken off and the rate in use, in text.</li>
 </ol>
 
+<h2 id="screen-share">Sharing a screen or window with the keyboard and a screen reader</h2>
+<p>The <strong>Screen or window</strong> source turns another program's picture, such as a game, into sound. It needs a desktop browser: phone and tablet browsers do not let a page capture the screen, so there the choice and its button are hidden and a sentence in their place says why. On a phone, record the screen with the phone's own recorder and load the recording as a video file instead.</p>
+<ol>
+  <li>Open the <strong>Source</strong> section and choose <strong>Screen or window</strong> in the source group (the arrow keys move within the group). Nothing is shared yet; the lab says to press the button.</li>
+  <li>Tab to <strong>Choose a screen or window</strong> and press Enter or Space. Browsers only allow sharing from a button press, so the shortcut keys cannot start it.</li>
+  <li>The browser opens its own sharing dialog. It is part of the browser, not of the page, so it reads like the browser's other dialogs and its layout differs between browsers: usually a choice of a tab, a window or the entire screen, a list of what can be shared, and a Share or Allow button. Move through it with Tab and the arrow keys. Escape or Cancel closes it, and the lab then says that sharing did not start. On a Mac, the system may first ask you to allow the browser to record the screen; the lab says where that setting is if it is refused.</li>
+  <li>Share another window, not the tab the lab is in, or the lab will be listening to its own picture.</li>
+  <li>Once sharing starts, the lab announces what is being shared. Describe now (<kbd>D</kbd>) says the source, the crop and where self-motion comes from, with the picture estimate's latest figures when it is in use.</li>
+</ol>
+<ul>
+  <li><strong>Stopping.</strong> While a share is running, the browser shows its own sharing indicator with its own stop control, outside the page; where it sits depends on the browser and the system. Stopping there, or closing the shared window, returns the lab to the virtual room and announces "Screen sharing ended. Back to the virtual room." Choosing another source in the lab also stops the share.</li>
+  <li><strong>Sound.</strong> Only the picture is shared, never the sound. The shared program's own sound keeps playing alongside the lab's sweep and your screen reader's speech, so turn the program down, or mute it, in the program itself or in the system's volume mixer.</li>
+  <li><strong>The crop and self-motion settings</strong> sit in the same section: four labelled number boxes for the crop in percent, two preset buttons, Whole frame and Centre 50%, that say the new crop when pressed, a menu for where self-motion comes from, and two sliders that say their values in words. <a href="how-it-works.html#self-motion">How it works</a> explains them.</li>
+  <li>No new shortcut keys come with screen sharing; the <a href="#keys">keyboard shortcuts</a> work the same with every source.</li>
+</ul>
+
 <h2 id="opening">Opening the lab</h2>
 <p>Open the lab from the hosted site, or serve the folder from your own computer with any static web server. With Python installed, open a terminal in the folder, run <code>python3 -m http.server 8000</code>, and open <code>http://localhost:8000/</code> in the browser.</p>
 <p>The lab cannot be opened straight from a file on disk, with an address that starts <code>file://</code>: its script is made of several files, and browsers do not load such scripts from disk. If you open it that way, a message at the top of the lab page says so in words, with these instructions; the other pages read as usual.</p>
 
-<h2 id="secure">Camera and gyro need a secure page</h2>
-<p>Browsers only allow the camera and motion sensors on a secure page: one served over <strong>https</strong>, or from <strong>localhost</strong> on your own computer. Inside some embedded viewers the camera and gyro are usually blocked, and the lab says so. The virtual room and video files work wherever the lab runs. To use the camera on a phone, open the lab from any static https host.</p>
+<h2 id="secure">Camera, gyro and screen sharing need a secure page</h2>
+<p>Browsers only allow the camera, motion sensors and screen sharing on a secure page: one served over <strong>https</strong>, or from <strong>localhost</strong> on your own computer. Inside some embedded viewers the camera and gyro are usually blocked, and the lab says so. The virtual room and video files work wherever the lab runs. To use the camera on a phone, open the lab from any static https host.</p>
 
 <h2>Known limits</h2>
 <ul>

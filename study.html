@@ -47,6 +47,7 @@
     <li><a href="#counterbalance">Counterbalancing and yoked replays</a></li>
     <li><a href="#threshold">The threshold task: an adaptive staircase</a></li>
     <li><a href="#factors">Further factors: motion layer, foveated centre, edges, all at once</a></li>
+    <li><a href="#games">Games: self-motion from the hands</a></li>
     <li><a href="#run">How a block runs</a></li>
     <li><a href="#progress">Reading the progress view</a></li>
     <li><a href="#change">Change detection and d′</a></li>
@@ -161,6 +162,17 @@
   <dd>Counts scan times instead of sweeps in the imagery and change-detection tasks, as the manual mode does. It has its own line in the progress chart, with a downward-triangle marker and a dotted line.</dd>
 </dl>
 <p>Each log row records what was in force on that trial: <code>motion_layer</code>, <code>edges</code> (true or false), <code>fovea</code> (uniform, mild or strong), the block's choice for each (<code>motion_layer_choice</code>, <code>fovea_choice</code>, <code>edges_choice</code>: off, on or random), and <code>split_pattern</code> when split was on (including <code>alternate</code>, the alternating pattern). Rows from before these columns existed count as off. In the progress view, "Other factor" shows only the trials with one factor on or off; vary one factor at a time between the conditions you compare.</p>
+
+<h2 id="games">Games: self-motion from the hands</h2>
+<p>With the <strong>Screen or window</strong> source and self-motion <strong>estimated from the picture</strong> (see <a href="how-it-works.html#self-motion">How it works</a>), a game can be the picture. In a game your own movement comes from your hands, through the mouse, keys or controller, rather than from turning your body. That is another way to look at sensorimotor coupling, the link between what you do and how the sound changes, and it needs no gyro.</p>
+<p>A matched comparison, if you want to try one:</p>
+<ul>
+  <li><strong>Active:</strong> play, with the game shared as the source.</li>
+  <li><strong>Passive:</strong> record your screen while you play, with your system's own screen recorder, and later load that recording as a <strong>video file</strong>. You then hear the same kind of pictures, moving the same way, but the movement no longer comes from your hands.</li>
+  <li>Keep the rest the same in both: the scan settings, the crop, the self-motion choice, the screen width in degrees and the HUD mask. Alternate which comes first across sessions, as in a <a href="#fair">fair comparison</a>.</li>
+</ul>
+<p>The six tasks are built on the virtual room, so a game gives them nothing to score. What the lab keeps from such a session is blind trials and journal notes. Blind-trial rows and study rows carry <code>source</code>, <code>motion_estimate</code> (room, gyro, picture or none) and <code>crop_pct</code> (the crop as left, top, width and height in percent, empty when it is off), and each journal note records the source, self-motion choice and crop in its settings, so the two conditions can be told apart later.</p>
+<p>Keep the limits in mind. A recording is not quite the same picture: it may be compressed or run at another frame rate, and you have already seen it once. The picture estimate has its own limits, listed on the How it works page. A difference between playing and watching, for one person, is a reason to look closer, not a finding.</p>
 
 <h2 id="run">How a block runs</h2>
 <ol>

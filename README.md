@@ -22,7 +22,8 @@ Source: https://github.com/curiosiate/earball-lab
 Earball Lab: an accessible image-to-sound test bench. A small static website for
 testing one idea about turning pictures into sound.
 
-The lab turns a virtual 360° room, a video file or a phone camera into sound, in the
+The lab turns a virtual 360° room, a video file, a phone camera or a shared screen or
+window (desktop browsers only) into sound, in the
 style of The vOICe: a left-to-right sweep, with pitch for height, loudness for
 brightness and stereo for column position. It compares two ways of reading the
 picture:
@@ -62,8 +63,8 @@ for sample what it was before they existed:
   brighter timbre or a noise texture, with a level and a threshold; "motion only" turns the
   main sound off. In the virtual room the comparison uses the 360° panorama and is exact;
   with the camera or a video it is a column shift that leaves the edges that slid in silent,
-  an estimate that does not compensate tilt, walking, lens distortion or camera noise.
-  It can announce "moving thing on the left" or "on the right", and stripes what moved in the
+  an estimate that does not compensate tilt, walking, lens distortion or camera noise;
+  with self-motion estimated from the picture, it undoes the picture's measured slide. It can announce "moving thing on the left" or "on the right", and stripes what moved in the
   rebuilt picture.
 - **Foveated centre** (mild or strong): the sweep takes smaller steps near the centre and
   bigger ones at the edges, in the same sweep time; a single sweep is densest at the view
@@ -74,6 +75,25 @@ for sample what it was before they existed:
 Turning is sensed with a tunable gyro (dead zone, smoothing, gain, drift zeroing) and
 a turning state with hysteresis, which can restart the sweep the moment a turn starts
 or reverses, from the left edge or the edge you turn toward.
+
+**Screen or window** source and self-motion from the picture:
+
+- **Screen or window**: a screen, a program's window or a browser tab, such as a game,
+  shared through the browser's own dialog (`getDisplayMedia`, picture only, never sound).
+  **Desktop browsers only**: phone and tablet browsers do not allow it, so the choice is
+  hidden there and the reason is given. When sharing stops, from the browser's own
+  controls or by closing the window, the lab falls back to the virtual room.
+- **Crop region**, for the camera, a video or a screen: a rectangle in percent of the
+  frame, stretched to fill the view, with "Whole frame" and "Centre 50%" presets.
+- **Self-motion for camera, video and screen**: the gyro and turn controls (the default),
+  an estimate from the picture, or none. The picture estimate is a 1-D cross-correlation
+  of differenced strip profiles between frames, with parabolic sub-column refinement and
+  an optional vertical pass; it moves the heading and feeds the motion layer, the turning
+  state, restarts and the world-anchored mode. "Screen width in degrees" turns its slide
+  into a turn, and a HUD mask leaves out fixed bands at the top and bottom. It cannot tell
+  a camera pan from the whole scene moving, and parallax, HUD overlays, scene cuts and
+  low texture limit it; `how-it-works.html#self-motion` explains how it works and where it
+  fails.
 
 It shows lag, coverage, refresh and resolution figures, speaks them on request, and
 runs blind A/B trials whose results can be exported as CSV.
@@ -135,10 +155,10 @@ See [Credits and prior work](#credits-and-prior-work) for where each part comes 
 | --- | --- |
 | `index.html` | The lab itself: a compact strip of main controls, then collapsible sections (Source, Scan, Split-ear streams, Turning and gyro, Sound and image, Study, Experience journal, About you, Data and profiles), with rarely used controls behind "Show advanced settings" |
 | `about.html` | What the project tests and why, in plain language |
-| `how-it-works.html` | The image-to-sound mapping, the five modes, split-ear streams and the alternating pattern, all at once, the foveated centre, the motion layer, edge emphasis, the timing scale, field behaviour, turn sensing and restarts, recordings and replays, what each figure means, the pitch-separation limit, raw rates against effective throughput |
-| `study.html` | The study mode: the question, the two possibilities and their predictions, the six tasks, listening checks, fair comparisons, trial order, practice and breaks, counterbalancing and yoked replays, the threshold staircase, reading the progress view, change detection, the d′ formula and the criterion c, effective throughput, deciding the comparison first, a psychophysics audit, the timing columns, gentle sound and the fallback, the journal, individual differences and dated answers, writing your own questions, and the further factors (motion layer, foveated centre, edges, all at once) |
+| `how-it-works.html` | The image-to-sound mapping, the five modes, split-ear streams and the alternating pattern, all at once, the foveated centre, the motion layer, screen sharing, the crop and self-motion from the picture, edge emphasis, the timing scale, field behaviour, turn sensing and restarts, recordings and replays, what each figure means, the pitch-separation limit, raw rates against effective throughput |
+| `study.html` | The study mode: the question, the two possibilities and their predictions, the six tasks, listening checks, fair comparisons, trial order, practice and breaks, counterbalancing and yoked replays, the threshold staircase, reading the progress view, change detection, the d′ formula and the criterion c, effective throughput, deciding the comparison first, a psychophysics audit, the timing columns, gentle sound and the fallback, the journal, individual differences and dated answers, writing your own questions, and the further factors (motion layer, foveated centre, edges, all at once), and games as a source of self-motion from the hands |
 | `assets/questionnaires/default.json` | The default questionnaire: the questions about you and the journal questions |
-| `accessibility.html` | Using the lab with VoiceOver, TalkBack and NVDA; keyboard shortcuts; opening the lab from a web server; gentle sound, the single-stream fallback, the journal and the questions about you; profiles and switching them by keyboard; setting up the gyro; the https note for camera and gyro |
+| `accessibility.html` | Using the lab with VoiceOver, TalkBack and NVDA; keyboard shortcuts; sharing a screen or window with the keyboard and a screen reader; opening the lab from a web server; gentle sound, the single-stream fallback, the journal and the questions about you; profiles and switching them by keyboard; setting up the gyro; the https note for camera, gyro and screen sharing |
 | `links.html` | The vOICe, background reading, related systems and reading, and accessibility resources |
 | `credits.html` | Credits and prior work: every source the lab draws on (The vOICe, other sensory-substitution systems, methods), with what it takes from each |
 | `assets/site.css` | Shared styles, on top of Bootstrap 5.3.3 from cdnjs |
@@ -165,8 +185,8 @@ python3 -m http.server 8000
 Then open `http://localhost:8000/` on the same computer, or use the hosted site. Opened
 from disk, the lab page says in words that it could not start and how to open it.
 
-The camera and the phone gyro only work on a secure page: served over **https**, or
-from **localhost**. To use them on a phone, put the folder on any static https host and
+The camera, the phone gyro and screen sharing only work on a secure page: served over
+**https**, or from **localhost**. Screen sharing works in desktop browsers only. To use them on a phone, put the folder on any static https host and
 open it there. Every address in the site is relative, so it works from a subpath too, as a
 GitHub Pages project site serves it (`https://<user>.github.io/earball-lab/`).
 
@@ -278,12 +298,15 @@ for reanalysis: `practice`, `seed`, `trial_index`, `start_heading_deg`, `target_
 `pitch_limit_rows`, `onset_audio_s`, `onset_method`, `out_latency_ms`, `base_latency_ms`,
 `sample_rate`, `rt_onset_ms`, `listen_ms`, `trial_ms`, `volume_pct`, `hp_check`,
 `hp_check_correct`, `hp_check_time`, `stereo_check`, `stereo_check_time`,
-`comfort_volume_pct`, `session_min`, `yoked_from`, `plan_id` and `plan_step` (explained on
+`comfort_volume_pct`, `session_min`, `yoked_from`, `plan_id`, `plan_step`, `motion_estimate`
+(the self-motion source: room, gyro, picture or none) and `crop_pct` (the crop as left;top;width;height
+in percent, empty when off or in the room) (explained on
 `study.html`). "Download throughput (CSV)" saves one row per task, mode, motion and session
 (and `all` sessions): the status and the reason in words when withheld, bits per trial with
 its 95% interval, the uncorrected estimate, the maximum, bits per listening and per total
 second, the mean times, the raw rates, and d′, c or the circular SD where they apply. The blind-trial
-CSV adds `all_at_once_in_pool`, `motion_layer`, `fovea`, `edges` and `split_pattern`. A
+CSV adds `all_at_once_in_pool`, `motion_layer`, `fovea`, `edges`, `split_pattern`,
+`motion_estimate` and `crop_pct`. A
 download adds one column per question about you, `q_<id>`: the questions in use, then any
 other question with an answer on record (so a question no longer asked keeps its column).
 Each holds the answer as it was on that trial's date: a code, codes joined by `;`, a
@@ -368,9 +391,10 @@ Each module starts with a comment saying what it owns.
 | `synth.js` | `ScanSynth`, which turns grids into samples in every mode; no page access, shared by both engines |
 | `worklet.js` | The AudioWorklet processor; imports `synth.js` and is loaded with `audioWorklet.addModule` |
 | `engine.js` | The audio engine, the ScriptProcessor fallback, the volume in use and the sound check |
-| `scene.js`, `source.js` | The virtual room and the ball; the room, camera or video as the source |
-| `motion.js` | Heading, gyro, the turning state with hysteresis, and driven heading for replays |
-| `imager.js` | The brightness grid, edge emphasis and the motion layer's residual |
+| `scene.js`, `source.js` | The virtual room and the ball; the room, camera, video or shared screen as the source, and the crop |
+| `motion.js` | Heading, gyro, the picture estimate's share of the turn, the self-motion source in force, the turning state with hysteresis, and driven heading for replays |
+| `imager.js` | The brightness grid, edge emphasis, the motion layer's residual, and `PictureShift`, which runs the picture estimate on each new frame |
+| `shift.js` | The picture-shift estimator itself: pure arithmetic on brightness grids, with no page access |
 | `scanner.js` | The scan parameters: modes, field and narrowing, split, foveation, restarts |
 | `heard.js`, `stats.js` | The heard picture and the overlays; the measurements and the stats grid |
 | `blind.js`, `recordings.js` | Blind A/B trials and their history; turn recordings |
@@ -403,7 +427,8 @@ They cover the throughput maths, d′ and the criterion, the Miller–Madow corr
 circular error bits, the staircase on a simulated observer and the psychometric fit,
 questionnaire validation (including files meant to break or abuse the page), profile
 export and import (and the cookie fallback), the CSV formats, the seeded trial order and
-its balance, and the foveation warp. They load the real modules with a small stand-in for
+its balance, the foveation warp, and the picture-shift estimator (known shifts recovered,
+noise, a HUD overlay and a featureless picture). They load the real modules with a small stand-in for
 the page, built from the controls in `index.html` (`tests/helpers/fake-dom.js`).
 
 The browser smoke test is optional:
@@ -420,6 +445,20 @@ the AudioWorklet and the ScriptProcessor engine, that the ball circles past 360�
 the lab opened from `file://` says why it cannot start. Requests that would leave the
 local server, such as Bootstrap's stylesheet, are answered with an empty file, so it needs
 no network either.
+
+The screen-capture test is optional in the same way:
+
+```sh
+node tests/browser/capture.js
+```
+
+It replaces the browser's screen picker with a canvas stream of a known picture: a texture
+scrolling left at a fixed speed, a still blue band at the top and bottom, and a dot that
+moves on its own. It checks that the Screen or window source starts from its button and
+asks for the picture only, that the "Centre 50%" crop applies (the bands leave the view),
+that with self-motion estimated from the picture the turn rate matches the scroll within
+10%, that the motion layer keeps the dot's residual while cancelling the scroll, and that
+stopping the shared track falls back to the virtual room. It skips itself without Chrome.
 
 ## Credits and prior work
 
