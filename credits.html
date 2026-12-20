@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credits · Earball Lab</title>
+<meta name="description" content="The prior work Earball Lab draws on: The vOICe, other sensory-substitution systems, and the methods its study mode uses, with what the lab takes from each.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="data:,">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-bar">
+    <span class="brand" aria-hidden="true">Earball Lab</span>
+    <nav class="site-nav" aria-label="Site">
+    <ul>
+      <li><a href="index.html">Lab</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="study.html">Study</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+      <li><a href="links.html">Links</a></li>
+      <li><a href="credits.html" aria-current="page">Credits</a></li>
+    </ul>
+    </nav>
+    <button id="themeBtn" type="button" class="btn btn-outline-secondary btn-sm theme-btn">Theme: automatic</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="container prose py-4">
+<h1>Credits and prior work</h1>
+<p class="lead">The lab is built from other people's ideas and methods. This page lists them, with one line on what the lab takes from each.</p>
+<p>Each feature and measure is also credited where it is explained, on <a href="how-it-works.html">How it works</a> and the <a href="study.html">study page</a>. No code or text was copied from these sources; the lab implements the ideas described in them. <a href="links.html">Links</a> has further reading that the lab does not draw on directly.</p>
+
+<nav aria-labelledby="tocH" class="toc">
+  <h2 id="tocH" class="h6">On this page</h2>
+  <ul>
+    <li><a href="#voice">The vOICe</a></li>
+    <li><a href="#systems">Other sensory-substitution systems and research</a></li>
+    <li><a href="#signal">Signals and information</a></li>
+    <li><a href="#methods">Study methods</a></li>
+  </ul>
+</nav>
+
+<h2 id="voice">The vOICe</h2>
+<p>The vOICe is Peter Meijer's seeing-with-sound system. The lab is independent of it and has no affiliation with it. It follows The vOICe's image-to-sound mapping so that results are easy to compare.</p>
+<ul class="link-list">
+  <li id="meijer1992">Peter B. L. Meijer, "An experimental system for auditory image representations", <em>IEEE Transactions on Biomedical Engineering</em> 39(2), 112–121, 1992, <a href="https://doi.org/10.1109/10.121642">doi.org/10.1109/10.121642</a> (also <a href="https://www.seeingwithsound.com/voicebme.html">on seeingwithsound.com</a>). <strong>What the lab takes:</strong> the basic mapping (a left-to-right scan that starts with a click, height as pitch, brightness as loudness); the exponential pitch scale, the 500 to 5,000 hertz range and the 64 × 64 grid used in the paper's experiments; and the cross-talk criterion behind the lab's <a href="how-it-works.html#limit">pitch-separation limit</a>.</li>
+  <li id="voicedocs">The vOICe for Windows documentation, at <a href="https://www.seeingwithsound.com/">seeingwithsound.com</a>. <strong>What the lab takes:</strong> its default settings of one image a second, 500 hertz to 5 kilohertz and 64 rows, and the reference click at the start of each soundscape (<a href="https://www.seeingwithsound.com/winvfaq.htm">FAQ</a>); stereo, so that things on the left sound on the left (<a href="https://www.seeingwithsound.com/winvoice.htm">overview</a>).</li>
+  <li id="voicemanual">The vOICe's <strong>Manual Scan</strong> option, added in version 1.24 in May 1999 (<a href="https://www.seeingwithsound.com/winvhist.htm">update history</a>), which turns off the automatic scan and sounds a single vertical slice at the centre of the camera view (<a href="https://www.seeingwithsound.com/winvfaq.htm">FAQ</a>). <strong>What the lab takes:</strong> its <a href="how-it-works.html#manual">manual mode</a>.</li>
+  <li id="voicertl">The vOICe's optional <strong>right-to-left scanning</strong>, with Control+Alt+L (<a href="https://www.seeingwithsound.com/winvoic2.htm">advanced options</a>; version 1.76, December 2009). <strong>What the lab takes:</strong> sweeps that run right to left, used when a sweep <a href="how-it-works.html#restart">restarts from the edge you turn toward</a>.</li>
+  <li id="voicestereo">The vOICe's <strong>stereo vision</strong> option, which can sound the left camera's image to the left ear and the right camera's to the right (<a href="https://www.seeingwithsound.com/binocular.htm">stereoscopic vision</a>). <strong>What the lab takes:</strong> a point of comparison for <a href="how-it-works.html#split">split-ear streams</a>, which send the two halves of one image to the two ears.</li>
+</ul>
+
+<h2 id="systems">Other sensory-substitution systems and research</h2>
+<ul class="link-list">
+  <li id="capelle1998">C. Capelle, C. Trullemans, P. Arno and C. Veraart, "A real-time experimental prototype for enhancement of vision rehabilitation using auditory substitution", <em>IEEE Transactions on Biomedical Engineering</em> 45(10), 1279–1293, 1998, <a href="https://doi.org/10.1109/10.720206">doi.org/10.1109/10.720206</a>. This is the PSVA (Prosthesis for Substitution of Vision by Audition), which models the retina with graded resolution, detects edges, and gives every pixel its own tone, all summed into one sound. <strong>What the lab takes:</strong> the denser centre behind the <a href="how-it-works.html#fovea">foveated centre</a>, the non-scanning sound of the <a href="how-it-works.html#chord">all-at-once mode</a>, and edge detection before sonifying, as in <a href="how-it-works.html#edges">edge emphasis</a>.</li>
+  <li id="hanneton2010">Sylvain Hanneton, Malika Auvray and Barthélemy Durette, "The Vibe: A Versatile Vision-to-Audition Sensory Substitution Device", <em>Applied Bionics and Biomechanics</em> 7(4), 269–276, 2010, <a href="https://doi.org/10.1155/2010/282341">doi.org/10.1155/2010/282341</a>. Receptive fields across the image each control a sound source, and the listener hears a stereo mixture of them all. <strong>What the lab takes:</strong> the <a href="how-it-works.html#chord">all-at-once mode</a>, a non-scanning mapping.</li>
+  <li id="ambard2015">Maxime Ambard, Yannick Benezeth and Philippe Pfister, "Mobile Video-to-Audio Transducer and Motion Detection for Sensory Substitution", <em>Frontiers in ICT</em> 2, 20, 2015, <a href="https://doi.org/10.3389/fict.2015.00020">doi.org/10.3389/fict.2015.00020</a>. Motion is found by frame differencing, comparing each frame with the previous one, and what moved is sounded. <strong>What the lab takes:</strong> frame differencing for the <a href="how-it-works.html#motion">motion layer</a>.</li>
+  <li id="bachyrita1969">Paul Bach-y-Rita, Carter C. Collins, Frank A. Saunders, Benjamin White and Lawrence Scadden, "Vision substitution by tactile image projection", <em>Nature</em> 221, 963–964, 1969, <a href="https://doi.org/10.1038/221963a0">doi.org/10.1038/221963a0</a>. The tactile vision-substitution system from which this field of research grew. <strong>What the lab takes:</strong> the background to its question about hearing things as "out there".</li>
+  <li id="auvray2005">Malika Auvray, Sylvain Hanneton, Charles Lenay and Kevin O'Regan, "There is something out there: distal attribution in sensory substitution, twenty years later", <em>Journal of Integrative Neuroscience</em> 4(4), 505–521, 2005, <a href="https://doi.org/10.1142/S0219635205001002">doi.org/10.1142/S0219635205001002</a>. A study of distal attribution, attributing sensations to an object out in the world, with a visual-to-auditory device, including the role of a coupling between movement and stimulation. <strong>What the lab takes:</strong> the journal's "out there" rating and the idea behind the <a href="study.html#possibilities">study's second possibility</a>.</li>
+  <li id="held1963">Richard Held and Alan Hein, "Movement-produced stimulation in the development of visually guided behavior", <em>Journal of Comparative and Physiological Psychology</em> 56(5), 872–876, 1963, <a href="https://doi.org/10.1037/h0040546">doi.org/10.1037/h0040546</a>. A comparison of self-produced movement with the same movement imposed passively. <strong>What the lab takes:</strong> the active-against-passive comparison at identical motion, and its <a href="study.html#counterbalance">yoked replays</a>.</li>
+  <li id="zheng2025">Jieyu Zheng and Markus Meister, "The unbearable slowness of being: Why do we live at 10 bits/s?", <em>Neuron</em> 113(2), 192–204, 2025, <a href="https://doi.org/10.1016/j.neuron.2024.11.008">doi.org/10.1016/j.neuron.2024.11.008</a>. <strong>What the lab takes:</strong> the context for why <a href="how-it-works.html#throughput">effective throughput</a> is expected to be low.</li>
+</ul>
+
+<h2 id="signal">Signals and information</h2>
+<ul class="link-list">
+  <li id="gabor1946">D. Gabor, "Theory of communication. Part 1: The analysis of information", <em>Journal of the Institution of Electrical Engineers, Part III: Radio and Communication Engineering</em> 93(26), 429–441, 1946, <a href="https://doi.org/10.1049/ji-3-2.1946.0074">doi.org/10.1049/ji-3-2.1946.0074</a>. <strong>What the lab takes:</strong> the trade-off between a signal's duration and its spread in frequency, which underlies the <a href="how-it-works.html#limit">pitch-separation limit</a>.</li>
+  <li id="shannon1948">C. E. Shannon, "A Mathematical Theory of Communication", <em>Bell System Technical Journal</em> 27(3), 379–423, 1948, <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">doi.org/10.1002/j.1538-7305.1948.tb01338.x</a>. <strong>What the lab takes:</strong> entropy and mutual information, measured in bits; channel capacity, used for the yes-or-no tasks; and the entropy of a normal distribution, log √(2πe) σ, used for the effective pointing error.</li>
+  <li id="sobel1968">Irwin Sobel and Gary Feldman, the Sobel operator, presented at the Stanford Artificial Intelligence Laboratory in 1968. <strong>What the lab takes:</strong> the gradient used by <a href="how-it-works.html#edges">edge emphasis</a>.</li>
+</ul>
+
+<h2 id="methods">Study methods</h2>
+<ul class="link-list">
+  <li id="green1966">David M. Green and John A. Swets, <em>Signal Detection Theory and Psychophysics</em>, Wiley, New York, 1966. <strong>What the lab takes:</strong> scoring <a href="study.html#change">change detection</a> by d′, separately from response bias.</li>
+  <li id="macmillan2005">Neil A. Macmillan and C. Douglas Creelman, <em>Detection Theory: A User's Guide</em>, 2nd edition, Lawrence Erlbaum Associates, 2005, <a href="https://doi.org/10.4324/9781410611147">doi.org/10.4324/9781410611147</a>. <strong>What the lab takes:</strong> the working formulas for d′ and the criterion c.</li>
+  <li id="hautus1995">Michael J. Hautus, "Corrections for extreme proportions and their biasing effects on estimated values of d′", <em>Behavior Research Methods, Instruments, &amp; Computers</em> 27(1), 46–51, 1995, <a href="https://doi.org/10.3758/BF03203619">doi.org/10.3758/BF03203619</a>. <strong>What the lab takes:</strong> the log-linear correction, adding 0.5 to the counts and 1 to the trials.</li>
+  <li id="millernicely1955">George A. Miller and Patricia E. Nicely, "An Analysis of Perceptual Confusions Among Some English Consonants", <em>The Journal of the Acoustical Society of America</em> 27(2), 338–352, 1955, <a href="https://doi.org/10.1121/1.1907526">doi.org/10.1121/1.1907526</a>. <strong>What the lab takes:</strong> measuring information transfer from a confusion matrix, as in the Identify task's throughput.</li>
+  <li id="miller1955">George A. Miller, "Note on the bias of information estimates", in H. Quastler (editor), <em>Information Theory in Psychology: Problems and Methods</em>, Free Press, Glencoe, Illinois, 1955, from page 95. <strong>What the lab takes:</strong> the Miller–Madow bias correction for entropy estimated from few trials.</li>
+  <li id="mardia1999">Kanti V. Mardia and Peter E. Jupp, <em>Directional Statistics</em>, Wiley, 1999, <a href="https://doi.org/10.1002/9780470316979">doi.org/10.1002/9780470316979</a>. <strong>What the lab takes:</strong> the circular standard deviation, √(−2 ln R), for pointing errors.</li>
+  <li id="levitt1971">H. Levitt, "Transformed Up-Down Methods in Psychoacoustics", <em>The Journal of the Acoustical Society of America</em> 49(2B), 467–477, 1971, <a href="https://doi.org/10.1121/1.1912375">doi.org/10.1121/1.1912375</a>. <strong>What the lab takes:</strong> the 1-up/2-down staircase of the <a href="study.html#threshold">threshold task</a>, and its 70.7% target.</li>
+  <li id="weibull1951">Waloddi Weibull, "A Statistical Distribution Function of Wide Applicability", <em>Journal of Applied Mechanics</em> 18(3), 293–297, 1951, <a href="https://doi.org/10.1115/1.4010337">doi.org/10.1115/1.4010337</a>. <strong>What the lab takes:</strong> the Weibull function, used as the psychometric function.</li>
+  <li id="wichmann2001">Felix A. Wichmann and N. Jeremy Hill, "The psychometric function: I. Fitting, sampling, and goodness of fit", <em>Perception &amp; Psychophysics</em> 63(8), 1293–1313, 2001, <a href="https://doi.org/10.3758/BF03194544">doi.org/10.3758/BF03194544</a>. <strong>What the lab takes:</strong> fitting the psychometric function by maximum likelihood with a lapse rate.</li>
+  <li id="efron1979">B. Efron, "Bootstrap Methods: Another Look at the Jackknife", <em>The Annals of Statistics</em> 7(1), 1–26, 1979, <a href="https://doi.org/10.1214/aos/1176344552">doi.org/10.1214/aos/1176344552</a>. <strong>What the lab takes:</strong> the bootstrap behind every 95% interval.</li>
+  <li id="heathcote2000">Andrew Heathcote, Scott Brown and D. J. K. Mewhort, "The power law repealed: The case for an exponential law of practice", <em>Psychonomic Bulletin &amp; Review</em> 7(2), 185–207, 2000, <a href="https://doi.org/10.3758/BF03212979">doi.org/10.3758/BF03212979</a>. <strong>What the lab takes:</strong> the exponential form of its <a href="study.html#progress">learning-curve fits</a>.</li>
+  <li id="williams1949">E. J. Williams, "Experimental Designs Balanced for the Estimation of Residual Effects of Treatments", <em>Australian Journal of Scientific Research, Series A</em> 2(2), 149–168, 1949, <a href="https://doi.org/10.1071/CH9490149">doi.org/10.1071/CH9490149</a>. <strong>What the lab takes:</strong> the balanced Latin square of the <a href="study.html#counterbalance">counterbalanced plan</a>.</li>
+  <li id="woods2017">Kevin J. P. Woods, Max H. Siegel, James Traer and Josh H. McDermott, "Headphone screening to facilitate web-based auditory experiments", <em>Attention, Perception, &amp; Psychophysics</em> 79(7), 2064–2072, 2017, <a href="https://doi.org/10.3758/s13414-017-1361-2">doi.org/10.3758/s13414-017-1361-2</a>. <strong>What the lab takes:</strong> the antiphase <a href="study.html#checks">headphone check</a>.</li>
+</ul>
+<p>The code also names the numerical approximations it uses for the normal distribution and its inverse, in comments beside them.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="mb-1">An independent side project. It follows the conventions of <a href="https://www.seeingwithsound.com/">The vOICe</a>, Peter Meijer's seeing-with-sound system, and is not affiliated with it. Code under the <a href="https://opensource.org/license/mit">MIT License</a>; text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="mb-0"><a href="about.html">About</a> · <a href="study.html">Study</a> · <a href="accessibility.html">Accessibility</a> · <a href="links.html">Links</a> · <a href="credits.html">Credits</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -15,7 +15,7 @@ import { findChrome, launch } from './cdp.js';
 import { serve, SUBPATH } from './server.js';
 import { ROOT } from '../helpers/fake-dom.js';
 
-const PAGES = ['index.html', 'about.html', 'how-it-works.html', 'study.html', 'accessibility.html', 'links.html'];
+const PAGES = ['index.html', 'about.html', 'how-it-works.html', 'study.html', 'accessibility.html', 'links.html', 'credits.html'];
 const BASES = ['/', SUBPATH];
 const chrome = findChrome();
 const skip = chrome ? false : 'no Chrome or Chromium found on PATH; set CHROME_PATH to run it';

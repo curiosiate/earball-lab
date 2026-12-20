@@ -121,6 +121,7 @@ aiming at WCAG 2.2 AA.
 This is an independent side project. It follows the conventions of
 [The vOICe](https://www.seeingwithsound.com/), Peter Meijer's seeing-with-sound
 system, and has no affiliation with it. It is a test bench, not a mobility aid.
+See [Credits and prior work](#credits-and-prior-work) for where each part comes from.
 
 ## Pages
 
@@ -129,10 +130,11 @@ system, and has no affiliation with it. It is a test bench, not a mobility aid.
 | `index.html` | The lab itself: a compact strip of main controls, then collapsible sections (Source, Scan, Split-ear streams, Turning and gyro, Sound and image, Study, Experience journal, About you, Data and profiles), with rarely used controls behind "Show advanced settings" |
 | `about.html` | What the project tests and why, in plain language |
 | `how-it-works.html` | The image-to-sound mapping, the five modes, split-ear streams and the alternating pattern, all at once, the foveated centre, the motion layer, edge emphasis, the timing scale, field behaviour, turn sensing and restarts, recordings and replays, what each figure means, the pitch-separation limit, raw rates against effective throughput |
-| `study.html` | The study mode: the question, the two possibilities and their predictions, the six tasks, listening checks, fair comparisons, trial order, practice and breaks, counterbalancing and yoked replays, the threshold staircase, reading the progress view, change detection, the d′ formula and the criterion c, effective throughput, deciding the comparison first, a psychophysics audit, the timing columns, gentle sound and the fallback, the journal, individual differences and dated answers, writing your own questions, and the newer factors (motion layer, foveated centre, edges, all at once) |
+| `study.html` | The study mode: the question, the two possibilities and their predictions, the six tasks, listening checks, fair comparisons, trial order, practice and breaks, counterbalancing and yoked replays, the threshold staircase, reading the progress view, change detection, the d′ formula and the criterion c, effective throughput, deciding the comparison first, a psychophysics audit, the timing columns, gentle sound and the fallback, the journal, individual differences and dated answers, writing your own questions, and the further factors (motion layer, foveated centre, edges, all at once) |
 | `assets/questionnaires/default.json` | The default questionnaire: the questions about you and the journal questions |
 | `accessibility.html` | Using the lab with VoiceOver, TalkBack and NVDA; keyboard shortcuts; opening the lab from a web server; gentle sound, the single-stream fallback, the journal and the questions about you; profiles and switching them by keyboard; setting up the gyro; the https note for camera and gyro |
 | `links.html` | The vOICe, background reading, related systems and reading, and accessibility resources |
+| `credits.html` | Credits and prior work: every source the lab draws on (The vOICe, other sensory-substitution systems, methods), with what it takes from each |
 | `assets/site.css` | Shared styles, on top of Bootstrap 5.3.3 from cdnjs |
 | `assets/site.js` | Shared script: colour theme (with `window.SiteTheme` for the lab), navigation, and the lab's message when its modules cannot start |
 | `assets/js/` | The lab's script, as JavaScript modules; `main.js` is the entry point (see [Developing](#developing)) |
@@ -249,7 +251,7 @@ keeps only readable records. **Merge** adds profiles that are new, and adds new 
 to a profile with the same id, keeping its settings; **Replace** removes every profile
 first. The result is reported in words. The CSV exports hold the profile in use.
 
-The newer options are ordinary controls in `settings`, added to the same schema version 1:
+The further options are ordinary controls in `settings`, added to the same schema version 1:
 `modeChord` (the all-at-once mode button), `mlayer`, `mlStyle` (`trem`, `bright`, `noise`),
 `mlLevel`, `mlThresh`, `mlOnly`, `mlSay`, `fovea` (`uniform`, `mild`, `strong`),
 `chordBands` (`all`, `16`, `8`, `4`), `edges`, `edgeAmt`, `blindChord`, `splitPat` may be
@@ -412,6 +414,40 @@ the AudioWorklet and the ScriptProcessor engine, that the ball circles past 360�
 the lab opened from `file://` says why it cannot start. Requests that would leave the
 local server, such as Bootstrap's stylesheet, are answered with an empty file, so it needs
 no network either.
+
+## Credits and prior work
+
+Most of what the lab does comes from earlier work. `credits.html` lists every source with
+full references and links; in short:
+
+- **The vOICe** (Peter Meijer): the mapping itself, a left-to-right scan that starts with
+  a click, height as pitch on an exponential scale, brightness as loudness and stereo by
+  column. The defaults are The vOICe's: one image a second, 500 Hz to 5 kHz and 64 rows,
+  as its documentation gives them, and the 64 × 64 grid of P. B. L. Meijer, "An
+  experimental system for auditory image representations", *IEEE Transactions on
+  Biomedical Engineering* 39(2), 112–121, 1992, [doi.org/10.1109/10.121642](https://doi.org/10.1109/10.121642)
+  (The vOICe for Windows itself uses 176 columns by default). The pitch-separation limit,
+  about 1 + (fh − fl) × column time ÷ 2 rows, is that paper's cross-talk criterion,
+  which rests on the time–frequency trade-off (Gabor, 1946). The manual mode follows
+  The vOICe's Manual Scan, and right-to-left sweeps its optional right-to-left scanning.
+- **Other systems**: the PSVA (Capelle, Trullemans, Arno and Veraart, 1998) for the denser
+  centre, edge detection and the all-at-once sound; The Vibe (Hanneton, Auvray and Durette,
+  2010) for the all-at-once mode; frame differencing for motion (Ambard, Benezeth and
+  Pfister, 2015).
+- **The study**: active against yoked passive motion (Held and Hein, 1963); distal
+  attribution (Auvray, Hanneton, Lenay and O'Regan, 2005, after Bach-y-Rita and
+  colleagues' tactile work, 1969); d′ and c (Green and Swets, 1966; Macmillan and
+  Creelman, 2005) with the log-linear correction (Hautus, 1995); mutual information and
+  channel capacity (Shannon, 1948), information transfer from a confusion matrix (Miller
+  and Nicely, 1955) and the Miller–Madow correction (Miller, 1955); the circular standard
+  deviation (Mardia and Jupp, 1999); the 1-up/2-down staircase (Levitt, 1971) and the
+  Weibull fit (Weibull, 1951; Wichmann and Hill, 2001); the bootstrap (Efron, 1979);
+  exponential learning curves (Heathcote, Brown and Mewhort, 2000); the balanced Latin
+  square (Williams, 1949); the headphone check (Woods, Siegel, Traer and McDermott, 2017);
+  and the context for low throughput (Zheng and Meister, 2025).
+
+No code or text was copied from these sources; each module names what it implements in a
+short comment.
 
 ## License
 
