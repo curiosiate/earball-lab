@@ -98,7 +98,7 @@ export const Scanner = {
     if (this.split()) Object.assign(p, { split: true, spat: $('splitPat').value, scross: Settings.on('splitCross'), sov: Settings.num('splitOv'),
       stime: $('splitTime').value, sstereo: $('splitStereo').value, stell: $('splitTell').value, ssemi: Settings.num('splitSemi'),
       mposL: Settings.num('sliceL') / 100, mposR: Settings.num('sliceR') / 100 });
-    // [WHY] Likewise each newer option adds its keys only while it is on, so with all of them
+    // [WHY] Likewise each further option adds its keys only while it is on, so with all of them
     // off the parameters, and so the sound, are exactly what they were before.
     const fov = FOVEA[this.foveaName()];
     if (fov) p.fovea = fov;

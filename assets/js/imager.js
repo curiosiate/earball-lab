@@ -35,7 +35,9 @@ export const PanoImager = { ...Imager, c: document.createElement('canvas'), g: n
 /* A pre-pass on the brightness grid: the Sobel gradient magnitude (how sharply brightness
    changes at each cell, 1 for a full black-to-white step) mixed with the brightness by the
    amount, so outlines are louder and flat areas quieter. wrap: the grid is the 360°
-   panorama, whose left and right edges meet. Returns a new grid; the input is untouched. */
+   panorama, whose left and right edges meet. Returns a new grid; the input is untouched.
+   The operator is Irwin Sobel and Gary Feldman's (1968); edge detection before sonifying
+   is also part of the PSVA (Capelle, Trullemans, Arno and Veraart, 1998). */
 export const Edges = {
   apply(src, w, h, amt, wrap) {
     const out = new Float32Array(w * h), cx = x => wrap ? (x + w) % w : Math.max(0, Math.min(w - 1, x));
@@ -54,7 +56,8 @@ export const Edges = {
 };
 
 /* ============ Motion layer: what moved beyond your own turning ============ */
-/* Each frame the brightness grid is compared with the previous one moved by the heading
+/* Frame differencing for motion, as in Ambard, Benezeth and Pfister (2015), Frontiers in
+   ICT 2:20. Each frame the brightness grid is compared with the previous one moved by the heading
    change since then (columns shift by heading change ÷ field of view × columns: turning
    right slides the world left), and what differs is the residual, heard as its own layer.
    - Virtual room (exact): both pictures are taken from the whole 360° room (the panorama,

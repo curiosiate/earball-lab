@@ -156,6 +156,8 @@ function renderSplitStats(p, hidden, manual, ol) {
 }
 // Fills the stats grid from the current parameters and the last sweep.
 export function renderStats(p) {
+  // Pitch-separation limit: Meijer's (1992) cross-talk criterion, tones a column time tau long
+  // need about 2 / tau Hz between them, so about 1 + (fh - fl) tau / 2 rows (Gabor, 1946).
   const tau = p.T / p.cols, K = p.w1 - p.w0 + 1, sweep = tau * K, bound = 1 + (p.fh - p.fl) * tau / 2;
   // While the mode is hidden (a blind trial or a blind study block) the manual mode shows
   // the ordinary sweep figures from the settings, so the figures do not give it away.

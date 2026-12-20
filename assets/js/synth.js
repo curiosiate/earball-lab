@@ -27,12 +27,15 @@ export class ScanSynth {
     // Optional 360° panorama grid for the world-anchored mode in the virtual room.
     this.pano = null; this.pw = 0; this.pht = 0; this.pstamp = 0;
     // Sweep direction: +1 runs left to right, -1 right to left. dirNext is used from the next sweep.
+    // Right-to-left scanning is also an option of The vOICe for Windows (Control+Alt+L).
     this.dir = 1; this.dirNext = 1; this.restarted = false;
     this.pend = null; this.needScan = true; this.col = 0; this.s = 1e9;
     this.tickN = 0; this.tick0 = 1;
     this.glf = this.glt = this.grf = this.grt = Math.SQRT1_2;
     this.emit = () => {};
     this.p = null;
+    // Defaults after The vOICe: a 1 s scan, 500 to 5000 Hz and 64 rows (its documentation),
+    // and 64 columns as in Meijer (1992), IEEE Trans. Biomed. Eng. 39(2), 112-121.
     this.apply({ cols: 64, rows: 64, T: 1, fl: 500, fh: 5000, mode: 'frame', w0: 0, w1: 63, tick: true, fov: 66, pano: false });
   }
   apply(p) {
@@ -44,6 +47,7 @@ export class ScanSynth {
     }
     this.p = p;
     const fh = Math.min(p.fh, this.sr * 0.45), fl = Math.max(20, Math.min(p.fl, fh * 0.95));
+    // Pitch map: The vOICe's exponential scale, top row highest (Meijer, 1992).
     for (let r = 0; r < rows; r++) {
       const f = rows > 1 ? fl * Math.pow(fh / fl, (rows - 1 - r) / (rows - 1)) : Math.sqrt(fl * fh);
       this.inc[r] = f / this.sr * this.TL;
@@ -56,7 +60,7 @@ export class ScanSynth {
     // [WHY] Split state is set up only when split is on, so the unsplit path draws no
     // extra random numbers and stays sample-for-sample what it was before split existed.
     if (p.split) this.applySplit(p);
-    // [WHY] The same holds for the newer options: the all-at-once mode, the motion layer and
+    // [WHY] The same holds for the further options: the all-at-once mode, the motion layer and
     // the foveated centre each change nothing unless their own keys are in the parameters.
     if (p.mode === 'chord') this.applyChord(p);
     if (p.ml) {
@@ -87,6 +91,7 @@ export class ScanSynth {
     this.needScan = false; this.col = 0;
     this.dir = this.dirNext; this.yaw0 = this.yaw;
     this.latched = this.frame; this.lw = this.fw; this.lh = this.fh; this.lstamp = this.stamp;
+    // The click at each sweep start, after The vOICe's synchronisation click (Meijer, 1992).
     this.tickN = this.tick0 = this.p.tick ? Math.round(0.003 * this.sr) : 0;
     const p = this.p, restart = this.restarted; this.restarted = false;
     this.emit({ type: 'scan', t: now, w0: p.w0, w1: p.w1, cols: p.cols, rows: p.rows, mode: p.mode, T: p.T, dir: this.dir, restart, yaw0: this.yaw0 });
@@ -172,8 +177,9 @@ export class ScanSynth {
       if (x1 >= 0) for (let r = 0; r < rows; r++) { const y = Math.min(h - 1, Math.floor(r * h / rows)); this.at[r] = src[y * w + x] * (1 - k1) + src[y * w + x1] * k1; }
       else for (let r = 0; r < rows; r++) { const y = Math.min(h - 1, Math.floor(r * h / rows)); this.at[r] = src[y * w + x]; }
     } else this.at.fill(0);
-    // Stereo follows where the sound is on the screen: the played column, or for a
-    // world-anchored sweep where its direction sits now, held at the edges.
+    // Stereo follows where the sound is on the screen, as in The vOICe's stereo soundscapes:
+    // the played column, or for a world-anchored sweep where its direction sits now, held
+    // at the edges.
     const pos = mode === 'anchor' ? Math.min(p.cols - 1, Math.max(0, scr)) : p.fovea ? fx : c;
     const pan = p.cols > 1 ? pos / (p.cols - 1) : 0.5;
     this.glf = this.glt; this.grf = this.grt;
@@ -184,8 +190,9 @@ export class ScanSynth {
     if (p.ml) { this.readResid(this, out ? null : scr); ev.m = this.rat.slice(); ev.only = !!p.ml.only; }
     this.emit(ev);
   }
-  // One block of the manual mode: the slice column at mpos (0 left, 1 right, 0.5 centre),
-  // read from the newest picture and panned to where it sits on the screen. No click.
+  // One block of the manual mode, after the Manual Scan option of The vOICe for Windows:
+  // the slice column at mpos (0 left, 1 right, 0.5 centre), read from the newest picture
+  // and panned to where it sits on the screen. No click.
   manualColumn(now) {
     const p = this.p, rows = p.rows, src = this.frame, w = this.fw, h = this.fh;
     const pos = p.mpos == null ? 0.5 : p.mpos;
@@ -213,6 +220,8 @@ export class ScanSynth {
     for (let r = 0; r < rows; r++) { const y = Math.min(h - 1, Math.floor(r * h / rows)); b.rat[r] = R[y * w + x] * (1 - k) + R[y * w + x1] * k; }
   }
   /* ---------- Foveated centre ----------
+     A denser centre, as in the graded resolution of the PSVA (Capelle, Trullemans, Arno and
+     Veraart, 1998), here given in time across the sweep rather than in pixel size.
      A sweep of K steps over the columns lo..hi normally plays step i at column lo + i (or
      hi - i leftward). With foveation of strength a (0 < a < 1) step i plays the fractional
      column reached by the warp g(s) = s (1 - a + a s²), which is odd, rises from -1 to 1, and
@@ -395,6 +404,8 @@ export class ScanSynth {
     this.s = 0;
   }
   /* ---------- All at once (p.mode 'chord') ----------
+     Non-scanning sound, as in the PSVA (Capelle et al., 1998) and The Vibe (Hanneton,
+     Auvray and Durette, 2010).
      No sweep: every column of the field sounds together, all the time. Each row is one
      tone (rows as pitch, as in the sweeps), and each column adds to that row's tone in the
      left and right ears by its brightness and its place across the picture (equal-power

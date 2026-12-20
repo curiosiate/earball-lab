@@ -18,7 +18,9 @@ export function zOf(p) {
   const q = p - 0.5, r = q * q;
   return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
 }
-/* Change detection scores. A change trial answered "changed" (any of 2 to 5) is a hit, else a
+/* d′ and the criterion from signal detection theory (Green and Swets, 1966; Macmillan and
+   Creelman, 2005), with the log-linear correction (Hautus, 1995).
+   Change detection scores. A change trial answered "changed" (any of 2 to 5) is a hit, else a
    miss; a catch trial answered "changed" is a false alarm, else a correct rejection. With the
    log-linear correction, H = (hits + 0.5) / (change trials + 1) and F = (false alarms + 0.5) /
    (catch trials + 1), so neither is ever 0 or 1, and d′ = z(H) − z(F). Timed-out trials are
@@ -44,7 +46,9 @@ export function phiOf(x) {
 }
 // Information measures and the criterion.
 export const Info = {
-  /* Mutual information between what was shown and what was answered, from pairs [shown,
+  /* Mutual information (Shannon, 1948), the information transfer of a confusion matrix
+     (Miller and Nicely, 1955), with the Miller–Madow bias correction (Miller, 1955).
+     Mutual information between what was shown and what was answered, from pairs [shown,
      answered], in bits. plugin is the straight estimate from the confusion matrix, which is
      biased upward with few trials; mm adds the Miller–Madow correction to each entropy,
      H + (m − 1) / (2 N ln 2) with m the cells seen, so the information gets
@@ -61,12 +65,13 @@ export const Info = {
     return { plugin, mm: plugin + corr, n: N, mx: cx.size, my: cy.size, mxy: cxy.size, bias: (Kx - 1) * (Ky - 1) / (2 * N * Math.LN2) };
   },
   /* Pointing: the spread of the signed errors on the circle. R is the length of the mean
-     unit vector of the errors; the circular standard deviation is sqrt(−2 ln R). Unlike the
+     unit vector of the errors; the circular standard deviation is sqrt(−2 ln R) (Mardia and
+     Jupp, 1999). Unlike the
      RMS of the wrapped error, it leaves out a steady offset (pointing 10° right every time
      still tells where the object is), and it stays sensible when an answer is near the
      opposite side. The spread is held at 1° at least, the answer's resolution. A spread
      σ carries as much uncertainty as a flat spread of width √(2πe) σ, about 4.13 σ (the
-     entropy of a normal distribution), so the effective error is that width, and
+     entropy of a normal distribution, Shannon, 1948), so the effective error is that width, and
      bits = log2(360 ÷ effective error), at 0 at least. */
   circSd(errs) {
     const n = errs.length; if (!n) return null;
@@ -80,8 +85,8 @@ export const Info = {
     const eff = this.EFF * Math.max(1, sd);
     return { sd, eff, bits: Math.max(0, log2(range / eff)), max: log2(range / this.EFF) };
   },
-  /* Change detection: bits per decision from d′, as the capacity of a binary symmetric
-     channel whose error rate is that of an unbiased observer with this d′:
+  /* Change detection: bits per decision from d′, as the capacity (Shannon, 1948) of a
+     binary symmetric channel whose error rate is that of an unbiased observer with this d′:
      C = 1 − h(Φ(−d′ / 2)), with h the binary entropy. 0 at d′ = 0, toward 1 as d′ grows.
      It reads the sensitivity only, so a habit of saying "changed" does not change it. */
   dprimeBits(d) { return 1 - hBin(phiOf(-Math.max(0, d) / 2)); },
@@ -90,7 +95,7 @@ export const Info = {
   // Criterion c = −(z(H) + z(F)) / 2: 0 is unbiased, above 0 a leaning to "nothing changed".
   criterion(H, F) { return -(zOf(H) + zOf(F)) / 2; }
 };
-/* Percentile bootstrap: resample the trials with replacement B times, with a fixed seed so
+/* Percentile bootstrap (Efron, 1979): resample the trials with replacement B times, with a fixed seed so
    the interval on screen does not change between redraws, and take the 2.5th and 97.5th
    percentiles of the statistic. stat gets an array of trials and returns a number or null. */
 export function bootstrap(rows, stat, B = 1000, seed = 20241219) {
@@ -105,7 +110,8 @@ export function bootstrap(rows, stat, B = 1000, seed = 20241219) {
   const q = p => vals[Math.min(vals.length - 1, Math.max(0, Math.round(p * (vals.length - 1))))];
   return { lo: q(0.025), hi: q(0.975), n: vals.length };
 }
-/* Learning curve: an exponential approach to an asymptote, y = c + a·exp(−(s − s1) / τ), by
+/* Learning curve: an exponential approach to an asymptote (the exponential law of practice of
+   Heathcote, Brown and Mewhort, 2000), y = c + a·exp(−(s − s1) / τ), by
    least squares: for each τ on a log grid, c and a are a straight-line fit, and the τ with the
    least squared error wins. Returns the start (c + a), the asymptote c, τ in sessions and R². */
 export function fitExp(pts) {

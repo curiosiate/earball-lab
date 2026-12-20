@@ -1,4 +1,5 @@
-/* Yoked replays: each active block's own turning, trial by trial, kept so a passive block
+/* Yoked replays, for an active-against-passive comparison at identical motion after Held
+   and Hein (1963): each active block's own turning, trial by trial, kept so a passive block
    can replay it with the same seed. */
 
 import { Profiles } from '../profiles.js';

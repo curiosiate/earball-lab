@@ -38,7 +38,7 @@ export const Design = {
     }
     return out.slice(0, n);
   },
-  /* A balanced Latin square for n conditions (Williams): every condition comes once in each
+  /* A balanced Latin square for n conditions (Williams, 1949): every condition comes once in each
      position, and each follows every other once (n even) or, with the mirrored rows, twice
      over 2n rows (n odd). Rows are lists of indices. */
   williams(n) {

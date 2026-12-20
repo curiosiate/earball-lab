@@ -1,5 +1,5 @@
 /* Describe now: the spoken summary of the current figures, and the words it is built from
-   (turn speed, what is in view, split-ear streams, the newer options and the anchored
+   (turn speed, what is in view, split-ear streams, the further options and the anchored
    directions). */
 
 import { Engine, GENTLE_CEIL, gentleOn, volUsed } from '../engine.js';

@@ -1,4 +1,5 @@
-/* Effective throughput: bits per trial and per second from the answers, with bootstrap
+/* Effective throughput, with the measures of information theory (Shannon, 1948) credited in
+   statistics.js: bits per trial and per second from the answers, with bootstrap
    intervals and minimum trial counts, beside the raw rates of the sound; its table,
    sentences and CSV. */
 

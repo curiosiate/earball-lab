@@ -1,7 +1,7 @@
 /* The threshold task's adaptive 1-up/2-down staircase and the Weibull psychometric fit.
    Pure functions. */
 
-/* 1-up/2-down (Levitt's transformed rule): two right answers in a row make the next offset
+/* 1-up/2-down staircase (Levitt, 1971, J. Acoust. Soc. Am. 49, 467-477): two right answers in a row make the next offset
    smaller, one wrong answer makes it bigger, so the offset settles where two right in a row
    is as likely as not, about 70.7% right. Steps are multiplicative: × 1.5 until the second
    reversal, then × 1.2. */
@@ -23,7 +23,8 @@ export const Stair = {
   },
   // Replays a list of [level, correct] answers in order and gives the state.
   replay(trials) { const s = this.create(trials.length ? trials[0][0] : this.START); for (const [, ok] of trials) this.update(s, ok); return s; },
-  /* A two-choice Weibull psychometric function: P(right) = 0.5 + (0.5 − λ)(1 − exp(−(x/α)^β)),
+  /* A two-choice Weibull psychometric function (Weibull, 1951), with a lapse rate and a
+     maximum-likelihood fit as in Wichmann and Hill (2001): P(right) = 0.5 + (0.5 − λ)(1 − exp(−(x/α)^β)),
      with the lapse rate λ held at 0.02. α is the offset answered right about 80% of the time,
      β the slope. Fitted by maximum likelihood on a grid of α (0.1° to 40°) and β (0.5 to 8). */
   LAPSE: 0.02,
