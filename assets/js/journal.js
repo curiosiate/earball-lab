@@ -7,8 +7,9 @@ import { gentleOn, volUsed } from './engine.js';
 import { FILE_PREFIX, Profiles, profileSlug, Settings } from './profiles.js';
 import { QForm } from './questionnaire-ui.js';
 import { qIdOk, Questions } from './questionnaire.js';
+import { selfMotion, SELF_MOTION_NAMES } from './motion.js';
 import { MODE_NAMES, modeHidden, Scanner, splitHidden } from './scanner.js';
-import { Source, SOURCE_NAMES } from './source.js';
+import { cropLog, Source, SOURCE_NAMES } from './source.js';
 import { $, cap1, csvCell, isObj, saveFile } from './util.js';
 import { Progress } from './study/progress.js';
 import { Study } from './study/tasks.js';
@@ -44,7 +45,7 @@ export const Journal = {
   context() {
     const p = Scanner.p || Scanner.push(), hidden = modeHidden();
     const split = !!p.split && !splitHidden();
-    const settings = `${hidden ? 'mode hidden' : MODE_NAMES[p.mode]}, split ${splitHidden() ? 'hidden' : split ? 'on, ' + p.spat : 'off'}, ${(+p.T).toFixed(2)} s scan, ${p.cols} by ${p.rows}, ${Settings.num('width')}% field, ${SOURCE_NAMES[Source.kind]}, volume ${Math.round(volUsed())}%${gentleOn() ? ', gentle sound' : ''}${p.ml ? ', motion layer' + (p.ml.only ? ' only' : '') : ''}${p.fovea ? ', foveated ' + Scanner.foveaName() : ''}${Scanner.edgesOn() ? ', edges' : ''}`;
+    const settings = `${hidden ? 'mode hidden' : MODE_NAMES[p.mode]}, split ${splitHidden() ? 'hidden' : split ? 'on, ' + p.spat : 'off'}, ${(+p.T).toFixed(2)} s scan, ${p.cols} by ${p.rows}, ${Settings.num('width')}% field, ${SOURCE_NAMES[Source.kind]}${Source.kind !== 'scene' ? ', self-motion ' + SELF_MOTION_NAMES[selfMotion()] + (cropLog() ? ', crop ' + cropLog() : '') : ''}, volume ${Math.round(volUsed())}%${gentleOn() ? ', gentle sound' : ''}${p.ml ? ', motion layer' + (p.ml.only ? ' only' : '') : ''}${p.fovea ? ', foveated ' + Scanner.foveaName() : ''}${Scanner.edgesOn() ? ', edges' : ''}`;
     const offer = Study.running ? { session: Study.session, block: Study.block } : Study.offer;
     return { mode: hidden ? 'hidden' : p.mode, split, gentle: gentleOn(), fallback: Study.running ? Study.fallback : false, settings,
       session: History.session, studySession: offer ? offer.session : Study.session || null, block: offer ? offer.block : null };

@@ -5,7 +5,7 @@
 
 import { Blind } from './blind.js';
 import { Engine, gentleOn } from './engine.js';
-import { Motion, TurnState } from './motion.js';
+import { Motion, selfMotion, TurnState } from './motion.js';
 import { Settings } from './profiles.js';
 import { Source } from './source.js';
 import { $, FOV } from './util.js';
@@ -92,7 +92,7 @@ export const Scanner = {
     const win = this.window(cols);
     // Gentle sound leaves out the click; with it off the parameters are exactly as before.
     const p = { cols, rows, T: Settings.num('scanT'), fl, fh, mode: this.mode(), w0: win.w0, w1: win.w1, tick: Settings.on('tick') && !gentleOn(),
-      fov: FOV, pano: Source.kind === 'scene', mpos: Settings.num('slicePos') / 100, aend: $('anchorEnd').value };
+      fov: viewDegrees(), pano: Source.kind === 'scene', mpos: Settings.num('slicePos') / 100, aend: $('anchorEnd').value };
     // [WHY] The split keys are sent only while split is on, so with it off the parameters
     // are exactly the ones sent before split existed.
     if (this.split()) Object.assign(p, { split: true, spat: $('splitPat').value, scross: Settings.on('splitCross'), sov: Settings.num('splitOv'),
@@ -110,6 +110,10 @@ export const Scanner = {
     return p;
   }
 };
+/* The width of the view in degrees: 66, or with the picture estimate as self-motion, the
+   "screen width in degrees" setting, so the world-anchored mode holds a direction steady
+   against the picture's measured shift. */
+export function viewDegrees() { return selfMotion() === 'picture' ? Settings.num('screenDeg') || FOV : FOV; }
 // The scan modes in words.
 export const MODE_NAMES = { frame: 'frame snapshot', live: 'live column', anchor: 'world-anchored', manual: 'manual centre slice', chord: 'all at once' };
 /* The scan mode is hidden from the figures during a blind trial and a blind study block. */

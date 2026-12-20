@@ -1,18 +1,20 @@
-/* Heading and turning: the heading and turn speed from drag, keys, buttons, auto-turn and
-   the gyro (Motion), the turning state with hysteresis (TurnState), the driven heading of
+/* Heading and turning: the heading and turn speed from drag, keys, buttons, auto-turn,
+   the gyro and the picture estimate (Motion), the self-motion source in force (selfMotion), the turning state with hysteresis (TurnState), the driven heading of
    replays and study blocks (Drive), and the heading placed ahead by the audio delay. */
 
 import { Engine } from './engine.js';
 import { Profiles, Settings } from './profiles.js';
 import { Recs } from './recordings.js';
 import { Restart } from './scanner.js';
+import { Source } from './source.js';
 import { $, relAz, wrap360 } from './util.js';
 import { Announce, note, setMsg } from './ui/announce.js';
 
 // The heading (yaw, and unwrapped uyaw) and the turn speed, updated every frame.
 export const Motion = {
   // omega: turn speed in °/s, the sum of exactOmega (drag, keys, buttons and auto-turn,
-  // low-passed over 120 ms for the readout only) and the gyro's own smoothed rate.
+  // low-passed over 120 ms for the readout only), the gyro's own smoothed rate and the
+  // picture estimate's smoothed rate (each only while it is the self-motion source).
   yaw: 0, uyaw: 0, omega: 0, exactOmega: 0, drag: 0, keys: { l: 0, r: 0 }, sweepPh: 0,
   // Degrees still to turn from a button or Page Up/Down, spent at STEP_RATE so the
   // turn speed stays realistic instead of jumping 30° in one frame.
@@ -26,6 +28,10 @@ export const Motion = {
   // which is what moves the heading.
   // rateOut: smooth after the dead zone, the gyro's share of the turn speed.
   gyro: { on: false, rate: 0, got: false, avg: 0, bias: 0, smooth: 0, used: 0, rateOut: 0 }, handler: null,
+  // useGyro: the gyro moves the heading (false while the picture estimate or none is chosen
+  // for a camera, video or screen). picture: the picture estimate's share, see pictureStep.
+  useGyro: true,
+  picture: { on: false, deg: 0, since: 0, smooth: 0, rateOut: 0 },
   update(dt) {
     let d = this.drag; this.drag = 0;
     d += (this.keys.r - this.keys.l) * 90 * dt;
@@ -46,7 +52,7 @@ export const Motion = {
     // The gyro alone is filtered: drift and hand tremor are real sensor noise, whereas
     // drag, keys and auto-turn are exact and move the heading untouched.
     const gy = this.gyro;
-    if (gy.on) {
+    if (gy.on && this.useGyro) {
       const r = (gy.rate - gy.bias) * Settings.num('gyroGain') * (Settings.on('gyroInv') ? -1 : 1);
       const tau = Settings.num('gyroSmooth') / 1000;
       gy.smooth += (r - gy.smooth) * (tau > 0 ? 1 - Math.exp(-dt / tau) : 1);
@@ -59,7 +65,27 @@ export const Motion = {
       d += gy.used * dt;
     } else gy.smooth = gy.used = gy.rateOut = 0;
     this.uyaw += d; this.yaw = ((this.uyaw % 360) + 360) % 360;
-    this.omega = this.exactOmega + gy.rateOut;
+    this.omega = this.exactOmega + gy.rateOut + this.picture.rateOut;
+  },
+  /* The picture estimate as self-motion: deg is the apparent turn since the last new frame
+     (the picture sliding left by a tenth of its width is a right turn of a tenth of the
+     screen width in degrees), or null when no new frame arrived. The heading moves by deg at
+     once, unless a replay or a study block drives it; the turn speed is deg over the time
+     since the previous new frame, smoothed over PIC_TAU s, and falls back to 0 when no new
+     frame has come for PIC_IDLE s (a still screen sends none). on false clears it. */
+  PIC_TAU: 0.15, PIC_IDLE: 0.25,
+  pictureStep(deg, dt, on) {
+    const pic = this.picture;
+    if (!on) { pic.on = false; pic.deg = 0; pic.since = 0; pic.smooth = 0; pic.rateOut = 0; return; }
+    pic.on = true; pic.since += dt;
+    if (deg != null) {
+      const span = Math.max(pic.since, 1 / 240), r = deg / span;
+      pic.smooth += (r - pic.smooth) * (1 - Math.exp(-span / this.PIC_TAU));
+      pic.since = 0; pic.deg = deg;
+      if (!Drive.kind) { this.uyaw += deg; this.yaw = ((this.uyaw % 360) + 360) % 360; }
+    } else if (pic.since > this.PIC_IDLE) pic.smooth += (0 - pic.smooth) * (1 - Math.exp(-dt / this.PIC_TAU));
+    pic.rateOut = pic.smooth;
+    if (!Drive.kind) this.omega = this.exactOmega + this.gyro.rateOut + pic.rateOut;
   },
   // Take the gyro's recent average, while the phone is held still, as its drift.
   zeroDrift() {
@@ -139,6 +165,12 @@ export const TurnState = {
   },
   text() { return { still: 'Still', left: 'Turning left (←)', right: 'Turning right (→)' }[this.state]; }
 };
+
+/* The self-motion source in force: 'room' for the virtual room (its heading is exact), else
+   the "Self-motion for camera, video and screen" choice: 'gyro' (the gyro and the turn
+   controls, as always), 'picture' (estimated from the picture) or 'none'. */
+export const SELF_MOTION_NAMES = { room: 'the room\'s own heading', gyro: 'gyro and turn controls', picture: 'estimate from the picture', none: 'none' };
+export function selfMotion() { return Source.kind === 'scene' ? 'room' : ($('selfMotion').value || 'gyro'); }
 
 // The unwrapped heading nearest to the current one that faces az, so a jump never spins
 // the world-anchored sweep round a whole turn.

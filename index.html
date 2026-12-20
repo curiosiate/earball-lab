@@ -203,16 +203,61 @@
       <label class="btn btn-outline-secondary" for="srcCam">Camera</label>
       <input type="radio" class="btn-check" name="src" id="srcVideo" value="video">
       <label class="btn btn-outline-secondary" for="srcVideo">Video file</label>
+      <input type="radio" class="btn-check" name="src" id="srcScreen" value="screen" aria-describedby="screenHint">
+      <label class="btn btn-outline-secondary" for="srcScreen" id="srcScreenL">Screen or window</label>
     </fieldset>
     <label class="form-label mb-1" for="videoFile">Video file to scan</label>
     <input type="file" id="videoFile" accept="video/*" class="form-control mb-2">
+    <div class="mb-2">
+      <button id="screenBtn" type="button" class="btn btn-outline-secondary" aria-describedby="screenHint">Choose a screen or window</button>
+      <p id="screenHint" class="small text-body-secondary mt-1 mb-0">Uses a screen, a window or a browser tab as the picture, chosen in the browser's own sharing dialog. Only the picture is used, never sound: the shared program's own sound keeps playing, so you may want to turn it down. The browser shows its own sharing indicator, and stopping there returns to the virtual room.</p>
+    </div>
+    <fieldset class="sub-box mb-2" aria-describedby="cropRead">
+      <legend class="h6 mb-1">Crop region (camera, video and screen)</legend>
+      <div class="form-check mb-1">
+        <input class="form-check-input" type="checkbox" id="cropOn" data-save>
+        <label class="form-check-label" for="cropOn">Use only part of the picture, stretched to fill the view</label>
+      </div>
+      <div class="crop-grid">
+        <div><label class="form-label mb-0" for="cropX">Left edge, percent from the left</label><input type="number" class="form-control" id="cropX" min="0" max="95" step="1" value="0" inputmode="numeric" data-save></div>
+        <div><label class="form-label mb-0" for="cropY">Top edge, percent from the top</label><input type="number" class="form-control" id="cropY" min="0" max="95" step="1" value="0" inputmode="numeric" data-save></div>
+        <div><label class="form-label mb-0" for="cropW">Width, percent of the frame</label><input type="number" class="form-control" id="cropW" min="5" max="100" step="1" value="100" inputmode="numeric" data-save></div>
+        <div><label class="form-label mb-0" for="cropH">Height, percent of the frame</label><input type="number" class="form-control" id="cropH" min="5" max="100" step="1" value="100" inputmode="numeric" data-save></div>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Crop presets">
+        <button id="cropWhole" type="button" class="btn btn-outline-secondary">Whole frame</button>
+        <button id="cropCentre" type="button" class="btn btn-outline-secondary">Centre 50%</button>
+      </div>
+      <p id="cropRead" class="small text-body-secondary mt-1 mb-0">Crop off: the whole picture, filling the view as before.</p>
+    </fieldset>
+    <fieldset class="sub-box mb-2">
+      <legend class="h6 mb-1">Self-motion for camera, video and screen</legend>
+      <label class="form-label mb-1" for="selfMotion">Where your own movement comes from</label>
+      <select id="selfMotion" class="form-select mb-1" data-save aria-describedby="selfHint">
+        <option value="gyro" selected>Gyro and turn controls</option>
+        <option value="picture">Estimate from the picture</option>
+        <option value="none">None</option>
+      </select>
+      <p id="selfHint" class="small text-body-secondary mb-2">The virtual room always uses its own exact heading. For the other sources, the motion layer removes the movement this names, and the turning state, restarts and the world-anchored mode follow it. Estimate from the picture measures how far the whole picture slid between frames, as when a game's view turns. <a href="how-it-works.html#self-motion">How it works and its limits</a>.</p>
+      <div class="range-head"><label class="form-label" for="screenDeg">Screen width in degrees</label><output id="screenDegO" for="screenDeg" aria-hidden="true"></output></div>
+      <input type="range" class="form-range" id="screenDeg" min="20" max="180" step="1" value="66" data-save aria-describedby="screenDegHint">
+      <p id="screenDegHint" class="small text-body-secondary mb-2">How many degrees of turning the picture's width stands for: a game's field of view, or 66 to match the room.</p>
+      <div class="range-head"><label class="form-label" for="hudMask">HUD mask: ignore the top and bottom</label><output id="hudMaskO" for="hudMask" aria-hidden="true"></output></div>
+      <input type="range" class="form-range" id="hudMask" min="0" max="40" step="1" value="0" data-save aria-describedby="hudMaskHint">
+      <p id="hudMaskHint" class="small text-body-secondary mb-2">Fixed overlays such as a game's score bar do not move when the view turns and pull the estimate toward still. Leave out the bands they sit in. The estimate only: the sound still uses the whole picture.</p>
+      <div class="form-check mb-1">
+        <input class="form-check-input" type="checkbox" id="estVertical" checked data-save>
+        <label class="form-check-label" for="estVertical">Also estimate up and down movement, for the motion layer</label>
+      </div>
+      <p class="turn-state small mb-0"><span class="text-body-secondary">Picture estimate:</span> <span id="picRead">off</span></p>
+    </fieldset>
     <div class="form-check mb-2">
       <input class="form-check-input" type="checkbox" id="moving" checked data-save>
       <label class="form-check-label" for="moving">Moving ball in the virtual room</label>
     </div>
     <div class="range-head"><label class="form-label" for="ballSpeed">Ball speed (it circles the room, rightward)</label><output id="ballSpeedO" for="ballSpeed" aria-hidden="true"></output></div>
     <input type="range" class="form-range" id="ballSpeed" min="5" max="120" step="1" value="40" data-save>
-    <p id="srcMsg" class="small text-body-secondary mb-0">The virtual room is a dark 360° space with a pole, door, ramp, lamp, stairs, table and twin poles. Camera and gyro need a secure page (https or localhost) and may be blocked inside some embedded viewers.</p>
+    <p id="srcMsg" class="small text-body-secondary mb-0">The virtual room is a dark 360° space with a pole, door, ramp, lamp, stairs, table and twin poles. Camera, gyro and screen sharing need a secure page (https or localhost) and may be blocked inside some embedded viewers.</p>
   </div>
 </details>
 

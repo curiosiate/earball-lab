@@ -24,7 +24,9 @@ export const StudyLog = {
     'ball_dir', 'level_deg', 'stair_reversals', 'freq_lo_hz', 'freq_hi_hz', 'col_time_ms', 'sweep_s', 'raw_px_s', 'pitch_limit_rows',
     'onset_audio_s', 'onset_method', 'out_latency_ms', 'base_latency_ms', 'sample_rate', 'rt_onset_ms', 'listen_ms', 'trial_ms',
     'volume_pct', 'hp_check', 'hp_check_correct', 'hp_check_time', 'stereo_check', 'stereo_check_time', 'comfort_volume_pct',
-    'session_min', 'yoked_from', 'plan_id', 'plan_step'],
+    'session_min', 'yoked_from', 'plan_id', 'plan_step',
+    // The self-motion source (room, gyro, picture or none) and the crop in percent, x;y;w;h.
+    'motion_estimate', 'crop_pct'],
   NUM: ['session', 'block', 'trial', 'auto_speed_deg_s', 'sweeps', 'time_limit_s', 'error_deg', 'signed_error_deg', 'rt_ms', 'scan_time_s', 'field_width_pct',
     'seed', 'trial_index', 'start_heading_deg', 'target_az_deg', 'probe_az_deg', 'probe_moved_to_deg', 'ball_dir', 'level_deg', 'stair_reversals',
     'freq_lo_hz', 'freq_hi_hz', 'col_time_ms', 'sweep_s', 'raw_px_s', 'pitch_limit_rows', 'onset_audio_s', 'out_latency_ms', 'base_latency_ms',

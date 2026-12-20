@@ -4,12 +4,12 @@
 
 import { Blind } from '../blind.js';
 import { Engine, gentleOn, setVol, volUsed } from '../engine.js';
-import { Drive, Motion, unwrapTo } from '../motion.js';
+import { Drive, Motion, selfMotion, unwrapTo } from '../motion.js';
 import { Settings } from '../profiles.js';
 import { Recs } from '../recordings.js';
 import { MODE_NAMES, noSweep, Scanner } from '../scanner.js';
 import { Scene } from '../scene.js';
-import { Source } from '../source.js';
+import { cropLog, Source } from '../source.js';
 import { splitFigures } from '../stats.js';
 import { $, cap1, relAz, secondsWords, wrap360 } from '../util.js';
 import { Checks } from './checks.js';
@@ -438,7 +438,8 @@ export const Study = {
       volume_pct: volUsed(), hp_check: ck.hp ? (ck.hp.passed ? 'passed' : 'failed') : '', hp_check_correct: ck.hp ? ck.hp.correct : null, hp_check_time: ck.hp ? ck.hp.time : '',
       stereo_check: ck.stereo ? (ck.stereo.passed ? 'passed' : 'failed') : '', stereo_check_time: ck.stereo ? ck.stereo.time : '',
       comfort_volume_pct: ck.level ? ck.level.vol : null, session_min: round1((now - this.sessionT0) / 60000),
-      yoked_from: c.yoke ? c.yoke.id : '', plan_id: c.planStep ? c.planStep.id : '', plan_step: c.planStep ? c.planStep.step + 1 : null });
+      yoked_from: c.yoke ? c.yoke.id : '', plan_id: c.planStep ? c.planStep.id : '', plan_step: c.planStep ? c.planStep.step + 1 : null,
+      motion_estimate: selfMotion(), crop_pct: cropLog() });
     if (tr.path) this.paths.push({ trial: tr.n, practice: tr.practice, samples: tr.path.slice() });
     let msg;
     if (res.timedOut) msg = `Time is up. ${c.feedback || tr.practice ? (c.task === 'motion' ? `The ball moved ${truth}.` : c.task === 'threshold' ? `It was to the ${truth}.` : c.task === 'identify' ? `It was the ${truth}.` : c.task === 'change' ? `${cap1(CHANGE_NAMES[tr.kind])}.` : '') : ''}`;

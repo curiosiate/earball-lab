@@ -194,6 +194,14 @@ footer.lab-foot { border-top: 1px solid var(--line); padding-top: 1rem; margin-t
    arrow, and an accent edge. No meaning is carried by colour. */
 .turn-state { border-left: 4px solid var(--accent-text); background: var(--page-bg); border-radius: 0 .5rem .5rem 0; padding: .4rem .75rem; font-variant-numeric: tabular-nums; }
 
+/* ---------- Crop region and self-motion (lab) ----------
+   A plain bordered box per fieldset; the four crop numbers two by two, one column on a
+   narrow screen. */
+.sub-box { border: 1px solid var(--line); border-radius: .5rem; padding: .5rem .75rem .75rem; }
+.sub-box legend { float: none; width: auto; padding: 0 .25rem; font-size: 1rem; }
+.crop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .75rem; }
+@media (max-width: 420px) { .crop-grid { grid-template-columns: 1fr; } }
+
 /* ---------- Study mode (lab) ----------
    Hidden views stay drawn (the sound is read from them) but show black. The turn control
    and prompts use the existing tokens; the chart's series colours were checked with a

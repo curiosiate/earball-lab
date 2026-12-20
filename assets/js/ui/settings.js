@@ -4,9 +4,11 @@
 
 import { GENTLE_CEIL, gentleOn, setVol } from '../engine.js';
 import { Journal } from '../journal.js';
+import { MotionLayer, PictureShift } from '../imager.js';
 import { Motion } from '../motion.js';
 import { GROUP_IDS, Profiles, Settings } from '../profiles.js';
 import { Restart, syncFieldMode } from '../scanner.js';
+import { cropRect, cropWords } from '../source.js';
 import { $ } from '../util.js';
 import { Progress } from '../study/progress.js';
 import { announceMotionLayer, announceSplit, applyGentle, updateSplitState } from './actions.js';
@@ -30,7 +32,9 @@ const RANGE_WORDS = {
   sliceL: v => `${v} percent from the left`, sliceR: v => `${v} percent from the left`,
   splitSemi: v => `${v} semitone${+v === 1 ? '' : 's'} higher`,
   splitOv: v => +v === 0 ? 'none, the halves meet at the centre' : +v > 0 ? `overlap of ${v} percent of the field` : `gap of ${-v} percent of the field`,
-  mlLevel: v => +v === 0 ? '0 percent, silent' : `${v} percent`, mlThresh: v => `${v} percent of full brightness`, edgeAmt: v => `${v} percent edges, ${100 - v} percent brightness`
+  mlLevel: v => +v === 0 ? '0 percent, silent' : `${v} percent`, mlThresh: v => `${v} percent of full brightness`, edgeAmt: v => `${v} percent edges, ${100 - v} percent brightness`,
+  screenDeg: v => `${v} degrees${+v === 66 ? ', the same as the room' : ''}`,
+  hudMask: v => +v === 0 ? 'off, the whole height is used' : `${v} percent at the top and ${v} percent at the bottom left out`
 };
 // Each slider's value as shown beside it.
 const fmt = {
@@ -41,7 +45,8 @@ const fmt = {
   gyroDead: v => (+v).toFixed(1) + '°/s', gyroSmooth: v => v + ' ms', gyroGain: v => '×' + (+v).toFixed(2),
   turnOn: v => v + '°/s', turnOff: v => v + '°/s', restartGap: v => v + ' ms', slicePos: v => v + '%',
   sliceL: v => v + '%', sliceR: v => v + '%', splitSemi: v => '+' + v + ' st', splitOv: v => +v === 0 ? '0' : +v > 0 ? `+${v}% overlap` : `${-v}% gap`,
-  mlLevel: v => v + '%', mlThresh: v => v + '%', edgeAmt: v => v + '%'
+  mlLevel: v => v + '%', mlThresh: v => v + '%', edgeAmt: v => v + '%',
+  screenDeg: v => v + '°', hudMask: v => +v === 0 ? 'off' : v + '% each'
 };
 // Puts every slider's shown value and value in words in step with the slider.
 export function syncOutputs() {
@@ -50,6 +55,18 @@ export function syncOutputs() {
     if (o) o.textContent = fmt[id](el.value);
     if (RANGE_WORDS[id]) el.setAttribute('aria-valuetext', RANGE_WORDS[id](el.value));
   }
+  const cr = $('cropRead'), cw = cropWords();
+  if (cr && cr.textContent !== cw) cr.textContent = cw;
+}
+/* The crop presets: the whole frame, or its centre half each way. Ticks "use only part of
+   the picture" and says the result. */
+export const CROP_PRESETS = { whole: [0, 0, 100, 100], centre: [25, 25, 50, 50] };
+export function applyCrop(name) {
+  const v = CROP_PRESETS[name]; if (!v) return;
+  ['cropX', 'cropY', 'cropW', 'cropH'].forEach((id, i) => setField($(id), v[i]));
+  setField($('cropOn'), true);
+  PictureShift.reset(); MotionLayer.reset(); syncOutputs();
+  Announce.say(cropWords(cropRect()), 'crop', true);
 }
 
 // "Show advanced settings": the controls marked adv are shown only while it is ticked.
@@ -117,6 +134,9 @@ const onField = e => {
   if (id === 'vol') setVol();
   if (id === 'restartTurn' || id === 'startSide') Restart.syncDir();
   if (id === 'restartTurn' || id === 'fieldMode') syncFieldMode(id);
+  // A new crop is a new picture: the estimate and the motion layer start again from it.
+  if (/^crop/.test(id)) { PictureShift.reset(); MotionLayer.reset(); }
+  if (id === 'selfMotion' && e.type === 'change') { PictureShift.reset(); MotionLayer.reset(); }
   if (id === 'gyroAxis') { Motion.gyro.bias = 0; Motion.gyro.got = false; Profiles.setExtra('gyroBias', 0); }
   if (id === 'showAdv') applyAdvanced(true);
   if (id === 'split' || id === 'splitPat') updateSplitState();

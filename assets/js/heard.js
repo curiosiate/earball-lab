@@ -5,7 +5,7 @@
 import { Engine } from './engine.js';
 import { anchorYaw } from './motion.js';
 import { Settings } from './profiles.js';
-import { noSweep, Scanner } from './scanner.js';
+import { noSweep, Scanner, viewDegrees } from './scanner.js';
 import { Stats } from './stats.js';
 import { ScanSynth } from './synth.js';
 import { FOV, VH, VW } from './util.js';
@@ -230,7 +230,7 @@ export function anchorOverlay(g) {
   const tracks = Heard.split ? Stats.streams : [Stats];
   tracks.forEach((T, k) => {
     if (T.mode !== 'anchor' || T.yaw0 == null) return;
-    const cols = T.nCols, cw = VW / cols, shift = (anchorYaw() - T.yaw0) * cols / FOV;
+    const cols = T.nCols, cw = VW / cols, shift = (anchorYaw() - T.yaw0) * cols / viewDegrees();
     const x0 = (T.w0 - shift) * cw, x1 = (T.w1 + 1 - shift) * cw;
     g.save(); g.setLineDash([6, 4]); g.strokeStyle = 'rgba(255,214,102,.95)'; g.lineWidth = 2;
     g.strokeRect(x0 + 1, 3, x1 - x0 - 2, VH - 6);

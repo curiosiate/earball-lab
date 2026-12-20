@@ -3,9 +3,11 @@
    the page. */
 
 import { Engine } from './engine.js';
-import { Motion, TURN_WORDS, TurnState } from './motion.js';
-import { modeHidden, noSweep, Scanner, splitHidden } from './scanner.js';
+import { PictureShift } from './imager.js';
+import { Motion, selfMotion, TURN_WORDS, TurnState } from './motion.js';
+import { modeHidden, noSweep, Scanner, splitHidden, viewDegrees } from './scanner.js';
 import { ScanSynth } from './synth.js';
+import { Settings } from './profiles.js';
 import { $, FOV, noNegZero } from './util.js';
 import { Study } from './study/tasks.js';
 
@@ -24,7 +26,7 @@ const newTrack = () => ({
       this.last.max = Math.max(...this.ages);
     }
     if (this.cols.length > 1) {
-      const n = this.nCols, az = c => (c / Math.max(1, n - 1) - 0.5) * FOV;
+      const n = this.nCols, az = c => (c / Math.max(1, n - 1) - 0.5) * viewDegrees();
       const f = this.cols[0], l = this.cols[this.cols.length - 1], L = this.last;
       L.mode = this.mode; L.cut = !!ev.restart;
       if (this.mode === 'anchor') {
@@ -214,4 +216,21 @@ function renderTurnReadout() {
   const g = Motion.gyro, f = v => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}°/s`;
   const t = !g.on ? 'off' : !g.got ? 'waiting for data' : `raw ${f(g.rate)} · bias ${f(g.bias)} · in use ${f(g.used)}`;
   if ($('gyroRead').textContent !== t) $('gyroRead').textContent = t;
+  const pr = $('picRead'), pt = pictureText();
+  if (pr && pr.textContent !== pt) pr.textContent = pt;
+}
+/* The picture estimate's readout: off, or the last new frame's shift as a percentage of the
+   view, the apparent turn speed and how well the frames matched. Written in words and signs,
+   refreshed with the stats (5 times a second), and not a live region. */
+function pictureText() {
+  const sm = selfMotion();
+  if (sm === 'room') return 'not used in the virtual room';
+  if (sm !== 'picture') return 'off';
+  const L = PictureShift.last, sg = v => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}`;
+  if (!PictureShift.prev) return 'waiting for frames';
+  const rate = Motion.picture.rateOut;
+  if (performance.now() - (L.at || 0) > 500) return `apparent turn ${sg(rate)}°/s · no new frames: the picture is still`;
+  const slid = (v, pos, neg) => Math.abs(v) < 0.0005 ? '' : `${Math.abs(v * 100).toFixed(1)}% ${v > 0 ? pos : neg}`;
+  const moved = [slid(L.fx, 'right', 'left'), Settings.on('estVertical') ? slid(L.fy, 'down', 'up') : ''].filter(Boolean).join(' and ') || 'nothing';
+  return `apparent turn ${sg(rate)}°/s · picture last slid ${moved} · match ${Math.round(L.conf * 100)}%${!L.ok ? ' (too low, counted as still)' : ''}`;
 }

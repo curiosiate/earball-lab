@@ -1,17 +1,17 @@
 /* Describe now: the spoken summary of the current figures, and the words it is built from
-   (turn speed, what is in view, split-ear streams, the further options and the anchored
-   directions). */
+   (turn speed, what is in view, the source with its crop and self-motion estimate,
+   split-ear streams, the further options and the anchored directions). */
 
 import { Engine, GENTLE_CEIL, gentleOn, volUsed } from '../engine.js';
 import { Heard } from '../heard.js';
-import { MotionLayer } from '../imager.js';
-import { anchorYaw, Motion, TURN_WORDS, TurnState } from '../motion.js';
+import { MotionLayer, PictureShift } from '../imager.js';
+import { anchorYaw, Motion, selfMotion, TURN_WORDS, TurnState } from '../motion.js';
 import { Profiles, Settings } from '../profiles.js';
 import { QuestionsUI } from '../questionnaire-ui.js';
 import { Recs } from '../recordings.js';
-import { MODE_NAMES, modeHidden, noSweep, Restart, Scanner, splitHidden } from '../scanner.js';
+import { MODE_NAMES, modeHidden, noSweep, Restart, Scanner, splitHidden, viewDegrees } from '../scanner.js';
 import { Scene } from '../scene.js';
-import { Source, SOURCE_NAMES } from '../source.js';
+import { cropWords, Source, SOURCE_NAMES } from '../source.js';
 import { msText, spanParts, splitFigures, Stats } from '../stats.js';
 import { ScanSynth } from '../synth.js';
 import { $, FOV, relAz, secondsWords } from '../util.js';
@@ -51,7 +51,7 @@ export function describe() {
   parts.push(Profiles.idx.list.length > 1 ? `Profile: ${Profiles.active().name}.` : '');
   parts.push(QuestionsUI.describeWords());
   parts.push(...Study.describeParts(), ...Recs.describeParts());
-  parts.push(`Source: ${SOURCE_NAMES[Source.kind]}.`);
+  parts.push(...sourceWords());
   const split = p.split && !splitHidden();
   parts.push(splitHidden() ? 'Split-ear streams hidden for this trial.' : split ? splitWords(p, manual) : 'Split-ear streams off.');
   parts.push(...newOptionWords(p, hidden));
@@ -117,12 +117,35 @@ export function describe() {
   Announce.say(text, 'describe', true);
 }
 
+/* The source in words, for Describe now: which one, what is shared, the crop, and where
+   self-motion comes from (with the picture estimate's latest figures). */
+export function sourceWords() {
+  const t = [];
+  if (Source.kind === 'screen') t.push(Source.stream ? `Source: screen or window, sharing ${Source.label ? Source.label : 'a screen'}; its own sound is not used.` : 'Source: screen or window, not shared yet: press Choose a screen or window.');
+  else t.push(`Source: ${SOURCE_NAMES[Source.kind]}.`);
+  if (Source.kind === 'scene') return t;
+  t.push(cropWords());
+  const sm = selfMotion();
+  if (sm === 'gyro') t.push(`Self-motion from the gyro and turn controls${Motion.gyro.on ? '' : ', with the gyro off'}.`);
+  else if (sm === 'none') t.push('Self-motion: none. The motion layer compares frames as they are.');
+  else {
+    const L = PictureShift.last, sd = Settings.num('screenDeg'), mask = Settings.num('hudMask');
+    const rate = Math.round(Motion.picture.rateOut), say = Math.abs(rate) < 2 ? 'still' : `${Math.abs(rate)} degrees per second ${rate > 0 ? 'rightward' : 'leftward'}`;
+    t.push(`Self-motion estimated from the picture, the view counted as ${sd} degrees wide${mask ? `, ignoring the top and bottom ${mask} percent` : ''}${Settings.on('estVertical') ? ', sideways and up and down' : ', sideways only'}. ` +
+      (!PictureShift.prev ? 'No frames compared yet.' : `Apparent turn ${say}; ${L.ok ? `last match confidence ${Math.round(L.conf * 100)} percent` : `the last frame did not match well, ${Math.round(L.conf * 100)} percent, so it counted as no movement`}.`));
+  }
+  return t;
+}
+
 /* The motion layer, the foveated centre and edge emphasis in words, for Describe now. */
 export const ML_STYLE_WORDS = { trem: 'a tremolo flutter', bright: 'a brighter timbre', noise: 'a noise texture' };
 function newOptionWords(p, hidden) {
   const t = [];
   if (p.ml) {
-    const src = Source.kind === 'scene' ? 'exact in the virtual room' : `an estimate with the ${SOURCE_NAMES[Source.kind]}`;
+    const sm = selfMotion(), src = sm === 'room' ? 'exact in the virtual room'
+      : sm === 'picture' ? `by the picture's own measured shift, with the ${SOURCE_NAMES[Source.kind]}`
+      : sm === 'none' ? `none, so every change is heard, with the ${SOURCE_NAMES[Source.kind]}`
+      : `an estimate from your turning, with the ${SOURCE_NAMES[Source.kind]}`;
     t.push(`Motion layer on: what moved beyond your own turning plays as ${ML_STYLE_WORDS[p.ml.style] || p.ml.style}, at ${Settings.num('mlLevel')} percent, ignoring changes under ${Settings.num('mlThresh')} percent${p.ml.only ? ', with the main sound off: motion only' : ''}; compensation ${src}.` +
       (Engine.running && !Study.running ? ` Just now ${MotionLayer.words()}.` : '') + (Settings.on('mlSay') ? (Study.running ? ' Motion announcements are paused during the block.' : ' Moving things are announced.') : ''));
   } else t.push('Motion layer off.');
@@ -169,7 +192,7 @@ function anchorWords() {
 function anchorTrackWords(T, who) {
   if (T.mode !== 'anchor' || T.yaw0 == null) return '';
   const moved = Math.round(anchorYaw() - T.yaw0);
-  const half = (T.w1 - T.w0 + 1) / T.nCols * FOV / 2, mid = (T.w0 + T.w1 + 1) / 2 / T.nCols * FOV - FOV / 2 - moved;
+  const F = viewDegrees(), half = (T.w1 - T.w0 + 1) / T.nCols * F / 2, mid = (T.w0 + T.w1 + 1) / 2 / T.nCols * F - F / 2 - moved;
   const side = v => Math.abs(v) < 1 ? 'straight ahead' : `${Math.abs(Math.round(v))} degrees ${v < 0 ? 'left' : 'right'}`;
   return ` ${who} directions now run from ${side(mid - half)} to ${side(mid + half)}${moved ? `, moved ${Math.abs(moved)} degrees ${moved > 0 ? 'left' : 'right'} on the view since it began, because you turned` : ''}.`;
 }

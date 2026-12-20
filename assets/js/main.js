@@ -7,10 +7,10 @@ import { Answers } from './answers.js';
 import { Blind, History } from './blind.js';
 import { Engine, soundCheck, watchVisibility } from './engine.js';
 import { Heard } from './heard.js';
-import { Edges, Imager, MotionLayer, PanoImager } from './imager.js';
+import { Edges, Imager, MotionLayer, PanoImager, PictureShift } from './imager.js';
 import { Journal } from './journal.js';
 import { FrameTime, startLoop } from './loop.js';
-import { Drive, Motion, TurnState } from './motion.js';
+import { Drive, Motion, selfMotion, TurnState } from './motion.js';
 import { applyPreset, PRESETS, resetSettings } from './presets.js';
 import { Profiles, Store, StoreNote } from './profiles.js';
 import { QForm, QuestionsUI } from './questionnaire-ui.js';
@@ -18,9 +18,10 @@ import { Questions } from './questionnaire.js';
 import { Recs } from './recordings.js';
 import { FOVEA, Restart, Scanner } from './scanner.js';
 import { Scene } from './scene.js';
-import { Source } from './source.js';
+import { cropRect, screenUnsupported, Source } from './source.js';
 import { spanText, Stats } from './stats.js';
 import { ScanSynth } from './synth.js';
+import { estimateShift } from './shift.js';
 import { $, cap1 } from './util.js';
 import { Checks } from './study/checks.js';
 import { Design, seededRng } from './study/design.js';
@@ -36,7 +37,7 @@ import { announceMode, faceThePole, singleStream, toggleChord, toggleMotionLayer
 import { describe } from './ui/describe.js';
 import { FirstRun } from './ui/firstrun.js';
 import { applyProfile, ProfileUI, wireProfileControls } from './ui/profiles.js';
-import { watchGroups, watchTheme, wireFields } from './ui/settings.js';
+import { applyCrop, watchGroups, watchTheme, wireFields } from './ui/settings.js';
 import { wireShortcuts } from './ui/shortcuts.js';
 import { wireView } from './ui/view.js';
 
@@ -57,6 +58,7 @@ StoreNote.show();
 Scene.build();
 Heard.reset(64, 64);
 Source.watchFrames();
+Source.initScreen();
 History.render();
 FirstRun.init();
 
@@ -65,6 +67,9 @@ wireFields();
 document.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', () => { if (r.checked) announceMode(); }));
 document.querySelectorAll('input[name=src]').forEach(r => r.addEventListener('change', () => { if (r.checked) Source.set(r.value); }));
 $('videoFile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) Source.loadFile(f); });
+$('screenBtn').addEventListener('click', () => Source.startScreen());
+$('cropWhole').addEventListener('click', () => applyCrop('whole'));
+$('cropCentre').addEventListener('click', () => applyCrop('centre'));
 $('startBtn').addEventListener('click', toggleSound);
 $('describeBtn').addEventListener('click', describe);
 $('blindBtn').addEventListener('click', () => Blind.start());
@@ -153,5 +158,5 @@ startLoop();
 document.documentElement.dataset.labReady = 'true';
 
 // For automated checks only: ?selftest exposes the parts a test needs to read.
-if (/[?&]selftest\b/.test(location.search)) window.earballLabTest = { MotionLayer, Edges, FrameTime, FOVEA, PRESETS, toggleChord, toggleMotionLayer, Motion, Scanner, Stats, TurnState, Restart, Engine, Heard, Source, spanText, Recs, Drive, Study, StudyLog, Progress, Scene, Imager, PanoImager, Blind, describe, Store, Profiles, ProfileUI, History, ScanSynth, applyPreset, Questions, Answers, QForm, QuestionsUI, Journal, sdtScores, zOf, FirstRun, singleStream,
+if (/[?&]selftest\b/.test(location.search)) window.earballLabTest = { MotionLayer, Edges, FrameTime, FOVEA, PRESETS, toggleChord, toggleMotionLayer, Motion, Scanner, Stats, TurnState, Restart, Engine, Heard, Source, spanText, Recs, Drive, Study, StudyLog, PictureShift, estimateShift, selfMotion, cropRect, screenUnsupported, Progress, Scene, Imager, PanoImager, Blind, describe, Store, Profiles, ProfileUI, History, ScanSynth, applyPreset, Questions, Answers, QForm, QuestionsUI, Journal, sdtScores, zOf, FirstRun, singleStream,
   seededRng, Design, Info, bootstrap, fitExp, Stair, phiOf, hBin, Yokes, Checks, Plan, Throughput, stairScore, TP_MIN };

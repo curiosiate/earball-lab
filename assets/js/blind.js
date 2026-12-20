@@ -3,8 +3,9 @@
 
 import { Engine, gentleOn } from './engine.js';
 import { FILE_PREFIX, Profiles, profileSlug, Settings } from './profiles.js';
+import { selfMotion } from './motion.js';
 import { MODE_NAMES, Scanner } from './scanner.js';
-import { Source } from './source.js';
+import { cropLog, Source } from './source.js';
 import { $, csvCell } from './util.js';
 import { Study } from './study/tasks.js';
 import { lockModeRadios } from './ui/actions.js';
@@ -70,7 +71,7 @@ export const Blind = {
    under, so results can be exported and compared later. */
 export const History = {
   MAX: 2000, session: new Date().toISOString(),
-  COLS: ['session', 'time', 'truth', 'guess', 'correct', 'scanT', 'res', 'width', 'narrowWhenTurning', 'autoMode', 'autoSpeed', 'source', 'restart', 'side', 'withAnchor', 'withManual', 'split', 'withSplit', 'fallback', 'gentle', 'withChord', 'motionLayer', 'fovea', 'edges', 'splitPattern'],
+  COLS: ['session', 'time', 'truth', 'guess', 'correct', 'scanT', 'res', 'width', 'narrowWhenTurning', 'autoMode', 'autoSpeed', 'source', 'restart', 'side', 'withAnchor', 'withManual', 'split', 'withSplit', 'fallback', 'gentle', 'withChord', 'motionLayer', 'fovea', 'edges', 'splitPattern', 'motionEstimate', 'crop'],
   load() { return Profiles.getBig('trials'); },
   store(a) { Profiles.setBig('trials', a.slice(-this.MAX)); },
   // An imported row: a known played mode and guess and a readable time; other fields only if plain values.
@@ -90,12 +91,13 @@ export const History = {
       autoMode: $('autoMode').value, autoSpeed: Settings.num('autoSpeed'), source: Source.kind,
       restart: Settings.on('restartTurn'), side: $('startSide').value, withAnchor: Blind.withAnchor, withManual: Blind.withManual,
       split: !!(Scanner.p && Scanner.p.split), withSplit: Blind.withSplit, fallback: Blind.fallback, gentle: gentleOn(),
-      withChord: Blind.withChord, motionLayer: !!p.ml, fovea: Scanner.foveaName(), edges: Scanner.edgesOn(), splitPattern: p.split ? p.spat : '' });
+      withChord: Blind.withChord, motionLayer: !!p.ml, fovea: Scanner.foveaName(), edges: Scanner.edgesOn(), splitPattern: p.split ? p.spat : '',
+      motionEstimate: selfMotion(), crop: cropLog() });
     this.store(a); this.render();
   },
   csv() {
     const cols = this.COLS;
-    const head = ['session_start', 'time', 'played', 'guess', 'correct', 'scan_time_s', 'resolution', 'field_width_pct', 'narrow_when_turning', 'auto_turn', 'auto_speed_deg_per_s', 'source', 'restart_on_turn', 'start_side', 'anchored_in_pool', 'manual_in_pool', 'played_split', 'split_in_pool', 'single_stream_fallback', 'gentle', 'all_at_once_in_pool', 'motion_layer', 'fovea', 'edges', 'split_pattern'];
+    const head = ['session_start', 'time', 'played', 'guess', 'correct', 'scan_time_s', 'resolution', 'field_width_pct', 'narrow_when_turning', 'auto_turn', 'auto_speed_deg_per_s', 'source', 'restart_on_turn', 'start_side', 'anchored_in_pool', 'manual_in_pool', 'played_split', 'split_in_pool', 'single_stream_fallback', 'gentle', 'all_at_once_in_pool', 'motion_layer', 'fovea', 'edges', 'split_pattern', 'motion_estimate', 'crop_pct'];
     return [head.join(',')].concat(this.load().map(r => cols.map(c => csvCell(r[c])).join(','))).join('\r\n') + '\r\n';
   },
   render() {
