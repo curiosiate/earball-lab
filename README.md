@@ -11,6 +11,10 @@ however. it may work well enough for proof of concepts.
 *onto more manifold synthesizer things, rather than this one-off*
 
 
+# try it out
+https://curiosiate.github.io/earball-lab
+
+
 # Earball Lab
 
 Earball Lab: an accessible image-to-sound test bench. A small static website for
